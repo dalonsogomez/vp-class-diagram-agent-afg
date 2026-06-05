@@ -1,0 +1,86 @@
+@startuml MiAuto_Actividades
+' ============================================================
+' ASEGURADORA MiAuto — Diagrama de actividades
+' Proceso: contratación online de una nueva póliza
+' ============================================================
+
+title ASEGURADORA MiAuto - Actividades: contratación de nueva póliza
+
+start
+
+partition "Usuario / Tomador" {
+  :Accede a contratar nueva póliza;
+  if (¿Está registrado?) then (sí)
+    :Introduce NIF y contraseña;
+  else (no)
+    :Introduce datos personales;
+    :Introduce contraseña deseada;
+  endif
+}
+
+partition "Sistema" {
+  if (¿Usuario registrado?) then (login)
+    :Valida tomador;
+    if (¿Credenciales correctas?) then (sí)
+    else (no)
+      :Muestra error de validación;
+      stop
+    endif
+  else (registro)
+    :Registra tomador / asegurado;
+  endif
+  :Recupera datos previos del tomador si existen;
+}
+
+partition "Usuario / Tomador" {
+  :Introduce datos del vehículo;
+}
+
+partition "Sistema" {
+  :Registra o actualiza vehículo;
+  :Muestra tipos de seguro disponibles;
+}
+
+partition "Usuario / Tomador" {
+  :Selecciona tipo de seguro;
+}
+
+partition "Sistema" {
+  if (¿Seguro a todo riesgo con franquicia?) then (sí)
+    :Muestra franquicias disponibles;
+  else (no)
+  endif
+}
+
+partition "Usuario / Tomador" {
+  if (¿Debe elegir franquicia?) then (sí)
+    :Selecciona franquicia;
+  else (no)
+  endif
+  :Introduce número de cuenta bancaria;
+}
+
+partition "Sistema" {
+  :Calcula precio anual según tomador, vehículo y seguro;
+  :Muestra importe para confirmación;
+}
+
+partition "Usuario / Tomador" {
+  if (¿Confirma la contratación?) then (sí)
+  else (no)
+    :Cancela la operación;
+    stop
+  endif
+}
+
+partition "Sistema" {
+  :Registra póliza con vehículo, tomador, seguro y cuenta;
+  :Genera factura de cobro;
+  :Registra factura en el sistema;
+  :Envía factura por email al asegurado;
+  :Muestra factura emitida;
+}
+
+stop
+
+@enduml

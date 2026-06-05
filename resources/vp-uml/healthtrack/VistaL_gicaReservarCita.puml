@@ -1,0 +1,110 @@
+@startuml
++class "dato ref Horario" as dato_ref_Horario {
+	- Id_Horario
+	- MesAño
+	- DiaHora
+}
++class "dato ref Medico" as dato_ref_Medico {
+	- Id_Medico
+	- Nombre_Medico
+}
++class "<<página servidor>> registrarCita" as __p_gina_servidor___registrarCita {
+}
++class "<<Pagina pte >> mensaje confirmacion" as __Pagina_pte____mensaje_confirmacion {
+}
++class "<<página pte>> noDisponible" as __p_gina_pte___noDisponible {
+}
++class "<<Link parameter>> hora selectionada" as __Link_parameter___hora_selectionada {
+}
++class "<<página servidor>> validarDisponibilidad" as __p_gina_servidor___validarDisponibilidad {
+}
++class "<<página servidor>> " as __p_gina_servidor___ {
+}
++class "<<página pte>> listadoHoras" as __p_gina_pte___listadoHoras {
+}
++class "<<Link parameter>> Medico asignado" as __Link_parameter___Medico_asignado {
+	- Id_Medico
+}
++class "<<página servidor>> obtenerHora" as __p_gina_servidor___obtenerHora {
+}
++class "<<página servidor>> " as __p_gina_servidor___ {
+}
++class "<<página servidor>> asignarMedicos" as __p_gina_servidor___asignarMedicos {
+}
++class "<<Link parameter>> Especialidad selecionada" as __Link_parameter___Especialidad_selecionada {
+	- Id_Especialidad
+}
++class "<<pagina servidor>> obtenerMedico" as __pagina_servidor___obtenerMedico {
+}
++class "<<página servidor>> " as __p_gina_servidor___ {
+}
++class "dato ref Especialidad" as dato_ref_Especialidad {
+	- Id_Especialidad
+	- Nombre
+}
++class "<<pagina servidor>> consultarEspecialidad" as __pagina_servidor___consultarEspecialidad {
+}
++class "<<Link parameter>> pte seleccionado" as __Link_parameter___pte_seleccionado {
+	- Id_Paciente
+}
++class "<<página pte>> listadoEspecialidad" as __p_gina_pte___listadoEspecialidad {
+}
++class "<<Pagina pte >> mostrar nuevo usuario" as __Pagina_pte____mostrar_nuevo_usuario {
+}
++class "<<Pagina pte >> mensaje confirmacion" as __Pagina_pte____mensaje_confirmacion {
+}
++class "<<Pagina pte >> mensaje confirmacion" as __Pagina_pte____mensaje_confirmacion {
+}
++class "<<página servidor>> validarAcceso" as __p_gina_servidor___validarAcceso {
+}
++class "<<página servidor>> validarRegistro" as __p_gina_servidor___validarRegistro {
+}
++class "<<formulario HTML>> registro_pte" as __formulario_HTML___registro_pte {
+	- Id_Paciente
+	- Contraseña_Paciente
+	- Nombre_Paciente
+	- DNI_Paciente
+	- Genero
+	- Direccion
+	- FechaNaci
+	- Telefono_Paciente
+	- Seguro
+}
++class "<<formulario HTML>> login_pte" as __formulario_HTML___login_pte {
+	- Id_Paciente
+	- Contraseña_Paciente
+}
++class "<<Pagina pte >>" as __Pagina_pte___ {
+}
++class "<<Pagina pte >>" as __Pagina_pte___ {
+}
++class "<<página pte>> opcionesAccesoPte" as __p_gina_pte___opcionesAccesoPte {
+}
+__Pagina_pte___ o-- __formulario_HTML___login_pte
+__Pagina_pte___ o-- __formulario_HTML___registro_pte
+__Pagina_pte____mostrar_nuevo_usuario -- __formulario_HTML___login_pte : <<Link>>
+__p_gina_pte___listadoEspecialidad *-- dato_ref_Especialidad
+__p_gina_servidor___asignarMedicos *-- dato_ref_Medico
+__p_gina_servidor___registrarCita -- __p_gina_servidor___validarDisponibilidad : <<link>>
+__p_gina_servidor___validarAcceso -- __pagina_servidor___consultarEspecialidad
+__Pagina_pte____mensaje_confirmacion -- __p_gina_servidor___validarAcceso : <<build>>
+__p_gina_pte___opcionesAccesoPte -- __Pagina_pte___ : <<Link>>
+__Pagina_pte___ -- __p_gina_pte___opcionesAccesoPte : <<Link>>
+__formulario_HTML___registro_pte -- __p_gina_servidor___validarRegistro : <<Submit>>
+__p_gina_servidor___validarRegistro -- __Pagina_pte____mostrar_nuevo_usuario : <<build>>
+__p_gina_servidor___validarRegistro -- __Pagina_pte____mensaje_confirmacion : <<build>>
+__formulario_HTML___login_pte -- __p_gina_servidor___validarAcceso : <<Submit>>
+__p_gina_servidor___validarAcceso -- __p_gina_pte___opcionesAccesoPte : <<Link>>
+__pagina_servidor___consultarEspecialidad -- __p_gina_pte___listadoEspecialidad : <<build>>
+__p_gina_pte___listadoEspecialidad -- __p_gina_servidor___ : <<submit>>
+__p_gina_servidor___ -- __pagina_servidor___obtenerMedico
+__pagina_servidor___obtenerMedico -- __p_gina_servidor___asignarMedicos : <<build>>
+__p_gina_servidor___asignarMedicos -- __p_gina_servidor___ : <<submit>>
+__p_gina_servidor___ -- __p_gina_servidor___obtenerHora
+__p_gina_servidor___obtenerHora -- __p_gina_pte___listadoHoras : <<build>>
+__p_gina_pte___listadoHoras -- __p_gina_servidor___ : <<submit>>
+__p_gina_servidor___ -- __p_gina_servidor___validarDisponibilidad
+__p_gina_servidor___validarDisponibilidad -- __p_gina_pte___noDisponible : <<link>>
+__p_gina_servidor___registrarCita -- __Pagina_pte____mensaje_confirmacion : <<build>>
+__p_gina_servidor___ *-- dato_ref_Horario
+@enduml

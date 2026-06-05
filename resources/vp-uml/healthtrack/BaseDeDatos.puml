@@ -1,0 +1,175 @@
+@startuml
++class Especialidad {
+	- Id_Especialidad
+	- Nombre_Especialidad
+}
++class "Expediente_Clinico" {
+	- Id_ExpedienteClinico
+	- Id_Cita
+	- Diagnostico
+	- Tratamiento
+	+getId_ExpedienteClinico()
+	+setId_ExpedienteClinico(Id_ExpedienteClinico): void
+	+getDiagnostico()
+	+setDiagnostico(Diagnostico): void
+	+getTratamiento()
+	+setTratamiento(Tratamiento): void
+	+getId_Cita()
+	+setId_Cita(Id_Cita): void
+}
++class Encuesta {
+	- Id_Encuesta
+	- Id_Cita
+	- Puntuacion
+	- Comentario
+	+getId_Encuesta()
+	+setId_Encuesta(Id_Encuesta): void
+	+getPuntuacion()
+	+setPuntuacion(Puntuacion): void
+	+getComentario()
+	+setComentario(Comentario): void
+	+getId_Cita()
+	+setId_Cita(Id_Cita): void
+}
++class Recordatorio {
+	- Id_Recordatorio
+	- Id_Cita
+	- Mensaje
+	+getId_Recordatorio()
+	+setId_Recordatorio(Id_Recordatorio): void
+	+getMensaje()
+	+setMensaje(Mensaje): void
+	+getId_Cita()
+	+setId_Cita(Id_Cita): void
+}
++class Historial {
+	- Id_Historial
+	- Id_Paciente
+	- Id_ExpedienteClinico
+	- Descripcion
+	+getId_Historial()
+	+setId_Historial(Id_Historial): void
+	+getDescripcion()
+	+setDescripcion(Descripcion): void
+	+getId_Paciente()
+	+setId_Paciente(Id_Paciente): void
+	+getId_ExpedienteClinico()
+	+setId_ExpedienteClinico(Id_ExpedienteClinico): void
+}
++class Horario {
+	- Id_Horario
+	- Id_Medico
+	- Id_Cita
+	- MesAño
+	+getId_Horario()
+	+setId_Horario(Id_Horario): void
+	+getMesAño()
+	+setMesAño(MesAño): void
+	+getId_Medico()
+	+setId_Medico(Id_Medico): void
+	+getId_Cita()
+	+setId_Cita(Id_Cita): void
+}
++class Sala {
+	- Id_Sala
+	- Num_Sala
+	- Modulo
+	+getId_Sala()
+	+setId_Sala(Id_Sala): void
+	+getNum_Sala()
+	+setNum_Sala(Num_Sala): void
+	+getModulo()
+	+setModulo(Modulo): void
+}
++class Cita {
+	- Id_Cita
+	- Id_Medico
+	- Id_Paciente
+	- Id_Sala
+	- Id_Especialidad
+	- Estado
+	- Fecha
+	+getId_Cita()
+	+setId_Cita(Id_Cita): void
+	+getEstado()
+	+setEstado(Estado): void
+	+getFecha()
+	+setFecha(Fecha): void
+	+getId_Medico()
+	+setId_Medico(Id_Medico): void
+	+getId_Paciente()
+	+setId_Paciente(Id_Paciente): void
+	+getId_Sala()
+	+setId_Sala(Id_Sala): void
+}
++class Medico {
+	- Id_Medico
+	- Especialidad
+	- Contraseña
+	- Nombre_Medico
+	- DNI_Medico
+	- Telefono_Medico
+	- Licencia
+	+getId_Medico()
+	+setId_Medico(Id_Medico): void
+	+getContraseña()
+	+setContraseña(Contraseña): void
+	+getNombre_Medico()
+	+getDNI_Medico()
+	+setNombre_Medico(Nombre_Medico): void
+	+setDNI_Medico(DNI_Medico): void
+	+getTelefono_Medico()
+	+setTelefono_Medico(Telefono_Medico): void
+	+getEspecialidad()
+	+setEspecialidad(Especialidad): void
+	+getLicencia()
+	+setLicencia(Licencia): void
+}
++class Administrador {
+	- Id_Administrador
+	- Contraseña_Admin
+	+getId_Administrador()
+	+setId_Administrador(Id_Administrador): void
+	+getContraseña()
+	+setContraseña(Contraseña): void
+}
++class Paciente {
+	- Id_Paciente
+	- Contraseña
+	- Nombre_Paciente
+	- DNI_Paciente
+	- Genero
+	- Direccion
+	- FechaNaci
+	- Telefono_Paciente
+	- Seguro
+	+getId_Paciente()
+	+setId_Paciente(Id_Paciente): void
+	+getContraseña()
+	+setContraseña(Contraseña): void
+	+getNombre_Paciente()
+	+setNombre_Paciente(Nombre_Paciente): void
+	+getDNI_Paciente()
+	+setDNI_Paciente(DNI_Paciente): void
+	+getGenero()
+	+setGenero(Genero): void
+	+getDireccion()
+	+setDireccion(Direccion): void
+	+getFechaNaci()
+	+setFechaNaci(FechaNaci): void
+	+getTelefono_Paciente()
+	+setTelefono_Paciente(Telefono_Paciente): void
+	+getSeguro()
+	+setSeguro(Seguro): void
+}
+note "Paciente = @Id_Paciente + Contraseña + Nombre_Paciente + DNI_Paciente + Genero + Direccion + FechaNaci + Telefono_Paciente + Seguro\nMedico = @Id_Medico + @Especialidad + Contraseña + Nombre_Medico + DNI_Medico + Telefono_Medico + Licencia\nAdministrador = @Id_Administrador + Contraseña_Admin\nEspecialidad = @Id_Especialidad + Nombre_Especialidad\nCita = @Id_Cita + @Id_Medico + @Id_Paciente + @Id_Sala + @Id_Especialidad + Estado + Fecha\nHorario = @Id_Horario + @Id_Medico + @Id_Cita + MesAño\nSala = @Id_Sala + Num_Sala + Modulo\nExpediente_Clinico = @Id_ExpedienteClinico + @Id_Cita + Diagnostico + Tratamiento\nHistorial = @Id_Historial + @Id_Paciente + @Id_ExpedienteClinico + Descripcion\nEncuesta = @Id_Encuesta + @Id_Cita + Puntuacion + Comentario\nRecordatorio = @Id_Recordatorio + @Id_Cita + Mensaje" as note_mEKfW1mD_AAAASs8
+Paciente "0..1" -- "0..*" Cita
+Cita "0..*" -- "1" Sala
+Cita "0..*" -- "1" Horario
+Medico "0..1" -- "0..1" Horario
+Paciente "0..1" -- "0..1" Historial
+Recordatorio "1" -- "0..*" Cita
+Encuesta "1" -- "0..*" Cita
+Expediente_Clinico "0..1" -- "0..1" Cita
+Especialidad "0..1" -- "0..*" Medico
+@enduml

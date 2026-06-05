@@ -1,0 +1,138 @@
+@startuml Servigrua_VL
+' ============================================================
+' SERVIGRUA — Vista Lógica del proceso
+' "Seguimiento de una solicitud de servicio"
+' (de presupuesto a aviso de servicio creado)
+' Estilo WAE/Conallen AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+' === Páginas cliente ===
+class "Menu Empleado"             as MMenu      <<página cte>>
+class "login empleado"            as PLogin     <<página cte>>
+class "mensaje empleado incorr"   as MsgIncorr  <<página cte>>
+class "Menu Solicitud Servicio"   as MSolicitud <<página cte>>
+class "intro buscar cliente"      as PBuscarCli <<página cte>>
+class "mostrar listado clientes"  as PListCli   <<página cte>>
+class "intro datos cliente nuevo" as PCliNuevo  <<página cte>>
+class "intro datos presupuesto"   as PIntroPres <<página cte>>
+class "mostrar presupuesto"       as PMostPres  <<página cte>>
+class "presupuesto rechazado"     as PRechaz    <<página cte>>
+class "mostrar aviso creado"      as PAvisoOK   <<página cte>> {
+    -cod_aviso
+    -fecha_servicio
+}
+
+' === Formularios HTML ===
+class "intro_user_clave_emp" as FormLogin    <<formulario HTML>> {
+    -user
+    -clave
+}
+class "buscar_cliente"       as FormBuscar   <<formulario HTML>> {
+    -NIF_cli
+    -nom_cli
+}
+class "dat_cliente_nuevo"    as FormCliNuevo <<formulario HTML>> {
+    -NIF_cli
+    -nom_cli
+    -direccion
+    -tlf_cli
+}
+class "dat_presupuesto"      as FormPres     <<formulario HTML>> {
+    -lugar
+    -descripcion
+    -tonelaje
+    -fecha_servicio
+    -hora_servicio
+    -horas_estimadas
+    -km_estimados
+}
+class "decision_presupuesto" as FormDecis    <<formulario HTML>> {
+    -aceptado
+}
+
+' === Páginas servidor ===
+class "validar empleado"   as SValidar    <<página servidor>>
+class "consultar clientes" as SConsCli    <<página servidor>>
+class "registrar cliente"  as SRegCli     <<página servidor>>
+class "calcular presupuesto" as SCalc     <<página servidor>>
+class "crear aviso servicio" as SCrearAvi <<página servidor>>
+
+' === Filas de datos repetidas ===
+class "datos cliente fila" as DatosCli {
+    -NIF_cli
+    -nom_cli
+    -tlf_cli
+}
+
+' === Link parameters ===
+class "empleado sesion"   as LPEmp      <<link parameter>> {
+    -id_empleado
+}
+class "cliente sel"       as LPCli      <<link parameter>> {
+    -NIF_cli
+}
+class "presupuesto draft" as LPPres     <<link parameter>> {
+    -NIF_cli
+    -lugar
+    -descripcion
+    -tonelaje
+    -fecha_servicio
+    -hora_servicio
+    -horas_estimadas
+    -km_estimados
+    -importe_estimado
+}
+class "aviso emitido"     as LPAviso    <<link parameter>> {
+    -cod_aviso
+}
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+' Login
+MMenu     --> PLogin     : <<link>>
+PLogin    o-- FormLogin              : <<aggregation shared>>
+FormLogin ..> SValidar   : <<submit>>
+SValidar  ..> MsgIncorr  : <<build>>
+SValidar  --> MSolicitud : <<link>>
+(SValidar, MSolicitud) .. LPEmp
+
+' Cliente: buscar o crear
+MSolicitud   --> PBuscarCli : <<link>>
+PBuscarCli   o-- FormBuscar             : <<aggregation shared>>
+FormBuscar   ..> SConsCli   : <<submit>>
+SConsCli     ..> PListCli   : <<build>>
+PListCli     *-- DatosCli               : <<composite>>
+PListCli     --> PIntroPres : <<link>>
+(PListCli, PIntroPres) .. LPCli
+MSolicitud   --> PCliNuevo  : <<link>>
+PCliNuevo    o-- FormCliNuevo           : <<aggregation shared>>
+FormCliNuevo ..> SRegCli    : <<submit>>
+SRegCli      --> PIntroPres : <<link>>
+(SRegCli, PIntroPres) .. LPCli
+
+' Presupuesto
+PIntroPres   o-- FormPres               : <<aggregation shared>>
+FormPres     ..> SCalc      : <<submit>>
+(FormPres, SCalc) .. LPCli
+SCalc        ..> PMostPres  : <<build>>
+PMostPres    o-- FormDecis              : <<aggregation shared>>
+FormDecis    ..> SCrearAvi  : <<submit>>
+(FormDecis, SCrearAvi) .. LPPres
+
+' Resultado
+SCrearAvi    ..> PRechaz    : <<build>>
+SCrearAvi    ..> PAvisoOK   : <<build>>
+(SCrearAvi, PAvisoOK) .. LPAviso
+
+@enduml

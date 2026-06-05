@@ -1,0 +1,127 @@
+@startuml
++class "Linea_factura" {
+	- num_fact
+	- id_contrato
+	+getNum_fact()
+	+setNum_fact(num_fact): void
+}
++class "EntradaTabla_ref" {
+	- id_ref
+	- NIF_mbro
+	+getId_ref()
+	+setId_ref(id_ref): void
+	+getNIF_mbro()
+	+setNIF_mbro(NIF_mbro): void
+	+consultar_refTablaMbro(cod_mbro)
+	+registrar_RefTablaMbro(id_ref, NIF_mbro)
+}
++class "Referencia_biblio" {
+	- id_ref
+	- id_bd
+	- título_ref
+	- autor_ref
+	- tipo_ref
+	- resumen
+	+getId_ref()
+	+setId_ref(cod_ref): void
+	+getId_bd()
+	+setId_bd(id_bd): void
+	+getTítulo_ref()
+	+setTítulo_ref(título_ref): void
+	+getAutor_ref()
+	+setAutor_ref(autor_ref): void
+	+getTipo_ref()
+	+setTipo_ref(tipo_ref): void
+	+getResumen()
+	+setResumen(resumen): void
+	+consultar_refBDUni(cod_bd)
+}
++class Factura {
+	- num_fact
+	- fecha_fact
+	- importe
+	+getNum_fact()
+	+setNum_fact(num_fact): void
+	+getFecha_fact()
+	+setFecha_fact(fecha_fact): void
+	+getImporte()
+	+setImporte(importe): void
+}
++class "Miembro_Uni" {
+	- NIF_mbro
+	- id_uni
+	- nom_bro
+	- clave_mbro
+	- user
+	- email
+	+getNIF_mbro()
+	+setNIF_mbro(NIF_mbro): void
+	+getNom_bro()
+	+setNom_bro(nom_bro): void
+	+getId_uni()
+	+setId_uni(id_uni): void
+	+getClave_mbro()
+	+setClave_mbro(clave_mbro): void
+	+getUser()
+	+setUser(user): void
+	+getEmail()
+	+setEmail(email): void
+	+comprobar_mbro(user_mbro, clave_mbro)
+}
++class Universidad {
+	- id_uni
+	- nom_uni
+	- cod_uni
+	- responsable
+	+getId_uni()
+	+setId_uni(id_uni): void
+	+getNom_uni()
+	+setNom_uni(nom_uni): void
+	+getCod_uni()
+	+setCod_uni(cod_uni): void
+	+getResponsable()
+	+setResponsable(responsable): void
+}
++class "BD_Biblio" {
+	- id_bd
+	- nom_bd
+	- precio
+	- tema
+	+getId_bd()
+	+setId_bd(id_bd): void
+	+getNom_bd()
+	+setNom_bd(nom_bd): void
+	+getPrecio()
+	+setPrecio(precio): void
+	+getTema()
+	+setTema(tema): void
+	+cosultar_BDUniMbro(cod_bd)
+}
++class Contrato {
+	- id_contrato
+	- id_uni
+	- id_bd
+	- fecha_ini
+	- fecha_fin
+	+getId_uni()
+	+setId_uni(id_uni): void
+	+getId_bd()
+	+setId_bd(id_bd): void
+	+getFecha_ini()
+	+setFecha_ini(fecha_ini): void
+	+getFecha_fin()
+	+setFecha_fin(fecha_fin): void
+	+getId_contrato()
+	+setId_contrato(id_contrato): void
+	+consultar_BDUni(cod_uni)
+}
+note "BD_biblio=@id_bd+nom_b`+tema+precio\nReferencia=@id_ref+cod_bd+autor+tipo_ref\nUniversidad=@id_uni+nom_uni+responsable+cod_uni\nMiembro=@Nif_mbro+id_uni+nom_mbro+clave_mbro+user+email\nEntradaTablaRef=@NIF_mbro+@cod_ref\nContrato=@id_contrato+idd_bd+id_uni+fecha_ini+fecha_fin\nFactura=@num_fact+fecha_fact+importe\nLínea_fact=@num_fact+@id_contrato" as note_FzwPiiGGAqHkAQj5
+Universidad -- "1..*" Contrato
+BD_Biblio -- "0..*" Contrato
+BD_Biblio -- "1..*" Referencia_biblio
+Universidad -- "0..*" Miembro_Uni
+Factura -- "1..*" Linea_factura
+Contrato -- "1..*" Linea_factura
+Referencia_biblio -- "0..*" EntradaTabla_ref
+Miembro_Uni -- "0..*" EntradaTabla_ref
+@enduml

@@ -1,0 +1,142 @@
+@startuml RRII_BD
+' ============================================================
+' RRII / Erasmus — Diagrama BD estilo AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+class UniversidadEuropea {
+    -<b><back:white>cod_uni</back></b>
+    -nom_uni
+    -resp_RRII_nombre
+    -resp_RRII_tlf
+    -resp_RRII_email
+}
+
+class DepartamentoEuropeo {
+    -<b><back:white>id_depto</back></b>
+    -<color:red>cod_uni</color>
+    -nom_depto
+    -coord_nombre
+    -coord_email
+    -direccion
+    -tlf
+}
+
+class FacultadUPSA {
+    -<b><back:white>cod_fac</back></b>
+    -nom_fac
+}
+
+class CoordinadorUPSA {
+    -<b><back:white>id_coord</back></b>
+    -<color:red>cod_fac</color>
+    -nom_coord
+    -email
+    -extension
+}
+
+class Contrato {
+    -<b><back:white>num_contrato</back></b>
+    -<color:red>cod_uni</color>
+    -fecha_firma
+    -curso_academico
+}
+
+class Convenio {
+    -<b><back:white>id_convenio</back></b>
+    -<color:red>num_contrato</color>
+    -<color:red>id_depto</color>
+    -<color:red>cod_fac</color>
+    -num_plazas_alumnos
+    -num_plazas_profesores
+    -duracion_meses
+}
+
+class AlumnoErasmus {
+    -<b><back:white>num_expediente</back></b>
+    -<color:red>id_convenio</color>
+    -nom_alumno
+    -email
+    -curso
+    -especialidad
+}
+
+class ProfesorErasmus {
+    -<b><back:white>id_profesor</back></b>
+    -<color:red>id_convenio</color>
+    -nom_profesor
+    -fecha_viaje
+    -duracion_dias
+    -horas_docencia
+    -gastos
+}
+
+class PlanConvalidaciones {
+    -<b><back:white>id_plan</back></b>
+    -<color:red>num_expediente</color>
+    -estado
+}
+
+class AsignaturaUPSA {
+    -<b><back:white>cod_asig_upsa</back></b>
+    -<color:red>cod_fac</color>
+    -nom_asig_upsa
+    -creditos
+}
+
+class AsignaturaDestino {
+    -<b><back:white>cod_asig_dest</back></b>
+    -<color:red>id_depto</color>
+    -nom_asig_dest
+    -creditos
+}
+
+class LineaPlan <<asociativa>> {
+    -<b><back:white><color:red>id_plan</color></back></b>
+    -<b><back:white><color:red>cod_asig_upsa</color></back></b>
+    -<b><back:white><color:red>cod_asig_dest</color></back></b>
+    -nota_destino
+    -nota_upsa
+}
+
+' --- Asociaciones ---
+UniversidadEuropea -- "1..*"  DepartamentoEuropeo
+FacultadUPSA       -- "1"     CoordinadorUPSA
+UniversidadEuropea -- "1..*"  Contrato
+Contrato           -- "1..*"  Convenio
+DepartamentoEuropeo -- "0..*" Convenio
+FacultadUPSA       -- "0..*"  Convenio
+Convenio           -- "0..*"  AlumnoErasmus
+Convenio           -- "0..*"  ProfesorErasmus
+AlumnoErasmus      -- "1"     PlanConvalidaciones
+PlanConvalidaciones -- "1..*" LineaPlan
+AsignaturaUPSA     -- "0..*"  LineaPlan
+AsignaturaDestino  -- "0..*"  LineaPlan
+FacultadUPSA       -- "1..*"  AsignaturaUPSA
+DepartamentoEuropeo -- "1..*" AsignaturaDestino
+
+' --- Nota relacional al pie ---
+note as N1
+  UniversidadEuropea=@cod_uni+nom_uni+resp_RRII_nombre+resp_RRII_tlf+resp_RRII_email
+  DepartamentoEuropeo=@id_depto+cod_uni+nom_depto+coord_nombre+coord_email+direccion+tlf
+  FacultadUPSA=@cod_fac+nom_fac
+  CoordinadorUPSA=@id_coord+cod_fac+nom_coord+email+extension
+  Contrato=@num_contrato+cod_uni+fecha_firma+curso_academico
+  Convenio=@id_convenio+num_contrato+id_depto+cod_fac+num_plazas_alumnos+num_plazas_profesores+duracion_meses
+  AlumnoErasmus=@num_expediente+id_convenio+nom_alumno+email+curso+especialidad
+  ProfesorErasmus=@id_profesor+id_convenio+nom_profesor+fecha_viaje+duracion_dias+horas_docencia+gastos
+  PlanConvalidaciones=@id_plan+num_expediente+estado
+  AsignaturaUPSA=@cod_asig_upsa+cod_fac+nom_asig_upsa+creditos
+  AsignaturaDestino=@cod_asig_dest+id_depto+nom_asig_dest+creditos
+  LineaPlan=@id_plan+@cod_asig_upsa+@cod_asig_dest+nota_destino+nota_upsa
+end note
+
+@enduml

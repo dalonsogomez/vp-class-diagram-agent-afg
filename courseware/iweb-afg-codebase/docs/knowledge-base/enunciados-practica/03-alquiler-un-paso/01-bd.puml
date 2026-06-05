@@ -1,0 +1,95 @@
+@startuml AlquilerUnPaso_BD
+' ============================================================
+' Alquiler a un paso — Diagrama BD estilo AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+class Propietario {
+    -<b><back:white>id_propietario</back></b>
+    -NIF_prop
+    -nom_prop
+    -direccion
+    -email
+    -clave
+}
+
+class Inquilino {
+    -<b><back:white>id_inquilino</back></b>
+    -NIF_inq
+    -nom_inq
+    -direccion
+    -email
+    -clave
+}
+
+class Inmueble {
+    -<b><back:white>cod_inmueble</back></b>
+    -<color:red>id_propietario</color>
+    -direccion
+    -num_habitaciones
+    -servicios
+    -precio_dia
+    -precio_mes
+    -activo
+}
+
+class Foto {
+    -<b><back:white>id_foto</back></b>
+    -<color:red>cod_inmueble</color>
+    -url
+    -orden
+}
+
+class Alquiler {
+    -<b><back:white>cod_alquiler</back></b>
+    -<color:red>cod_inmueble</color>
+    -<color:red>id_inquilino</color>
+    -fecha_entrada
+    -fecha_salida
+    -importe
+    -estado
+    -fecha_decision
+}
+
+class OpinionInmueble {
+    -<b><back:white><color:red>cod_alquiler</color></back></b>
+    -comentario
+    -puntuacion
+    -fecha
+}
+
+class OpinionInquilino {
+    -<b><back:white><color:red>cod_alquiler</color></back></b>
+    -comentario
+    -puntuacion
+    -fecha
+}
+
+' --- Asociaciones ---
+Propietario -- "1..*"  Inmueble
+Inmueble    -- "1..*"  Foto
+Inmueble    -- "0..*"  Alquiler
+Inquilino   -- "0..*"  Alquiler
+Alquiler    -- "0..1"  OpinionInmueble
+Alquiler    -- "0..1"  OpinionInquilino
+
+' --- Nota relacional al pie ---
+note as N1
+  Propietario=@id_propietario+NIF_prop+nom_prop+direccion+email+clave
+  Inquilino=@id_inquilino+NIF_inq+nom_inq+direccion+email+clave
+  Inmueble=@cod_inmueble+id_propietario+direccion+num_habitaciones+servicios+precio_dia+precio_mes+activo
+  Foto=@id_foto+cod_inmueble+url+orden
+  Alquiler=@cod_alquiler+cod_inmueble+id_inquilino+fecha_entrada+fecha_salida+importe+estado+fecha_decision
+  OpinionInmueble=@cod_alquiler+comentario+puntuacion+fecha
+  OpinionInquilino=@cod_alquiler+comentario+puntuacion+fecha
+end note
+
+@enduml

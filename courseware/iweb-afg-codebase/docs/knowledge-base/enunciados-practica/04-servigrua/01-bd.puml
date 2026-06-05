@@ -1,0 +1,148 @@
+@startuml Servigrua_BD
+' ============================================================
+' SERVIGRUA — Diagrama BD estilo AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+class TarifaTonelaje {
+    -<b><back:white>tonelaje</back></b>
+    -precio_salida
+    -precio_km
+    -precio_hora
+}
+
+class Grua {
+    -<b><back:white>matricula</back></b>
+    -<color:red>tonelaje</color>
+    -marca
+    -modelo
+}
+
+class Conductor {
+    -<b><back:white>NIF_cond</back></b>
+    -nom_cond
+    -direccion
+    -tlf_cond
+    -sueldo_base
+}
+
+class Cliente {
+    -<b><back:white>NIF_cli</back></b>
+    -nom_cli
+    -direccion
+    -tlf_cli
+}
+
+class Aviso {
+    -<b><back:white>cod_aviso</back></b>
+    -<color:red>NIF_cli</color>
+    -<color:red>matricula</color>
+    -lugar
+    -descripcion
+    -fecha_servicio
+    -hora_servicio
+    -horas_estimadas
+    -km_estimados
+    -horas_reales
+    -km_reales
+    -estado
+    -fecha_albaran
+    -firma_conductor
+    -firma_cliente
+}
+
+class AsignacionDiaria <<asociativa>> {
+    -<b><back:white>fecha</back></b>
+    -<b><back:white><color:red>matricula</color></back></b>
+    -<color:red>NIF_cond</color>
+}
+
+class Factura {
+    -<b><back:white>num_factura</back></b>
+    -<color:red>NIF_cli</color>
+    -fecha_factura
+    -importe_total
+    -pagada
+    -fecha_pago
+}
+
+class LineaFactura <<asociativa>> {
+    -<b><back:white><color:red>num_factura</color></back></b>
+    -<b><back:white><color:red>cod_aviso</color></back></b>
+    -total_albaran
+}
+
+class Acreedor {
+    -<b><back:white>NIF_acre</back></b>
+    -nom_acre
+    -tipo_acreedor
+    -direccion
+    -tlf
+}
+
+class GastoMantenimiento {
+    -<b><back:white>num_gasto</back></b>
+    -<color:red>NIF_acre</color>
+    -<color:red>matricula</color>
+    -concepto
+    -tipo
+    -importe
+    -fecha
+}
+
+class GastoCombustible {
+    -<b><back:white>id_repostaje</back></b>
+    -<color:red>NIF_cond</color>
+    -<color:red>matricula</color>
+    -fecha
+    -importe
+}
+
+class Dieta {
+    -<b><back:white>id_dieta</back></b>
+    -<color:red>NIF_cond</color>
+    -fecha
+    -concepto
+    -importe
+}
+
+' --- Asociaciones ---
+TarifaTonelaje -- "1..*"  Grua
+Cliente        -- "0..*"  Aviso
+Grua           -- "0..*"  Aviso
+Conductor      -- "0..*"  AsignacionDiaria
+Grua           -- "0..*"  AsignacionDiaria
+Cliente        -- "1..*"  Factura
+Factura        -- "1..*"  LineaFactura
+Aviso          -- "0..1"  LineaFactura
+Acreedor       -- "0..*"  GastoMantenimiento
+Grua           -- "0..*"  GastoMantenimiento
+Grua           -- "0..*"  GastoCombustible
+Conductor      -- "0..*"  GastoCombustible
+Conductor      -- "0..*"  Dieta
+
+' --- Nota relacional al pie ---
+note as N1
+  TarifaTonelaje=@tonelaje+precio_salida+precio_km+precio_hora
+  Grua=@matricula+tonelaje+marca+modelo
+  Conductor=@NIF_cond+nom_cond+direccion+tlf_cond+sueldo_base
+  Cliente=@NIF_cli+nom_cli+direccion+tlf_cli
+  Aviso=@cod_aviso+NIF_cli+matricula+lugar+descripcion+fecha_servicio+hora_servicio+horas_estimadas+km_estimados+horas_reales+km_reales+estado+fecha_albaran+firma_conductor+firma_cliente
+  AsignacionDiaria=@fecha+@matricula+NIF_cond
+  Factura=@num_factura+NIF_cli+fecha_factura+importe_total+pagada+fecha_pago
+  LineaFactura=@num_factura+@cod_aviso+total_albaran
+  Acreedor=@NIF_acre+nom_acre+tipo_acreedor+direccion+tlf
+  GastoMantenimiento=@num_gasto+NIF_acre+matricula+concepto+tipo+importe+fecha
+  GastoCombustible=@id_repostaje+NIF_cond+matricula+fecha+importe
+  Dieta=@id_dieta+NIF_cond+fecha+concepto+importe
+end note
+
+@enduml

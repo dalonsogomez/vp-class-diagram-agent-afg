@@ -1,0 +1,148 @@
+@startuml RRII_VL
+' ============================================================
+' RRII / Erasmus — Vista Lógica del proceso
+' "Diseño del Plan de Convalidaciones de un alumno Erasmus"
+' Actor: Coordinador Erasmus de la facultad UPSA
+' Estilo WAE/Conallen AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+' === Páginas cliente ===
+class "Menu Coordinador"          as MMenu       <<página cte>>
+class "login coord"               as PLogin      <<página cte>>
+class "mensaje coord incorr"      as MsgIncorr   <<página cte>>
+class "mostrar lista alumnos"     as PListAlum   <<página cte>>
+class "mostrar detalle alumno"    as PDetAlum    <<página cte>>
+class "mostrar plan actual"       as PMostPlan   <<página cte>>
+class "intro nueva linea plan"    as PIntroLinea <<página cte>>
+class "mostrar asignaturas UPSA"  as PAsigUPSA   <<página cte>>
+class "mostrar asignaturas destino" as PAsigDest <<página cte>>
+class "mensaje linea guardada"    as MsgLineaOK  <<página cte>>
+class "mensaje plan cerrado"      as MsgPlanOK   <<página cte>>
+
+' === Formularios HTML ===
+class "intro_user_clave_coord" as FormLogin   <<formulario HTML>> {
+    -user
+    -clave
+}
+class "decidir_cierre_plan"    as FormCierre  <<formulario HTML>> {
+    -cerrar_plan
+}
+
+' === Páginas servidor ===
+class "validar coord"           as SValidar     <<página servidor>>
+class "consultar alumnos fac"   as SConsAlum    <<página servidor>>
+class "consultar detalle alumno" as SConsDet    <<página servidor>>
+class "consultar plan alumno"   as SConsPlan    <<página servidor>>
+class "consultar asig UPSA"     as SAsigUPSA    <<página servidor>>
+class "consultar asig destino"  as SAsigDest    <<página servidor>>
+class "registrar linea plan"    as SRegLinea    <<página servidor>>
+class "cerrar plan"             as SCerrar      <<página servidor>>
+
+' === Filas de datos repetidas ===
+class "datos alumno fila" as DatosAlum {
+    -num_expediente
+    -nom_alumno
+    -universidad_destino
+    -plan_estado
+}
+class "datos linea plan"  as DatosLinea {
+    -cod_asig_upsa
+    -nom_asig_upsa
+    -cod_asig_dest
+    -nom_asig_dest
+}
+class "datos asignatura UPSA" as DatosAUPSA {
+    -cod_asig_upsa
+    -nom_asig_upsa
+    -creditos
+}
+class "datos asignatura dest" as DatosADest {
+    -cod_asig_dest
+    -nom_asig_dest
+    -creditos
+}
+
+' === Link parameters ===
+class "coord sesion"     as LPCoord <<link parameter>> {
+    -id_coord
+    -cod_fac
+}
+class "alumno sel"       as LPAlumno <<link parameter>> {
+    -num_expediente
+    -id_convenio
+}
+class "plan abierto"     as LPPlan   <<link parameter>> {
+    -id_plan
+    -num_expediente
+    -id_convenio
+}
+class "asig UPSA sel"    as LPAUPSA  <<link parameter>> {
+    -cod_asig_upsa
+    -id_plan
+}
+class "linea completa"   as LPLinea  <<link parameter>> {
+    -id_plan
+    -cod_asig_upsa
+    -cod_asig_dest
+}
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+' Login
+MMenu     --> PLogin      : <<link>>
+PLogin    o-- FormLogin               : <<aggregation shared>>
+FormLogin ..> SValidar    : <<submit>>
+SValidar  ..> MsgIncorr   : <<build>>
+SValidar  --> SConsAlum   : <<link>>
+(SValidar, SConsAlum) .. LPCoord
+
+' Lista alumnos
+SConsAlum ..> PListAlum   : <<build>>
+PListAlum *-- DatosAlum               : <<composite>>
+PListAlum --> SConsDet    : <<link>>
+(PListAlum, SConsDet) .. LPAlumno
+
+' Detalle alumno
+SConsDet  ..> PDetAlum    : <<build>>
+PDetAlum  --> SConsPlan   : <<link>>
+(PDetAlum, SConsPlan) .. LPAlumno
+
+' Plan actual
+SConsPlan ..> PMostPlan   : <<build>>
+PMostPlan *-- DatosLinea              : <<composite>>
+PMostPlan --> SAsigUPSA   : <<link>>
+(PMostPlan, SAsigUPSA) .. LPPlan
+
+' Selección asignatura UPSA
+SAsigUPSA  ..> PAsigUPSA  : <<build>>
+PAsigUPSA  *-- DatosAUPSA             : <<composite>>
+PAsigUPSA  --> SAsigDest  : <<link>>
+(PAsigUPSA, SAsigDest) .. LPAUPSA
+
+' Selección asignatura destino
+SAsigDest  ..> PAsigDest  : <<build>>
+PAsigDest  *-- DatosADest             : <<composite>>
+PAsigDest  --> SRegLinea  : <<link>>
+(PAsigDest, SRegLinea) .. LPLinea
+
+' Línea guardada → volver al plan o cerrarlo
+SRegLinea  ..> MsgLineaOK : <<build>>
+MsgLineaOK --> PMostPlan  : <<link>>
+(MsgLineaOK, PMostPlan) .. LPPlan
+PMostPlan  o-- FormCierre             : <<aggregation shared>>
+FormCierre ..> SCerrar    : <<submit>>
+(FormCierre, SCerrar) .. LPPlan
+SCerrar    ..> MsgPlanOK  : <<build>>
+
+@enduml

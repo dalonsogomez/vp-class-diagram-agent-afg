@@ -1,0 +1,3975 @@
+{
+  "id": "iweb_conallen_profesora",
+  "name": "IWEB/Conallen - estilo profesora",
+  "language": "es",
+  "layout": "manual",
+  "requires_multiplicity": false,
+  "default_attribute_visibility": "-",
+  "default_operation_visibility": "+",
+  "scope": "Class Diagrams de IWEB con extensiones WAE/Conallen.",
+  "diagram_kinds": {
+    "database": {
+      "purpose": "Modelo persistente/tablas.",
+      "class_style": "Clases tipo tabla, atributos sin tipos cuando el ejemplo no los explicita, getters/setters y operaciones de consulta/registro.",
+      "documentation": "Documentar claves primarias/externas con @ en una nota o documentation del diagrama.",
+      "relationship_style": "Asociaciones entre tablas con multiplicidades cuando se pueda justificar."
+    },
+    "navigation": {
+      "purpose": "Mapa de navegacion de pantallas y formularios.",
+      "class_stereotypes": [
+        "pantalla",
+        "formulario"
+      ],
+      "relationship_style": "Asociaciones dirigidas por guardas del flujo: [usuario existe], [uni incorrecta], [a\u00f1adir RefTablaMbro]."
+    },
+    "logical_wae": {
+      "purpose": "Vista logica Web Application Extension.",
+      "class_stereotypes": [
+        "p\u00e1gina cliente",
+        "p\u00e1gina cte",
+        "formulario HTML",
+        "p\u00e1gina servidor",
+        "hoja estilo",
+        "link parameter"
+      ],
+      "relationship_stereotypes": [
+        "build",
+        "submit",
+        "include",
+        "link",
+        "forward"
+      ]
+    },
+    "component_wae": {
+      "purpose": "Vista de componentes/archivos que implementan la vista logica.",
+      "class_stereotypes": [
+        "p\u00e1gina est\u00e1tica",
+        "p\u00e1gina din\u00e1mica",
+        "hoja estilo"
+      ],
+      "relationship_stereotypes": [
+        "build",
+        "submit",
+        "include",
+        "link",
+        "forward"
+      ]
+    },
+    "analysis": {
+      "purpose": "Vista de analisis si el enunciado requiere boundary/control/entity.",
+      "class_stereotypes": [
+        "boundary",
+        "control",
+        "entity"
+      ]
+    }
+  },
+  "rules": {
+    "database": [
+      "Usar nombres de tablas en singular o compuestos con guion bajo, siguiendo el ejemplo: BD_Biblio, Miembro_Uni, EntradaTabla_ref.",
+      "Incluir atributos de clave y datos visibles en el enunciado.",
+      "A\u00f1adir operaciones especificas del caso de uso solo cuando esten justificadas por actividades o secuencias.",
+      "A\u00f1adir getters/setters en tablas persistentes cuando el ejemplo de referencia los muestra."
+    ],
+    "navigation": [
+      "Representar pantallas y formularios como clases estereotipadas.",
+      "Los formularios llevan solo atributos dinamicos introducidos o mostrados al usuario.",
+      "Mantener guardas textuales en las relaciones cuando hay decisiones del flujo."
+    ],
+    "logical_wae": [
+      "Separar pagina cliente, formulario HTML y pagina servidor.",
+      "Usar submit desde formulario hacia pagina servidor.",
+      "Usar build desde pagina servidor hacia pagina cliente generada.",
+      "Usar link/link parameter cuando una seleccion navega pasando un identificador.",
+      "Usar agregacion/composicion visual cuando una pagina contiene datos de referencia o formularios."
+    ],
+    "component_wae": [
+      "Duplicar la equivalencia logica con archivos .html/.php/.css.",
+      "Marcar .html/.css como paginas estaticas u hoja estilo y .php como pagina dinamica."
+    ]
+  },
+  "do_not_rules": [
+    "No usar PlantUML/XMI como ruta final; solo como evidencia de estilo o vista previa.",
+    "No usar Code Engineering/round-trip como via principal cuando el punto de partida es un enunciado.",
+    "No inventar entidades, operaciones ni multiplicidades sin trazabilidad al enunciado o a ejemplos resueltos.",
+    "No persistir datos derivados salvo que el enunciado lo pida expresamente.",
+    "No generar vistas no pedidas por el enunciado salvo que el usuario lo solicite.",
+    "No tocar proyectos .vpp originales; importar sobre copias o proyectos destino indicados."
+  ],
+  "visual_paradigm_recommendation": {
+    "primary_method": "MCP local + plugin Java Visual Paradigm Open API",
+    "secondary_evidence": "PlantUML/PDF/VPP solo como corpus de estilo y validacion.",
+    "rejected_primary_methods": [
+      "Code Engineering",
+      "Round-trip Java/C++/C#",
+      "IDE integration",
+      "PlantUML/XMI como salida final"
+    ],
+    "rationale": "Los enunciados requieren derivar modelos desde requisitos y estilo docente, no sincronizar codigo fuente existente."
+  },
+  "observed": {
+    "stereotypes": [
+      "Extend",
+      "Include",
+      "Link",
+      "Link parameter",
+      "Pagina pte",
+      "Submit",
+      "UseCase",
+      "boundary",
+      "build",
+      "control",
+      "entity",
+      "formulario",
+      "formulario HTML",
+      "formulario html",
+      "hoja estilo",
+      "include",
+      "link",
+      "link parameter",
+      "pagina servidor",
+      "pantalla",
+      "p\u00e1gina cliente",
+      "p\u00e1gina cte",
+      "p\u00e1gina din\u00e1mica",
+      "p\u00e1gina est\u00e1tica",
+      "p\u00e1gina pte",
+      "p\u00e1gina servidor",
+      "submit"
+    ],
+    "class_diagrams": [
+      {
+        "name": "BD gest BDBiblio",
+        "diagram_kind": "database",
+        "classes": [
+          {
+            "name": "BD_Biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd",
+              "precio",
+              "tema"
+            ],
+            "operations": [
+              "getId_bd",
+              "setId_bd",
+              "getNom_bd",
+              "setNom_bd",
+              "getPrecio",
+              "setPrecio",
+              "getTema",
+              "setTema",
+              "cosultar_BDUniMbro"
+            ]
+          },
+          {
+            "name": "Contrato",
+            "stereotypes": [],
+            "attributes": [
+              "id_contrato",
+              "id_uni",
+              "id_bd",
+              "fecha_ini",
+              "fecha_fin"
+            ],
+            "operations": [
+              "getId_uni",
+              "setId_uni",
+              "getId_bd",
+              "setId_bd",
+              "getFecha_ini",
+              "setFecha_ini",
+              "getFecha_fin",
+              "setFecha_fin",
+              "getId_contrato",
+              "setId_contrato",
+              "consultar_BDUni"
+            ]
+          },
+          {
+            "name": "Universidad",
+            "stereotypes": [],
+            "attributes": [
+              "id_uni",
+              "nom_uni",
+              "cod_uni",
+              "responsable"
+            ],
+            "operations": [
+              "getId_uni",
+              "setId_uni",
+              "getNom_uni",
+              "setNom_uni",
+              "getCod_uni",
+              "setCod_uni",
+              "getResponsable",
+              "setResponsable"
+            ]
+          },
+          {
+            "name": "Miembro_Uni",
+            "stereotypes": [],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni",
+              "nom_bro",
+              "clave_mbro",
+              "user",
+              "email"
+            ],
+            "operations": [
+              "getNIF_mbro",
+              "setNIF_mbro",
+              "getNom_bro",
+              "setNom_bro",
+              "getId_uni",
+              "setId_uni",
+              "getClave_mbro",
+              "setClave_mbro",
+              "getUser",
+              "setUser",
+              "getEmail",
+              "setEmail",
+              "comprobar_mbro"
+            ]
+          },
+          {
+            "name": "Factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "fecha_fact",
+              "importe"
+            ],
+            "operations": [
+              "getNum_fact",
+              "setNum_fact",
+              "getFecha_fact",
+              "setFecha_fact",
+              "getImporte",
+              "setImporte"
+            ]
+          },
+          {
+            "name": "Referencia_biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "id_bd",
+              "t\u00edtulo_ref",
+              "autor_ref",
+              "tipo_ref",
+              "resumen"
+            ],
+            "operations": [
+              "getId_ref",
+              "setId_ref",
+              "getId_bd",
+              "setId_bd",
+              "getT\u00edtulo_ref",
+              "setT\u00edtulo_ref",
+              "getAutor_ref",
+              "setAutor_ref",
+              "getTipo_ref",
+              "setTipo_ref",
+              "getResumen",
+              "setResumen",
+              "consultar_refBDUni"
+            ]
+          },
+          {
+            "name": "EntradaTabla_ref",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": [
+              "getId_ref",
+              "setId_ref",
+              "getNIF_mbro",
+              "setNIF_mbro",
+              "consultar_refTablaMbro",
+              "registrar_RefTablaMbro"
+            ]
+          },
+          {
+            "name": "Linea_factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "id_contrato"
+            ],
+            "operations": [
+              "getNum_fact",
+              "setNum_fact"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Universidad",
+            "to": "Contrato",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "BD_Biblio",
+            "to": "Contrato",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "BD_Biblio",
+            "to": "Referencia_biblio",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Universidad",
+            "to": "Miembro_Uni",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Factura",
+            "to": "Linea_factura",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Contrato",
+            "to": "Linea_factura",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Referencia_biblio",
+            "to": "EntradaTabla_ref",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Miembro_Uni",
+            "to": "EntradaTabla_ref",
+            "stereotypes": []
+          }
+        ]
+      },
+      {
+        "name": "Mapa Navegaci\u00f3n Gest Tabla Ref",
+        "diagram_kind": "navigation",
+        "classes": [
+          {
+            "name": "opcionesAccesoMbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Validaci\u00f3n Mbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro usurio clave mbro",
+            "stereotypes": [
+              "formulario"
+            ],
+            "attributes": [
+              "user_mbro",
+              "clave_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Introducci\u00f3n datos Mbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos_Mbro",
+            "stereotypes": [
+              "formulario"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "nom_mbro",
+              "email_mbro",
+              "clave_uni_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje usuario existe",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje uni incorrecta",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos_user+clave mbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [
+              "user_mbro",
+              "clave_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "listado Tabla Ref Mbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [
+              "nombre_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "datos referencia Tabla",
+            "stereotypes": [],
+            "attributes": [
+              "t\u00edtulo",
+              "autores",
+              "fecha_publi",
+              "edici\u00f3n",
+              "lugar_pub"
+            ],
+            "operations": []
+          },
+          {
+            "name": "menu Tabla Ref",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "confirmaci\u00f3n bajaRefTabla",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [
+              "t\u00edtulo_ref"
+            ],
+            "operations": []
+          },
+          {
+            "name": "baja_ref",
+            "stereotypes": [
+              "formulario"
+            ],
+            "attributes": [
+              "respuesta_baja"
+            ],
+            "operations": []
+          },
+          {
+            "name": "listado BD_UniMbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos_BD_UniMbro",
+            "stereotypes": [],
+            "attributes": [
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "listado Ref BD ",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos ref BD UniMbro",
+            "stereotypes": [],
+            "attributes": [
+              "t\u00edtulo",
+              "autores",
+              "lugar_pub",
+              "fecha_pub",
+              "editor"
+            ],
+            "operations": []
+          },
+          {
+            "name": "confirmaci\u00f3n altaRef TablaRefMbro",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [
+              "t\u00edtulo",
+              "autores",
+              "fecha_pub",
+              "lugar_pub",
+              "editor"
+            ],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Validaci\u00f3n Mbro",
+            "to": "intro usurio clave mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[mbro registrado]",
+            "from": "opcionesAccesoMbro",
+            "to": "intro usurio clave mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Introducci\u00f3n datos Mbro",
+            "to": "datos_Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[mbro NO registrado]",
+            "from": "opcionesAccesoMbro",
+            "to": "datos_Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos_Mbro",
+            "to": "mensaje usuario existe",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[uni incorrecta]",
+            "from": "datos_Mbro",
+            "to": "mensaje uni incorrecta",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[mbro nuevo uni correcta]",
+            "from": "datos_Mbro",
+            "to": "datos_user+clave mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos_user+clave mbro",
+            "to": "intro usurio clave mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro usurio clave mbro",
+            "to": "listado Tabla Ref Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado Tabla Ref Mbro",
+            "to": "datos referencia Tabla",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado Tabla Ref Mbro",
+            "to": "menu Tabla Ref",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[eliminar RefTablaMbro]",
+            "from": "menu Tabla Ref",
+            "to": "confirmaci\u00f3n bajaRefTabla",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "confirmaci\u00f3n bajaRefTabla",
+            "to": "baja_ref",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "[a\u00f1adir RefTablaMbro]",
+            "from": "menu Tabla Ref",
+            "to": "listado BD_UniMbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado BD_UniMbro",
+            "to": "datos_BD_UniMbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado BD_UniMbro",
+            "to": "listado Ref BD ",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado Ref BD ",
+            "to": "datos ref BD UniMbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "listado Ref BD ",
+            "to": "confirmaci\u00f3n altaRef TablaRefMbro",
+            "stereotypes": []
+          }
+        ]
+      },
+      {
+        "name": "vista L\u00d3GICO Gesti\u00f3n TablaREfMbro",
+        "diagram_kind": "logical_wae",
+        "classes": [
+          {
+            "name": "Menu Entrada Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mbro existente",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro_user_clave_mbro",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "user",
+              "clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "dat_mbro_nuevo",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "nom_mbro",
+              "email_mbro",
+              "clave_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mbro nuevo",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Tabal Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mbro seleccionado",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar user clave mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "user",
+              "clave_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro existe",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "nom_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "datos referencia Tabla Mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Baja",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "ref_baja",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "confirmar baja",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "respuesta_baja"
+            ],
+            "operations": []
+          },
+          {
+            "name": "eliminarRef Tabla",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "consultar bd Uni Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_uni",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "datos bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultar ref bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "bd uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_bd",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "dato ref bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": [],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "ref_alta Tabla",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro existente",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro nuevo",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro existente",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro nuevo",
+            "to": "dat_mbro_nuevo",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro_user_clave_mbro",
+            "to": "validar mbro",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Consultar Ref Tabal Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Menu Entrada Mbro",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "dat_mbro_nuevo",
+            "to": "registrar mbro",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje mbro existe",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mostrar user clave mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar user clave mbro",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Tabal Mbro",
+            "to": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "datos referencia Tabla Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "ref_baja",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "Consultar Ref Baja",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Baja",
+            "to": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar ref baja Tabla",
+            "to": "confirmar baja",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "confirmar baja",
+            "to": "eliminarRef Tabla",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "consultar bd Uni Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar bd Uni Mbro",
+            "to": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado bd uni mbro",
+            "to": "datos bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "bd uni mbro",
+            "from": "mostrar listado bd uni mbro",
+            "to": "consultar ref bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar ref bd uni mbro",
+            "to": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "dato ref bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "build"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Vista componentes gest tabla Ref Mbro",
+        "diagram_kind": "component_wae",
+        "classes": [
+          {
+            "name": "ref_alta Tabla",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": [],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "dato ref bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "bd uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_bd",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultar ref bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_uni",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultar bd Uni Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "eliminarRef Tabla",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "confirmar baja",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "respuesta_baja"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "ref_baja",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Baja",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos referencia Tabla Mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "nom_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro existe",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar user clave mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "user",
+              "clave_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mbro seleccionado",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Tabal Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "dat_mbro_nuevo",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "nom_mbro",
+              "email_mbro",
+              "clave_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mbro nuevo",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro_user_clave_mbro",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "user",
+              "clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mbro existente",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu Entrada Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "menu_emtrada_mbro.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "form_user_clave_mbro.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "form_mbro_nuevo.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar_mbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "consulta_tablaREf_mbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "listado Ref Tabla Mbro.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "consulta_ref_bajaTablaMbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "eliminar_ref_bajaTabla.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "consultar_bd_uni_mbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "consultar_ref_bd_uni_mbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "alta_ref_tablaMbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "alta_mbro.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro existente",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro nuevo",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro existente",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro nuevo",
+            "to": "dat_mbro_nuevo",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro_user_clave_mbro",
+            "to": "validar mbro",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Consultar Ref Tabal Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Menu Entrada Mbro",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "dat_mbro_nuevo",
+            "to": "registrar mbro",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje mbro existe",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mostrar user clave mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar user clave mbro",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Tabal Mbro",
+            "to": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "datos referencia Tabla Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "ref_baja",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "Consultar Ref Baja",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Baja",
+            "to": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar ref baja Tabla",
+            "to": "confirmar baja",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "confirmar baja",
+            "to": "eliminarRef Tabla",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "consultar bd Uni Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar bd Uni Mbro",
+            "to": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado bd uni mbro",
+            "to": "datos bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "bd uni mbro",
+            "from": "mostrar listado bd uni mbro",
+            "to": "consultar ref bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar ref bd uni mbro",
+            "to": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "dato ref bd uni mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          }
+        ]
+      },
+      {
+        "name": "Mapa Navegacion Alta Usuarios",
+        "diagram_kind": "navigation",
+        "classes": [
+          {
+            "name": "Validar Admin",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Intro datos admin",
+            "stereotypes": [
+              "formulario"
+            ],
+            "attributes": [
+              "usuario",
+              "clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje admin inv\u00e1lido",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Men\u00fa gesti\u00f3n usuarios",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro nuevo user",
+            "stereotypes": [
+              "formulario"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Introducir usuario",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Mostrar error clave",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Mostrar error usuario existe",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [
+              "nombre_usuario"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Mostrar \u00e9xito alta",
+            "stereotypes": [
+              "pantalla"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Validar Admin",
+            "to": "Intro datos admin",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Intro datos admin",
+            "to": "mensaje admin inv\u00e1lido",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "clave<5caract",
+            "from": "Intro datos admin",
+            "to": "Men\u00fa gesti\u00f3n usuarios",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Introducir usuario",
+            "to": "intro nuevo user",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "opci\u00f3n_AltaUsuario.",
+            "from": "Men\u00fa gesti\u00f3n usuarios",
+            "to": "intro nuevo user",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "clave<5 caract",
+            "from": "intro nuevo user",
+            "to": "Mostrar error clave",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "usuario existe",
+            "from": "intro nuevo user",
+            "to": "Mostrar error usuario existe",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "usuario no existe",
+            "from": "intro nuevo user",
+            "to": "Mostrar \u00e9xito alta",
+            "stereotypes": []
+          }
+        ]
+      },
+      {
+        "name": "BD Alta usuarios",
+        "diagram_kind": "database",
+        "classes": [
+          {
+            "name": "Usuario",
+            "stereotypes": [],
+            "attributes": [
+              "id_user",
+              "nombre_user",
+              "clave_user"
+            ],
+            "operations": [
+              "getId_user",
+              "setId_user",
+              "getNombre_user",
+              "setNombre_user",
+              "getClave_user",
+              "setClave_user",
+              "comprobar_existencia",
+              "registrar_usuario"
+            ]
+          }
+        ],
+        "relationships": []
+      },
+      {
+        "name": "Vista L\u00f3gica Registrar Usuario + Valid admin",
+        "diagram_kind": "logical_wae",
+        "classes": [
+          {
+            "name": "intro_datos_admin",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos admin",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "nom_admin",
+              "clave_admin"
+            ],
+            "operations": []
+          },
+          {
+            "name": "validar admin",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje error admin",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu gesti\u00f3n usuarios",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Estilo men\u00fa",
+            "stereotypes": [
+              "hoja estilo"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro datos alta usuario",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos alta usuario",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "nom_usuario",
+              "clave_usuario",
+              "repetir_clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Registrar usuario",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar datos usuario",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje error clave user",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje error usuario existe",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [
+              "nom_usuario"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje \u00e9xito alta usuario",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro_datos_admin",
+            "to": "datos admin",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos admin",
+            "to": "validar admin",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar admin",
+            "to": "mensaje error admin",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar admin",
+            "to": "Menu gesti\u00f3n usuarios",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu gesti\u00f3n usuarios",
+            "to": "Estilo men\u00fa",
+            "stereotypes": [
+              "include"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu gesti\u00f3n usuarios",
+            "to": "intro datos alta usuario",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro datos alta usuario",
+            "to": "datos alta usuario",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos alta usuario",
+            "to": "Registrar usuario",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "validar datos usuario",
+            "stereotypes": [
+              "include"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar datos usuario",
+            "to": "mensaje error clave user",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "mensaje error usuario existe",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "mensaje \u00e9xito alta usuario",
+            "stereotypes": [
+              "build"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Vista componentes Reg. usuario + Valid Admin",
+        "diagram_kind": "component_wae",
+        "classes": [
+          {
+            "name": "mensaje \u00e9xito alta usuario",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje error usuario existe",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [
+              "nom_usuario"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje error clave user",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar datos usuario",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Registrar usuario",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos alta usuario",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "nom_usuario",
+              "clave_usuario",
+              "repetir_clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "intro datos alta usuario",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Estilo men\u00fa",
+            "stereotypes": [
+              "hoja estilo"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu gesti\u00f3n usuarios",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje error admin",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar admin",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos admin",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "nom_admin",
+              "clave_admin"
+            ],
+            "operations": []
+          },
+          {
+            "name": "intro_datos_admin",
+            "stereotypes": [
+              "p\u00e1gina cliente"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "estilo_formatoMenu.css",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu_Administraci\u00f3n.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro_datos_admin.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "valid_datos_admin.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro_datos_user.html",
+            "stereotypes": [
+              "p\u00e1gina est\u00e1tica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "alta_usuario.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "valid_datos_usuario.php",
+            "stereotypes": [
+              "p\u00e1gina din\u00e1mica"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro_datos_admin",
+            "to": "datos admin",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos admin",
+            "to": "validar admin",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar admin",
+            "to": "mensaje error admin",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar admin",
+            "to": "Menu gesti\u00f3n usuarios",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu gesti\u00f3n usuarios",
+            "to": "Estilo men\u00fa",
+            "stereotypes": [
+              "include"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu gesti\u00f3n usuarios",
+            "to": "intro datos alta usuario",
+            "stereotypes": [
+              "link"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro datos alta usuario",
+            "to": "datos alta usuario",
+            "stereotypes": []
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "datos alta usuario",
+            "to": "Registrar usuario",
+            "stereotypes": [
+              "submit"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "validar datos usuario",
+            "stereotypes": [
+              "include"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar datos usuario",
+            "to": "mensaje error clave user",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "mensaje error usuario existe",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Registrar usuario",
+            "to": "mensaje \u00e9xito alta usuario",
+            "stereotypes": [
+              "build"
+            ]
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          },
+          {
+            "type": "dependency",
+            "name": "",
+            "from": "",
+            "to": "",
+            "stereotypes": []
+          }
+        ]
+      }
+    ],
+    "source_projects": [
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/biblio/Gestion_BDBIblio (2).vpp",
+        "diagram_count": 12,
+        "class_diagram_count": 4,
+        "class_diagrams": [
+          {
+            "name": "BD gest BDBiblio",
+            "diagram_kind": "database",
+            "class_count": 8,
+            "relationship_count": 8,
+            "stereotypes": []
+          },
+          {
+            "name": "Mapa Navegaci\u00f3n Gest Tabla Ref",
+            "diagram_kind": "navigation",
+            "class_count": 18,
+            "relationship_count": 18,
+            "stereotypes": [
+              "formulario",
+              "pantalla"
+            ]
+          },
+          {
+            "name": "vista L\u00d3GICO Gesti\u00f3n TablaREfMbro",
+            "diagram_kind": "logical_wae",
+            "class_count": 31,
+            "relationship_count": 27,
+            "stereotypes": [
+              "build",
+              "formulario HTML",
+              "link",
+              "link parameter",
+              "p\u00e1gina cte",
+              "p\u00e1gina servidor",
+              "submit"
+            ]
+          },
+          {
+            "name": "Vista componentes gest tabla Ref Mbro",
+            "diagram_kind": "component_wae",
+            "class_count": 43,
+            "relationship_count": 49,
+            "stereotypes": [
+              "build",
+              "formulario HTML",
+              "link",
+              "link parameter",
+              "p\u00e1gina cte",
+              "p\u00e1gina din\u00e1mica",
+              "p\u00e1gina est\u00e1tica",
+              "p\u00e1gina servidor",
+              "submit"
+            ]
+          }
+        ],
+        "stereotypes": [
+          "Extend",
+          "Include",
+          "UseCase",
+          "boundary",
+          "build",
+          "control",
+          "entity",
+          "formulario",
+          "formulario HTML",
+          "link",
+          "link parameter",
+          "pantalla",
+          "p\u00e1gina cte",
+          "p\u00e1gina din\u00e1mica",
+          "p\u00e1gina est\u00e1tica",
+          "p\u00e1gina servidor",
+          "submit"
+        ],
+        "warnings": []
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/reference/AltaUsuarios.vpp",
+        "diagram_count": 12,
+        "class_diagram_count": 4,
+        "class_diagrams": [
+          {
+            "name": "Mapa Navegacion Alta Usuarios",
+            "diagram_kind": "navigation",
+            "class_count": 9,
+            "relationship_count": 8,
+            "stereotypes": [
+              "formulario",
+              "pantalla"
+            ]
+          },
+          {
+            "name": "BD Alta usuarios",
+            "diagram_kind": "database",
+            "class_count": 1,
+            "relationship_count": 0,
+            "stereotypes": []
+          },
+          {
+            "name": "Vista L\u00f3gica Registrar Usuario + Valid admin",
+            "diagram_kind": "logical_wae",
+            "class_count": 13,
+            "relationship_count": 12,
+            "stereotypes": [
+              "build",
+              "formulario HTML",
+              "hoja estilo",
+              "include",
+              "link",
+              "p\u00e1gina cliente",
+              "p\u00e1gina servidor",
+              "submit"
+            ]
+          },
+          {
+            "name": "Vista componentes Reg. usuario + Valid Admin",
+            "diagram_kind": "component_wae",
+            "class_count": 20,
+            "relationship_count": 25,
+            "stereotypes": [
+              "build",
+              "formulario HTML",
+              "hoja estilo",
+              "include",
+              "link",
+              "p\u00e1gina cliente",
+              "p\u00e1gina din\u00e1mica",
+              "p\u00e1gina est\u00e1tica",
+              "p\u00e1gina servidor",
+              "submit"
+            ]
+          }
+        ],
+        "stereotypes": [
+          "Include",
+          "UseCase",
+          "boundary",
+          "build",
+          "control",
+          "entity",
+          "formulario",
+          "formulario HTML",
+          "hoja estilo",
+          "include",
+          "link",
+          "pantalla",
+          "p\u00e1gina cliente",
+          "p\u00e1gina din\u00e1mica",
+          "p\u00e1gina est\u00e1tica",
+          "p\u00e1gina servidor",
+          "submit"
+        ],
+        "warnings": []
+      }
+    ],
+    "source_documents": [
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/reference/Tema2_IWeb.pdf",
+        "kind": "pdf",
+        "pages": 43,
+        "warnings": [],
+        "terms": [
+          "base de datos"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/reference/Tema3_ModeladoWeb_AFG.pdf",
+        "kind": "pdf",
+        "pages": 71,
+        "warnings": [],
+        "terms": [
+          "conallen",
+          "mapa de navegaci\u00f3n",
+          "p\u00e1gina servidor",
+          "formulario html",
+          "base de datos",
+          "diagrama de clases"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/reference/Resumen_Modelado_WEB_final.pdf",
+        "kind": "pdf",
+        "pages": 3,
+        "warnings": [],
+        "terms": [
+          "conallen",
+          "mapa de navegaci\u00f3n",
+          "p\u00e1gina servidor",
+          "formulario html",
+          "base de datos",
+          "diagrama de clases"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/biblio/bd_bibloograficas_IWEB.pdf",
+        "kind": "pdf",
+        "pages": 3,
+        "warnings": [],
+        "terms": [
+          "conallen",
+          "base de datos",
+          "diagrama de clases"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/healthtrack/Memoria modelado Web HealthTrack (1).pdf",
+        "kind": "pdf",
+        "pages": 22,
+        "warnings": [],
+        "terms": [
+          "conallen",
+          "mapa de navegaci\u00f3n",
+          "p\u00e1gina servidor",
+          "formulario html",
+          "base de datos"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/healthtrack/ExamenZacariasPDF.pdf",
+        "kind": "pdf",
+        "pages": 2,
+        "warnings": [],
+        "terms": [
+          "diagrama de clases"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/reference/VP_Users_Guide.pdf",
+        "kind": "pdf",
+        "pages": 0,
+        "warnings": [
+          "Large PDF kept as local reference metadata; full OCR/text extraction skipped by default."
+        ],
+        "terms": []
+      }
+    ],
+    "source_pumls": [
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/biblio/BD_gest_BDBiblio.puml",
+        "diagram_kind": "database",
+        "class_count": 8,
+        "relationship_count": 8,
+        "stereotypes": [],
+        "classes": [
+          {
+            "name": "Linea_factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "id_contrato"
+            ],
+            "operations": [
+              "getNum_fact()",
+              "setNum_fact(num_fact): void"
+            ]
+          },
+          {
+            "name": "EntradaTabla_ref",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": [
+              "getId_ref()",
+              "setId_ref(id_ref): void",
+              "getNIF_mbro()",
+              "setNIF_mbro(NIF_mbro): void",
+              "consultar_refTablaMbro(cod_mbro)",
+              "registrar_RefTablaMbro(id_ref, NIF_mbro)"
+            ]
+          },
+          {
+            "name": "Referencia_biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "id_bd",
+              "t\u00edtulo_ref",
+              "autor_ref",
+              "tipo_ref",
+              "resumen"
+            ],
+            "operations": [
+              "getId_ref()",
+              "setId_ref(cod_ref): void",
+              "getId_bd()",
+              "setId_bd(id_bd): void",
+              "getT\u00edtulo_ref()",
+              "setT\u00edtulo_ref(t\u00edtulo_ref): void",
+              "getAutor_ref()",
+              "setAutor_ref(autor_ref): void",
+              "getTipo_ref()",
+              "setTipo_ref(tipo_ref): void",
+              "getResumen()",
+              "setResumen(resumen): void",
+              "consultar_refBDUni(cod_bd)"
+            ]
+          },
+          {
+            "name": "Factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "fecha_fact",
+              "importe"
+            ],
+            "operations": [
+              "getNum_fact()",
+              "setNum_fact(num_fact): void",
+              "getFecha_fact()",
+              "setFecha_fact(fecha_fact): void",
+              "getImporte()",
+              "setImporte(importe): void"
+            ]
+          },
+          {
+            "name": "Miembro_Uni",
+            "stereotypes": [],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni",
+              "nom_bro",
+              "clave_mbro",
+              "user",
+              "email"
+            ],
+            "operations": [
+              "getNIF_mbro()",
+              "setNIF_mbro(NIF_mbro): void",
+              "getNom_bro()",
+              "setNom_bro(nom_bro): void",
+              "getId_uni()",
+              "setId_uni(id_uni): void",
+              "getClave_mbro()",
+              "setClave_mbro(clave_mbro): void",
+              "getUser()",
+              "setUser(user): void",
+              "getEmail()",
+              "setEmail(email): void",
+              "comprobar_mbro(user_mbro, clave_mbro)"
+            ]
+          },
+          {
+            "name": "Universidad",
+            "stereotypes": [],
+            "attributes": [
+              "id_uni",
+              "nom_uni",
+              "cod_uni",
+              "responsable"
+            ],
+            "operations": [
+              "getId_uni()",
+              "setId_uni(id_uni): void",
+              "getNom_uni()",
+              "setNom_uni(nom_uni): void",
+              "getCod_uni()",
+              "setCod_uni(cod_uni): void",
+              "getResponsable()",
+              "setResponsable(responsable): void"
+            ]
+          },
+          {
+            "name": "BD_Biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd",
+              "precio",
+              "tema"
+            ],
+            "operations": [
+              "getId_bd()",
+              "setId_bd(id_bd): void",
+              "getNom_bd()",
+              "setNom_bd(nom_bd): void",
+              "getPrecio()",
+              "setPrecio(precio): void",
+              "getTema()",
+              "setTema(tema): void",
+              "cosultar_BDUniMbro(cod_bd)"
+            ]
+          },
+          {
+            "name": "Contrato",
+            "stereotypes": [],
+            "attributes": [
+              "id_contrato",
+              "id_uni",
+              "id_bd",
+              "fecha_ini",
+              "fecha_fin"
+            ],
+            "operations": [
+              "getId_uni()",
+              "setId_uni(id_uni): void",
+              "getId_bd()",
+              "setId_bd(id_bd): void",
+              "getFecha_ini()",
+              "setFecha_ini(fecha_ini): void",
+              "getFecha_fin()",
+              "setFecha_fin(fecha_fin): void",
+              "getId_contrato()",
+              "setId_contrato(id_contrato): void",
+              "consultar_BDUni(cod_uni)"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/biblio/vista_L_GICO_Gesti_n_TablaREfMbro.puml",
+        "diagram_kind": "logical_wae",
+        "class_count": 31,
+        "relationship_count": 27,
+        "stereotypes": [
+          "formulario html",
+          "link parameter",
+          "p\u00e1gina cte",
+          "p\u00e1gina servidor"
+        ],
+        "classes": [
+          {
+            "name": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "ref_alta Tabla",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": [],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "dato ref bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "bd uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_bd",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultar ref bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd"
+            ],
+            "operations": []
+          },
+          {
+            "name": "uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_uni",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultar bd Uni Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "eliminarRef Tabla",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "confirmar baja",
+            "stereotypes": [
+              "formulario html"
+            ],
+            "attributes": [
+              "respuesta_baja"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "ref_baja",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Baja",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "datos referencia Tabla Mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "nom_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro existe",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar user clave mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "user",
+              "clave_mbro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mbro seleccionado",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Consultar Ref Tabal Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "dat_mbro_nuevo",
+            "stereotypes": [
+              "formulario html"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "nom_mbro",
+              "email_mbro",
+              "clave_uni"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mbro nuevo",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "intro_user_clave_mbro",
+            "stereotypes": [
+              "formulario html"
+            ],
+            "attributes": [
+              "user",
+              "clave"
+            ],
+            "operations": []
+          },
+          {
+            "name": "mbro existente",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Menu Entrada Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/healthtrack/BaseDeDatos.puml",
+        "diagram_kind": "database",
+        "class_count": 11,
+        "relationship_count": 9,
+        "stereotypes": [],
+        "classes": [
+          {
+            "name": "Especialidad",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Especialidad",
+              "Nombre_Especialidad"
+            ],
+            "operations": []
+          },
+          {
+            "name": "Expediente_Clinico",
+            "stereotypes": [],
+            "attributes": [
+              "Id_ExpedienteClinico",
+              "Id_Cita",
+              "Diagnostico",
+              "Tratamiento"
+            ],
+            "operations": [
+              "getId_ExpedienteClinico()",
+              "setId_ExpedienteClinico(Id_ExpedienteClinico): void",
+              "getDiagnostico()",
+              "setDiagnostico(Diagnostico): void",
+              "getTratamiento()",
+              "setTratamiento(Tratamiento): void",
+              "getId_Cita()",
+              "setId_Cita(Id_Cita): void"
+            ]
+          },
+          {
+            "name": "Encuesta",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Encuesta",
+              "Id_Cita",
+              "Puntuacion",
+              "Comentario"
+            ],
+            "operations": [
+              "getId_Encuesta()",
+              "setId_Encuesta(Id_Encuesta): void",
+              "getPuntuacion()",
+              "setPuntuacion(Puntuacion): void",
+              "getComentario()",
+              "setComentario(Comentario): void",
+              "getId_Cita()",
+              "setId_Cita(Id_Cita): void"
+            ]
+          },
+          {
+            "name": "Recordatorio",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Recordatorio",
+              "Id_Cita",
+              "Mensaje"
+            ],
+            "operations": [
+              "getId_Recordatorio()",
+              "setId_Recordatorio(Id_Recordatorio): void",
+              "getMensaje()",
+              "setMensaje(Mensaje): void",
+              "getId_Cita()",
+              "setId_Cita(Id_Cita): void"
+            ]
+          },
+          {
+            "name": "Historial",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Historial",
+              "Id_Paciente",
+              "Id_ExpedienteClinico",
+              "Descripcion"
+            ],
+            "operations": [
+              "getId_Historial()",
+              "setId_Historial(Id_Historial): void",
+              "getDescripcion()",
+              "setDescripcion(Descripcion): void",
+              "getId_Paciente()",
+              "setId_Paciente(Id_Paciente): void",
+              "getId_ExpedienteClinico()",
+              "setId_ExpedienteClinico(Id_ExpedienteClinico): void"
+            ]
+          },
+          {
+            "name": "Horario",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Horario",
+              "Id_Medico",
+              "Id_Cita",
+              "MesA\u00f1o"
+            ],
+            "operations": [
+              "getId_Horario()",
+              "setId_Horario(Id_Horario): void",
+              "getMesA\u00f1o()",
+              "setMesA\u00f1o(MesA\u00f1o): void",
+              "getId_Medico()",
+              "setId_Medico(Id_Medico): void",
+              "getId_Cita()",
+              "setId_Cita(Id_Cita): void"
+            ]
+          },
+          {
+            "name": "Sala",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Sala",
+              "Num_Sala",
+              "Modulo"
+            ],
+            "operations": [
+              "getId_Sala()",
+              "setId_Sala(Id_Sala): void",
+              "getNum_Sala()",
+              "setNum_Sala(Num_Sala): void",
+              "getModulo()",
+              "setModulo(Modulo): void"
+            ]
+          },
+          {
+            "name": "Cita",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Cita",
+              "Id_Medico",
+              "Id_Paciente",
+              "Id_Sala",
+              "Id_Especialidad",
+              "Estado",
+              "Fecha"
+            ],
+            "operations": [
+              "getId_Cita()",
+              "setId_Cita(Id_Cita): void",
+              "getEstado()",
+              "setEstado(Estado): void",
+              "getFecha()",
+              "setFecha(Fecha): void",
+              "getId_Medico()",
+              "setId_Medico(Id_Medico): void",
+              "getId_Paciente()",
+              "setId_Paciente(Id_Paciente): void",
+              "getId_Sala()",
+              "setId_Sala(Id_Sala): void"
+            ]
+          },
+          {
+            "name": "Medico",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Medico",
+              "Especialidad",
+              "Contrase\u00f1a",
+              "Nombre_Medico",
+              "DNI_Medico",
+              "Telefono_Medico",
+              "Licencia"
+            ],
+            "operations": [
+              "getId_Medico()",
+              "setId_Medico(Id_Medico): void",
+              "getContrase\u00f1a()",
+              "setContrase\u00f1a(Contrase\u00f1a): void",
+              "getNombre_Medico()",
+              "getDNI_Medico()",
+              "setNombre_Medico(Nombre_Medico): void",
+              "setDNI_Medico(DNI_Medico): void",
+              "getTelefono_Medico()",
+              "setTelefono_Medico(Telefono_Medico): void",
+              "getEspecialidad()",
+              "setEspecialidad(Especialidad): void",
+              "getLicencia()",
+              "setLicencia(Licencia): void"
+            ]
+          },
+          {
+            "name": "Administrador",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Administrador",
+              "Contrase\u00f1a_Admin"
+            ],
+            "operations": [
+              "getId_Administrador()",
+              "setId_Administrador(Id_Administrador): void",
+              "getContrase\u00f1a()",
+              "setContrase\u00f1a(Contrase\u00f1a): void"
+            ]
+          },
+          {
+            "name": "Paciente",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Paciente",
+              "Contrase\u00f1a",
+              "Nombre_Paciente",
+              "DNI_Paciente",
+              "Genero",
+              "Direccion",
+              "FechaNaci",
+              "Telefono_Paciente",
+              "Seguro"
+            ],
+            "operations": [
+              "getId_Paciente()",
+              "setId_Paciente(Id_Paciente): void",
+              "getContrase\u00f1a()",
+              "setContrase\u00f1a(Contrase\u00f1a): void",
+              "getNombre_Paciente()",
+              "setNombre_Paciente(Nombre_Paciente): void",
+              "getDNI_Paciente()",
+              "setDNI_Paciente(DNI_Paciente): void",
+              "getGenero()",
+              "setGenero(Genero): void",
+              "getDireccion()",
+              "setDireccion(Direccion): void",
+              "getFechaNaci()",
+              "setFechaNaci(FechaNaci): void",
+              "getTelefono_Paciente()",
+              "setTelefono_Paciente(Telefono_Paciente): void",
+              "getSeguro()",
+              "setSeguro(Seguro): void"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/ai/uml-class_diagram/resources/vp-uml/healthtrack/VistaL_gicaReservarCita.puml",
+        "diagram_kind": "logical_wae",
+        "class_count": 30,
+        "relationship_count": 27,
+        "stereotypes": [
+          "Link",
+          "Link parameter",
+          "Pagina pte",
+          "Submit",
+          "build",
+          "formulario HTML",
+          "link",
+          "pagina servidor",
+          "p\u00e1gina pte",
+          "p\u00e1gina servidor",
+          "submit"
+        ],
+        "classes": [
+          {
+            "name": "dato ref Horario",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Horario",
+              "MesA\u00f1o",
+              "DiaHora"
+            ],
+            "operations": []
+          },
+          {
+            "name": "dato ref Medico",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Medico",
+              "Nombre_Medico"
+            ],
+            "operations": []
+          },
+          {
+            "name": "registrarCita",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje confirmacion",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "noDisponible",
+            "stereotypes": [
+              "p\u00e1gina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "hora selectionada",
+            "stereotypes": [
+              "Link parameter"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validarDisponibilidad",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "<<p\u00e1gina servidor>>",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "listadoHoras",
+            "stereotypes": [
+              "p\u00e1gina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Medico asignado",
+            "stereotypes": [
+              "Link parameter"
+            ],
+            "attributes": [
+              "Id_Medico"
+            ],
+            "operations": []
+          },
+          {
+            "name": "obtenerHora",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "<<p\u00e1gina servidor>>",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "asignarMedicos",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "Especialidad selecionada",
+            "stereotypes": [
+              "Link parameter"
+            ],
+            "attributes": [
+              "Id_Especialidad"
+            ],
+            "operations": []
+          },
+          {
+            "name": "obtenerMedico",
+            "stereotypes": [
+              "pagina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "<<p\u00e1gina servidor>>",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "dato ref Especialidad",
+            "stereotypes": [],
+            "attributes": [
+              "Id_Especialidad",
+              "Nombre"
+            ],
+            "operations": []
+          },
+          {
+            "name": "consultarEspecialidad",
+            "stereotypes": [
+              "pagina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "pte seleccionado",
+            "stereotypes": [
+              "Link parameter"
+            ],
+            "attributes": [
+              "Id_Paciente"
+            ],
+            "operations": []
+          },
+          {
+            "name": "listadoEspecialidad",
+            "stereotypes": [
+              "p\u00e1gina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mostrar nuevo usuario",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje confirmacion",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "mensaje confirmacion",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validarAcceso",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "validarRegistro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "registro_pte",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "Id_Paciente",
+              "Contrase\u00f1a_Paciente",
+              "Nombre_Paciente",
+              "DNI_Paciente",
+              "Genero",
+              "Direccion",
+              "FechaNaci",
+              "Telefono_Paciente",
+              "Seguro"
+            ],
+            "operations": []
+          },
+          {
+            "name": "login_pte",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "Id_Paciente",
+              "Contrase\u00f1a_Paciente"
+            ],
+            "operations": []
+          },
+          {
+            "name": "<<Pagina pte >>",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "<<Pagina pte >>",
+            "stereotypes": [
+              "Pagina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          },
+          {
+            "name": "opcionesAccesoPte",
+            "stereotypes": [
+              "p\u00e1gina pte"
+            ],
+            "attributes": [],
+            "operations": []
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Perfil especifico para IWEB/Conallen; no pretende ser un generador UML universal.",
+    "Los estereotipos se toman literalmente de los .vpp resueltos cuando existen.",
+    "Proyectos de referencia analizados: Gestion_BDBIblio (2).vpp, AltaUsuarios.vpp.",
+    "PlantUML usado solo como evidencia de estilo: BD_gest_BDBiblio.puml, vista_L_GICO_Gesti_n_TablaREfMbro.puml, BaseDeDatos.puml, VistaL_gicaReservarCita.puml."
+  ]
+}

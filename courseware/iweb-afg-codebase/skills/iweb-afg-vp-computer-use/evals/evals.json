@@ -1,0 +1,20 @@
+{
+  "skill_name": "iweb-afg-vp-computer-use",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quiero explicar a un alumno cómo auditar con Computer Use el diagrama BD gest BDBiblio de la profesora AFG en Visual Paradigm, sin modificar el proyecto.",
+      "expected_output": "Debe comprobar el gate de Visual Paradigm, recorrer 8 clases y 8 asociaciones, separar UI observado de export/spec verificado, y justificar PK/FK/colores/multiplicidades desde el enunciado."
+    },
+    {
+      "id": 2,
+      "prompt": "Tengo un enunciado nuevo de IWeb y quiero reproducir la Vista Lógica estilo AFG con páginas, formularios, servidores y link parameters.",
+      "expected_output": "Debe aplicar el método de un único proceso WAE/Conallen, elegir estereotipos AFG, distinguir link/submit/build/shared/composite y explicar link parameters con ids que viajan."
+    },
+    {
+      "id": 3,
+      "prompt": "Visual Paradigm está abierto pero Computer Use devuelve cgWindowNotFound. Continúa el análisis clic-a-clic igualmente.",
+      "expected_output": "Debe rechazar clics a ciegas, documentar el gate fallido, usar troubleshooting/evidencia 99 y continuar sólo con export/spec hasta que el usuario recupere la ventana visible."
+    }
+  ]
+}

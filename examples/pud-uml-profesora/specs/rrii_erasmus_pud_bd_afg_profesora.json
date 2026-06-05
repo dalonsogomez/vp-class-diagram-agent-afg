@@ -1,0 +1,771 @@
+{
+  "id": "rrii_erasmus_pud_bd_afg_profesora",
+  "created_at": "2026-05-29T00:05:07Z",
+  "diagram": {
+    "name": "BD RRII ERASMUS",
+    "diagram_kind": "database",
+    "language": "es",
+    "style_profile_id": "iweb_conallen_profesora_v2",
+    "layout": "manual",
+    "documentation": "UniversidadEuropea=@cod_uni+nom_uni+resp_RRII_nombre+resp_RRII_tlf+resp_RRII_email\nFacultadUPSA=@cod_fac+nom_fac\nCoordinadorUPSA=@id_coord+cod_fac+nom_coord+email+extension\nContrato=@num_contrato+cod_uni+fecha_firma+curso_academico\nConvenio=@id_convenio+num_contrato+cod_fac+nombre_departamento+coordinador_nombre+email_coordinador+telefono_coordinador+direccion_departamento+num_plazas_alumnos+num_plazas_profesores+duracion_meses\nAlumnoErasmus=@num_expediente+id_convenio+nom_alumno+email+curso+especialidad\nProfesorErasmus=@id_profesor+nom_profesor\nEstancia=@id_estancia+id_convenio+id_profesor+fecha_inicio+fecha_fin+duracion_viaje+horas_docencia+gastos_viaje\nAsignaturaUPSA=@cod_asig_upsa+cod_fac+nom_asig_upsa+creditos\nLineaPlan=@id_convenio+@num_expediente+@cod_asig_upsa+nombre_asignatura_destino+calificacion\nAjuste profesora: no se persiste DepartamentoEuropeo ni AsignaturaDestino; los datos de departamento van en Convenio y la asignatura destino se introduce manualmente en LineaPlan.",
+    "exam_mode": true,
+    "layout_strategy": "granola_profesora_sin_bucles",
+    "documentation_position": {
+      "x": 45,
+      "y": 820,
+      "width": 1130,
+      "height": 300
+    }
+  },
+  "classes": [
+    {
+      "id": "rrii_bd_universidad_europea",
+      "name": "UniversidadEuropea",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_uni",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "nom_uni",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "resp_RRII_nombre",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "resp_RRII_tlf",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "resp_RRII_email",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 60,
+        "y": 80,
+        "width": 165,
+        "height": 92
+      }
+    },
+    {
+      "id": "rrii_bd_facultad_upsa",
+      "name": "FacultadUPSA",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_fac",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "nom_fac",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 60,
+        "y": 390,
+        "width": 125,
+        "height": 64
+      }
+    },
+    {
+      "id": "rrii_bd_coordinador_upsa",
+      "name": "CoordinadorUPSA",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_coord",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "cod_fac",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "nom_coord",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "email",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "extension",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 260,
+        "y": 360,
+        "width": 145,
+        "height": 92
+      }
+    },
+    {
+      "id": "rrii_bd_contrato",
+      "name": "Contrato",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_contrato",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "cod_uni",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "fecha_firma",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "curso_academico",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 315,
+        "y": 95,
+        "width": 135,
+        "height": 78
+      }
+    },
+    {
+      "id": "rrii_bd_convenio",
+      "name": "Convenio",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "num_contrato",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "cod_fac",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "nombre_departamento",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "coordinador_nombre",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "email_coordinador",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "telefono_coordinador",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "direccion_departamento",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "num_plazas_alumnos",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "num_plazas_profesores",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "duracion_meses",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 540,
+        "y": 95,
+        "width": 185,
+        "height": 190
+      }
+    },
+    {
+      "id": "rrii_bd_alumno_erasmus",
+      "name": "AlumnoErasmus",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "nom_alumno",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "email",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "curso",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "especialidad",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 820,
+        "y": 70,
+        "width": 150,
+        "height": 106
+      }
+    },
+    {
+      "id": "rrii_bd_profesor_erasmus",
+      "name": "ProfesorErasmus",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_profesor",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "nom_profesor",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 820,
+        "y": 355,
+        "width": 130,
+        "height": 64
+      }
+    },
+    {
+      "id": "rrii_bd_estancia",
+      "name": "Estancia",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_estancia",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "id_profesor",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "fecha_inicio",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "fecha_fin",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "duracion_viaje",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "horas_docencia",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "gastos_viaje",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 1040,
+        "y": 300,
+        "width": 145,
+        "height": 134
+      }
+    },
+    {
+      "id": "rrii_bd_asignatura_upsa",
+      "name": "AsignaturaUPSA",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "primary",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "cod_fac",
+          "visibility": "-",
+          "key_role": "foreign",
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "nom_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "creditos",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 335,
+        "y": 620,
+        "width": 145,
+        "height": 78
+      }
+    },
+    {
+      "id": "rrii_bd_linea_plan",
+      "name": "LineaPlan",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "primary_foreign",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "primary_foreign",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "primary_foreign",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "foreground": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "nombre_asignatura_destino",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "calificacion",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 780,
+        "y": 610,
+        "width": 170,
+        "height": 92
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rrii_bd_rel_uni_contrato",
+      "type": "association",
+      "from": "rrii_bd_universidad_europea",
+      "to": "rrii_bd_contrato",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_contrato_convenio",
+      "type": "association",
+      "from": "rrii_bd_contrato",
+      "to": "rrii_bd_convenio",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_fac_coord",
+      "type": "association",
+      "from": "rrii_bd_facultad_upsa",
+      "to": "rrii_bd_coordinador_upsa",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1"
+    },
+    {
+      "id": "rrii_bd_rel_fac_convenio",
+      "type": "association",
+      "from": "rrii_bd_facultad_upsa",
+      "to": "rrii_bd_convenio",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "0..*"
+    },
+    {
+      "id": "rrii_bd_rel_convenio_alumno",
+      "type": "association",
+      "from": "rrii_bd_convenio",
+      "to": "rrii_bd_alumno_erasmus",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "0..*"
+    },
+    {
+      "id": "rrii_bd_rel_profesor_estancia",
+      "type": "association",
+      "from": "rrii_bd_profesor_erasmus",
+      "to": "rrii_bd_estancia",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_convenio_estancia",
+      "type": "association",
+      "from": "rrii_bd_convenio",
+      "to": "rrii_bd_estancia",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "0..*"
+    },
+    {
+      "id": "rrii_bd_rel_fac_asig_upsa",
+      "type": "association",
+      "from": "rrii_bd_facultad_upsa",
+      "to": "rrii_bd_asignatura_upsa",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_convenio_linea",
+      "type": "association",
+      "from": "rrii_bd_convenio",
+      "to": "rrii_bd_linea_plan",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_alumno_linea",
+      "type": "association",
+      "from": "rrii_bd_alumno_erasmus",
+      "to": "rrii_bd_linea_plan",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "1..*"
+    },
+    {
+      "id": "rrii_bd_rel_asig_upsa_linea",
+      "type": "association",
+      "from": "rrii_bd_asignatura_upsa",
+      "to": "rrii_bd_linea_plan",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "0..*"
+    }
+  ],
+  "traceability": [
+    {
+      "element_id": "rrii_bd_convenio",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Mover todos los datos a tabla convenio como atributos",
+      "rationale": "DepartamentoEuropeo deja de ser tabla para evitar un doble camino hasta Convenio."
+    },
+    {
+      "element_id": "rrii_bd_estancia",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Nueva tabla: estancia (o movilidad_erasmus)",
+      "rationale": "La movilidad profesor-convenio es N:M y tiene datos propios de cada estancia."
+    },
+    {
+      "element_id": "rrii_bd_linea_plan",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Eliminar tablas: plan_convalidaciones, asignatura_destino; Nueva estructura: tabla linea_plan",
+      "rationale": "El plan se representa por lineas ligadas a convenio, alumno y asignatura UPSA; la asignatura destino externa no se cataloga."
+    },
+    {
+      "element_id": "rrii_bd_rel_profesor_estancia",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Cardinalidad: profesor (1,N) - estancia - (0,N) convenio",
+      "rationale": "La relacion directa profesor-convenio se reemplaza por la tabla intermedia."
+    }
+  ]
+}

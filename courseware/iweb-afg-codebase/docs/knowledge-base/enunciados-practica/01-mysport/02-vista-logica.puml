@@ -1,0 +1,127 @@
+@startuml MySport_VL
+' ============================================================
+' WEB MYSPORT — Vista Lógica del proceso
+' "Inscripción / reserva de un socio en una actividad concreta"
+' Estilo WAE/Conallen AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+' === Páginas cliente ===
+class "Menu Entrada Socio"           as MEntrada     <<página cte>>
+class "socio existente"              as SocioExist   <<página cte>>
+class "socio nuevo"                  as SocioNuevo   <<página cte>>
+class "mensaje socio incorrecto"     as MsgIncorr    <<página cte>>
+class "mensaje user existe"          as MsgUserExist <<página cte>>
+class "mostrar credenciales socio"   as MsgCredenc   <<página cte>> {
+    -user
+    -clave
+}
+class "mostrar horario actividades"  as MostrarHor   <<página cte>>
+class "Menu Opc Socio"               as MenuOpc      <<página cte>>
+class "mostrar horario filtrado"     as MostrarFiltr <<página cte>>
+class "mostrar actividad completa"   as MsgCompleta  <<página cte>>
+class "mostrar confirmacion inscr"   as MsgConfirm   <<página cte>>
+
+' === Formularios HTML ===
+class "intro_user_clave_socio" as FormLogin   <<formulario HTML>> {
+    -user
+    -clave
+}
+class "dat_socio_nuevo"        as FormReg     <<formulario HTML>> {
+    -NIF_socio
+    -nom_socio
+    -tlf_socio
+    -email
+    -direccion
+    -tipo_usuario
+    -cuenta_bancaria
+    -clave
+}
+class "intro_filtros_horario"  as FormFiltros <<formulario HTML>> {
+    -fecha
+    -cod_actividad
+}
+
+' === Páginas servidor ===
+class "validar socio"             as SValidar      <<página servidor>>
+class "registrar socio"           as SRegistrar    <<página servidor>>
+class "Consultar Horario Dia"     as SHorarioDia   <<página servidor>>
+class "Consultar Horario Filtros" as SHorarioFilt  <<página servidor>>
+class "Comprobar Disponibilidad"  as SDisponib     <<página servidor>>
+class "Registrar Inscripcion"     as SRegInscr     <<página servidor>>
+
+' === Filas de datos repetidas (sin estereotipo) ===
+class "datos clase programada" as DatosClase {
+    -id_clase
+    -nom_actividad
+    -hora
+    -num_sala
+    -nom_ent
+    -plazas_libres
+}
+
+' === Link parameters ===
+class "socio seleccionado" as LPSocio <<link parameter>> {
+    -NIF_socio
+}
+class "filtros aplicados"  as LPFiltros <<link parameter>> {
+    -fecha
+    -cod_actividad
+    -NIF_socio
+}
+class "clase seleccionada" as LPClase <<link parameter>> {
+    -id_clase
+    -NIF_socio
+}
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+' Punto de entrada
+MEntrada     --> SocioExist   : <<link>>
+MEntrada     --> SocioNuevo   : <<link>>
+
+' Login flow
+SocioExist   o-- FormLogin              : <<aggregation shared>>
+FormLogin    ..> SValidar     : <<submit>>
+SValidar     ..> MsgIncorr    : <<build>>
+SValidar     --> SHorarioDia  : <<link>>
+(SValidar, SHorarioDia) .. LPSocio
+
+' Registro flow
+SocioNuevo   o-- FormReg                : <<aggregation shared>>
+FormReg      ..> SRegistrar   : <<submit>>
+SRegistrar   ..> MsgUserExist : <<build>>
+SRegistrar   ..> MsgCredenc   : <<build>>
+MsgCredenc   --> FormLogin    : <<link>>
+
+' Consulta horario del día
+SHorarioDia  ..> MostrarHor   : <<build>>
+MostrarHor   *-- DatosClase             : <<composite>>
+MostrarHor   --> MenuOpc      : <<link>>
+
+' Filtros
+MenuOpc      o-- FormFiltros            : <<aggregation shared>>
+FormFiltros  ..> SHorarioFilt : <<submit>>
+SHorarioFilt ..> MostrarFiltr : <<build>>
+MostrarFiltr *-- DatosClase             : <<composite>>
+
+' Inscripción
+MostrarHor   --> SDisponib    : <<link>>
+MostrarFiltr --> SDisponib    : <<link>>
+(MostrarHor, SDisponib) .. LPClase
+(MostrarFiltr, SDisponib) .. LPClase
+SDisponib    ..> MsgCompleta  : <<build>>
+SDisponib    --> SRegInscr    : <<link>>
+SRegInscr    ..> MsgConfirm   : <<build>>
+
+@enduml

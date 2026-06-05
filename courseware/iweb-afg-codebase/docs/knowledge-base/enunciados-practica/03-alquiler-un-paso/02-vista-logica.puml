@@ -1,0 +1,131 @@
+@startuml AlquilerUnPaso_VL
+' ============================================================
+' Alquiler a un paso — Vista Lógica del proceso
+' "Alquiler de un inmueble por cliente (inquilino)"
+' Estilo WAE/Conallen AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+' === Páginas cliente ===
+class "Pagina Principal Web"      as PPrincipal   <<página cte>>
+class "mostrar listado inmuebles" as MostListado  <<página cte>>
+class "mostrar detalle inmueble"  as MostDetalle  <<página cte>>
+class "Menu Acceso Inquilino"     as MAcceso      <<página cte>>
+class "inquilino existente"       as InqExist     <<página cte>>
+class "inquilino nuevo"           as InqNuevo     <<página cte>>
+class "mensaje login incorrecto"  as MsgIncorr    <<página cte>>
+class "mensaje inquilino existe"  as MsgInqExist  <<página cte>>
+class "mensaje no disponible"     as MsgNoDisp    <<página cte>>
+class "mostrar importe y pendiente" as MostImp    <<página cte>>
+class "mensaje aviso enviado prop" as MsgAviso    <<página cte>>
+
+' === Formularios HTML ===
+class "intro_user_clave_inq" as FormLogin  <<formulario HTML>> {
+    -user
+    -clave
+}
+class "dat_inq_nuevo"        as FormRegInq <<formulario HTML>> {
+    -NIF_inq
+    -nom_inq
+    -direccion
+    -email
+    -clave
+}
+class "intro_fechas_alquiler" as FormFechas <<formulario HTML>> {
+    -fecha_entrada
+    -fecha_salida
+}
+
+' === Páginas servidor ===
+class "consultar inmuebles publicos" as SConsListado <<página servidor>>
+class "consultar detalle inmueble"   as SConsDetalle <<página servidor>>
+class "validar inquilino"            as SValidar     <<página servidor>>
+class "registrar inquilino"          as SRegInq      <<página servidor>>
+class "comprobar disponibilidad"     as SComprDisp   <<página servidor>>
+class "registrar alquiler pendiente" as SRegAlq      <<página servidor>>
+class "notificar propietario"        as SNotifProp   <<página servidor>>
+
+' === Filas de datos repetidas ===
+class "datos inmueble listado" as DatosInm {
+    -cod_inmueble
+    -foto_principal
+    -direccion
+    -precio_dia
+    -puntuacion_media
+}
+class "datos opinion publica"  as DatosOpin {
+    -fecha
+    -comentario
+    -puntuacion
+}
+
+' === Link parameters ===
+class "inmueble seleccionado" as LPInm     <<link parameter>> {
+    -cod_inmueble
+}
+class "inquilino sesion"      as LPInqSes  <<link parameter>> {
+    -id_inquilino
+}
+class "alquiler propuesto"    as LPAlqProp <<link parameter>> {
+    -cod_inmueble
+    -id_inquilino
+    -fecha_entrada
+    -fecha_salida
+}
+class "alquiler registrado"   as LPAlqReg  <<link parameter>> {
+    -cod_alquiler
+    -id_propietario
+}
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+' Acceso público
+PPrincipal   --> SConsListado : <<link>>
+SConsListado ..> MostListado  : <<build>>
+MostListado  *-- DatosInm                : <<composite>>
+MostListado  --> SConsDetalle : <<link>>
+(MostListado, SConsDetalle) .. LPInm
+SConsDetalle ..> MostDetalle  : <<build>>
+MostDetalle  *-- DatosOpin               : <<composite>>
+
+' Login / Registro (a partir de "Reservar")
+MostDetalle  --> MAcceso      : <<link>>
+(MostDetalle, MAcceso) .. LPInm
+MAcceso      --> InqExist     : <<link>>
+MAcceso      --> InqNuevo     : <<link>>
+InqExist     o-- FormLogin               : <<aggregation shared>>
+FormLogin    ..> SValidar     : <<submit>>
+SValidar     ..> MsgIncorr    : <<build>>
+InqNuevo     o-- FormRegInq              : <<aggregation shared>>
+FormRegInq   ..> SRegInq      : <<submit>>
+SRegInq      ..> MsgInqExist  : <<build>>
+
+' Selección de fechas y disponibilidad
+SValidar     --> MostDetalle  : <<link>>
+SRegInq      --> MostDetalle  : <<link>>
+(SValidar, MostDetalle) .. LPInqSes
+(SRegInq, MostDetalle) .. LPInqSes
+MostDetalle  o-- FormFechas              : <<aggregation shared>>
+FormFechas   ..> SComprDisp   : <<submit>>
+(FormFechas, SComprDisp) .. LPAlqProp
+SComprDisp   ..> MsgNoDisp    : <<build>>
+
+' Registro pendiente + notificación
+SComprDisp   --> SRegAlq      : <<link>>
+(SComprDisp, SRegAlq) .. LPAlqProp
+SRegAlq      ..> MostImp      : <<build>>
+SRegAlq      --> SNotifProp   : <<link>>
+(SRegAlq, SNotifProp) .. LPAlqReg
+SNotifProp   ..> MsgAviso     : <<build>>
+
+@enduml

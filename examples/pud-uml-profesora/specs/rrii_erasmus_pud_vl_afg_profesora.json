@@ -1,0 +1,836 @@
+{
+  "id": "rrii_erasmus_pud_vl_afg_profesora",
+  "created_at": "2026-05-29T00:05:07Z",
+  "diagram": {
+    "name": "vista LÓGICA Plan Convalidaciones Erasmus",
+    "diagram_kind": "logical_wae",
+    "language": "es",
+    "style_profile_id": "iweb_conallen_profesora_v2",
+    "layout": "manual",
+    "exam_mode": true,
+    "layout_strategy": "granola_profesora_destino_manual"
+  },
+  "classes": [
+    {
+      "id": "rrii_vl_menu_coordinador",
+      "name": "Menu Coordinador",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 55,
+        "y": 40,
+        "width": 135,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_buscar_alumno",
+      "name": "buscar alumno",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 300,
+        "y": 35,
+        "width": 120,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_form_busqueda_alumno",
+      "name": "criterios busqueda alumno",
+      "type": "class",
+      "stereotypes": [
+        "formulario HTML"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nombre",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "curso",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "especialidad",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 550,
+        "y": 20,
+        "width": 165,
+        "height": 92
+      }
+    },
+    {
+      "id": "rrii_vl_consultar_alumnos",
+      "name": "consultar alumnos",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 340,
+        "y": 185,
+        "width": 130,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_mostrar_alumnos",
+      "name": "mostrar alumnos",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 330,
+        "y": 330,
+        "width": 125,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_datos_alumno_fila",
+      "name": "datos alumno fila",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nom_alumno",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "universidad_destino",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 560,
+        "y": 300,
+        "width": 160,
+        "height": 92
+      }
+    },
+    {
+      "id": "rrii_vl_alumno_sel",
+      "name": "alumno sel",
+      "type": "class",
+      "stereotypes": [
+        "link parameter"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 85,
+        "y": 300,
+        "width": 130,
+        "height": 64
+      }
+    },
+    {
+      "id": "rrii_vl_consultar_detalle_alumno",
+      "name": "consultar detalle alumno",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 325,
+        "y": 475,
+        "width": 165,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_mostrar_detalle_alumno",
+      "name": "mostrar detalle alumno",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 320,
+        "y": 615,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_datos_plan_actual",
+      "name": "datos plan actual",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nom_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nombre_asignatura_destino",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "calificacion",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 555,
+        "y": 585,
+        "width": 190,
+        "height": 92
+      }
+    },
+    {
+      "id": "rrii_vl_plan_contexto",
+      "name": "plan contexto",
+      "type": "class",
+      "stereotypes": [
+        "link parameter"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 90,
+        "y": 585,
+        "width": 130,
+        "height": 64
+      }
+    },
+    {
+      "id": "rrii_vl_consultar_asig_upsa",
+      "name": "consultar asig UPSA",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 320,
+        "y": 760,
+        "width": 155,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_mostrar_asignaturas_upsa",
+      "name": "mostrar asignaturas UPSA",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 300,
+        "y": 900,
+        "width": 185,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_datos_asignatura_upsa",
+      "name": "datos asignatura UPSA",
+      "type": "class",
+      "stereotypes": [],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nom_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "creditos",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 555,
+        "y": 870,
+        "width": 165,
+        "height": 78
+      }
+    },
+    {
+      "id": "rrii_vl_asig_upsa_sel",
+      "name": "asig UPSA sel",
+      "type": "class",
+      "stereotypes": [
+        "link parameter"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 85,
+        "y": 865,
+        "width": 140,
+        "height": 78
+      }
+    },
+    {
+      "id": "rrii_vl_introducir_asig_destino",
+      "name": "introducir asignatura destino",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 300,
+        "y": 1055,
+        "width": 190,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_form_asig_destino",
+      "name": "datos asignatura destino",
+      "type": "class",
+      "stereotypes": [
+        "formulario HTML"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "cod_asig_upsa",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "num_expediente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "id_convenio",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nombre_asignatura_destino",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "calificacion",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 550,
+        "y": 1025,
+        "width": 195,
+        "height": 106
+      }
+    },
+    {
+      "id": "rrii_vl_registrar_linea_plan",
+      "name": "registrar linea plan",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 320,
+        "y": 1215,
+        "width": 150,
+        "height": 40
+      }
+    },
+    {
+      "id": "rrii_vl_mensaje_linea_guardada",
+      "name": "mensaje linea guardada",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 305,
+        "y": 1360,
+        "width": 170,
+        "height": 40
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rrii_vl_rel_menu_buscar",
+      "type": "association",
+      "from": "rrii_vl_menu_coordinador",
+      "to": "rrii_vl_buscar_alumno",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_buscar_form",
+      "type": "association",
+      "from": "rrii_vl_buscar_alumno",
+      "to": "rrii_vl_form_busqueda_alumno",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Shared",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rrii_vl_rel_form_consultar",
+      "type": "association",
+      "from": "rrii_vl_form_busqueda_alumno",
+      "to": "rrii_vl_consultar_alumnos",
+      "stereotypes": [
+        "submit"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_consultar_mostrar",
+      "type": "association",
+      "from": "rrii_vl_consultar_alumnos",
+      "to": "rrii_vl_mostrar_alumnos",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_mostrar_datos",
+      "type": "association",
+      "from": "rrii_vl_mostrar_alumnos",
+      "to": "rrii_vl_datos_alumno_fila",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Composited",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rrii_vl_rel_alumnos_detalle",
+      "type": "association",
+      "from": "rrii_vl_mostrar_alumnos",
+      "to": "rrii_vl_consultar_detalle_alumno",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "association_class": "rrii_vl_alumno_sel",
+      "name": "seleccionar alumno",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_detalle_page",
+      "type": "association",
+      "from": "rrii_vl_consultar_detalle_alumno",
+      "to": "rrii_vl_mostrar_detalle_alumno",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_detalle_datos_plan",
+      "type": "association",
+      "from": "rrii_vl_mostrar_detalle_alumno",
+      "to": "rrii_vl_datos_plan_actual",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Composited",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rrii_vl_rel_detalle_upsa",
+      "type": "association",
+      "from": "rrii_vl_mostrar_detalle_alumno",
+      "to": "rrii_vl_consultar_asig_upsa",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "association_class": "rrii_vl_plan_contexto",
+      "name": "anadir linea",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_upsa_page",
+      "type": "association",
+      "from": "rrii_vl_consultar_asig_upsa",
+      "to": "rrii_vl_mostrar_asignaturas_upsa",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_upsa_datos",
+      "type": "association",
+      "from": "rrii_vl_mostrar_asignaturas_upsa",
+      "to": "rrii_vl_datos_asignatura_upsa",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Composited",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rrii_vl_rel_upsa_destino",
+      "type": "association",
+      "from": "rrii_vl_mostrar_asignaturas_upsa",
+      "to": "rrii_vl_introducir_asig_destino",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "association_class": "rrii_vl_asig_upsa_sel",
+      "name": "seleccionar UPSA",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_destino_form",
+      "type": "association",
+      "from": "rrii_vl_introducir_asig_destino",
+      "to": "rrii_vl_form_asig_destino",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Shared",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rrii_vl_rel_form_registrar",
+      "type": "association",
+      "from": "rrii_vl_form_asig_destino",
+      "to": "rrii_vl_registrar_linea_plan",
+      "stereotypes": [
+        "submit"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_registrar_ok",
+      "type": "association",
+      "from": "rrii_vl_registrar_linea_plan",
+      "to": "rrii_vl_mensaje_linea_guardada",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rrii_vl_rel_ok_detalle",
+      "type": "association",
+      "from": "rrii_vl_mensaje_linea_guardada",
+      "to": "rrii_vl_mostrar_detalle_alumno",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    }
+  ],
+  "traceability": [
+    {
+      "element_id": "rrii_vl_buscar_alumno",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Flujo simplificado: 1. Buscar alumno por criterios",
+      "rationale": "La VL se centra en el proceso pedido: registrar el plan de estudios de un alumno Erasmus."
+    },
+    {
+      "element_id": "rrii_vl_form_asig_destino",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Formulario asignaturas destino: cambio de consulta a introduccion manual",
+      "rationale": "La asignatura destino es externa y no se consulta en BD; se introduce manualmente."
+    },
+    {
+      "element_id": "rrii_vl_registrar_linea_plan",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Registrar linea plan",
+      "rationale": "El servidor guarda LineaPlan con convenio, alumno, asignatura UPSA y nombre destino."
+    },
+    {
+      "element_id": "rrii_vl_introducir_asig_destino",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Tabla y consulta asignatura_destino eliminadas",
+      "rationale": "Se elimina la pantalla de listado/consulta de asignaturas destino."
+    }
+  ]
+}

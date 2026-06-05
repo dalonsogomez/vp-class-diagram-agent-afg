@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/vp-class-diagram-agent/class_diagram_spec.schema.json",
+  "title": "ClassDiagramSpec",
+  "type": "object",
+  "required": ["diagram", "classes", "relationships"],
+  "properties": {
+    "id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "diagram": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "diagram_kind": {
+          "type": "string",
+          "enum": ["database", "navigation", "logical_wae", "component_wae", "analysis"]
+        },
+        "language": {"type": "string"},
+        "style_profile_id": {"type": "string"},
+        "layout": {"type": "string", "enum": ["manual", "hierarchical", "orthogonal", "organic"]},
+        "documentation": {"type": "string"},
+        "exam_mode": {"type": "boolean"},
+        "packages": {"type": "array"},
+        "layout_preferences": {"type": "object"}
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "type": {"type": "string", "enum": ["class", "abstract", "interface", "enum"]},
+          "stereotypes": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "string"},
+          "documentation": {"type": "string"},
+          "show_operations": {"type": "boolean"},
+          "fill_color": {
+            "type": "array",
+            "items": {"type": "integer"},
+            "minItems": 3,
+            "maxItems": 4
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {"type": "string"},
+                "type": {"type": "string"},
+                "visibility": {"type": "string"},
+                "multiplicity": {"type": "string"},
+                "key_role": {
+                  "type": "string",
+                  "enum": ["primary", "foreign", "primary_foreign", "none"]
+                },
+                "background": {
+                  "type": "array",
+                  "items": {"type": "integer"},
+                  "minItems": 3,
+                  "maxItems": 4
+                },
+                "foreground": {
+                  "type": "array",
+                  "items": {"type": "integer"},
+                  "minItems": 3,
+                  "maxItems": 4
+                },
+                "documentation": {"type": "string"}
+              }
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {"type": "string"},
+                "visibility": {"type": "string"},
+                "return_type": {"type": "string"},
+                "parameters": {"type": "array"},
+                "documentation": {"type": "string"}
+              }
+            }
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "integer"},
+              "y": {"type": "integer"},
+              "width": {"type": "integer"},
+              "height": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "from", "to"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": ["association", "aggregation", "composition", "generalization", "realization", "dependency"]
+          },
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "name": {"type": "string"},
+          "stereotypes": {"type": "array", "items": {"type": "string"}},
+          "from_multiplicity": {"type": "string"},
+          "to_multiplicity": {"type": "string"},
+          "from_role": {"type": "string"},
+          "to_role": {"type": "string"},
+          "from_navigability": {
+            "type": "string",
+            "enum": ["navigable", "non_navigable", "unspecified"]
+          },
+          "to_navigability": {
+            "type": "string",
+            "enum": ["navigable", "non_navigable", "unspecified"]
+          },
+          "aggregation_kind": {
+            "type": "string",
+            "enum": ["none", "shared", "aggregation", "composite", "composition"]
+          },
+          "aggregation_end": {"type": "string", "enum": ["from", "to"]},
+          "association_class": {"type": "string"},
+          "show_navigation_arrows": {"type": "boolean"},
+          "confidence": {"type": "string"},
+          "waypoints": {"type": "array"}
+        }
+      }
+    },
+    "traceability": {"type": "array"},
+    "validation": {"type": "object"}
+  }
+}

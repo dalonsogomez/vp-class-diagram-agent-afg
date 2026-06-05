@@ -1,0 +1,114 @@
+@startuml MySport_BD
+' ============================================================
+' WEB MYSPORT — Diagrama BD (clases persistentes) estilo AFG
+' ============================================================
+'
+' Convenciones AFG aplicadas:
+'   - Fill class: #7ACFF5 (rgb 122,207,245)
+'   - PK fondo blanco, FK foreground rojo
+'   - Operaciones ocultas
+'   - Asociaciones simples sin estereotipo ni aggregation
+'   - Multiplicidad solo en el destino
+'   - Nota relacional al pie con sintaxis @PK
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+skinparam classFontStyle plain
+hide empty members
+hide circle
+
+class Sala {
+    -<b><back:white>num_sala</back></b>
+    -capacidad
+}
+
+class Entrenador {
+    -<b><back:white>NIF_ent</back></b>
+    -nom_ent
+    -tlf_ent
+    -CV
+}
+
+class Actividad {
+    -<b><back:white>cod_actividad</back></b>
+    -nom_actividad
+    -descripcion
+}
+
+class Tarifa {
+    -<b><back:white>cod_tarifa</back></b>
+    -tipo_usuario
+    -precio_mes
+}
+
+class Socio {
+    -<b><back:white>NIF_socio</back></b>
+    -<color:red>cod_tarifa</color>
+    -nom_socio
+    -tlf_socio
+    -email
+    -direccion
+    -fecha_matricula
+    -cuenta_bancaria
+    -user
+    -clave
+}
+
+class ClaseProgramada {
+    -<b><back:white>id_clase</back></b>
+    -<color:red>cod_actividad</color>
+    -<color:red>num_sala</color>
+    -<color:red>NIF_ent</color>
+    -dia
+    -hora
+}
+
+class Imparte <<asociativa>> {
+    -<b><back:white><color:red>NIF_ent</color></back></b>
+    -<b><back:white><color:red>cod_actividad</color></back></b>
+}
+
+class Inscripcion <<asociativa>> {
+    -<b><back:white><color:red>id_clase</color></back></b>
+    -<b><back:white><color:red>NIF_socio</color></back></b>
+    -<b><back:white>fecha_inscripcion</back></b>
+}
+
+class Recibo {
+    -<b><back:white>num_recibo</back></b>
+    -<color:red>NIF_socio</color>
+    -mes
+    -importe
+    -fecha_emision
+}
+
+' --- Asociaciones (multiplicidad solo en destino) ---
+Tarifa           -- "0..*"  Socio
+Sala             -- "0..*"  ClaseProgramada
+Entrenador       -- "0..*"  ClaseProgramada
+Actividad        -- "0..*"  ClaseProgramada
+Entrenador       -- "0..*"  Imparte
+Actividad        -- "0..*"  Imparte
+Socio            -- "1..*"  Recibo
+Socio            -- "0..*"  Inscripcion
+ClaseProgramada  -- "0..*"  Inscripcion
+
+' --- Nota relacional al pie (estilo AFG) ---
+note as N1
+  Sala=@num_sala+capacidad
+  Entrenador=@NIF_ent+nom_ent+tlf_ent+CV
+  Actividad=@cod_actividad+nom_actividad+descripcion
+  Tarifa=@cod_tarifa+tipo_usuario+precio_mes
+  Socio=@NIF_socio+cod_tarifa+nom_socio+tlf_socio+email+direccion+fecha_matricula+cuenta_bancaria+user+clave
+  ClaseProgramada=@id_clase+cod_actividad+num_sala+NIF_ent+dia+hora
+  Imparte=@NIF_ent+@cod_actividad
+  Inscripcion=@id_clase+@NIF_socio+@fecha_inscripcion
+  Recibo=@num_recibo+NIF_socio+mes+importe+fecha_emision
+end note
+
+@enduml

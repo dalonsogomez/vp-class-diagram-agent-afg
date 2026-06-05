@@ -1,0 +1,61 @@
+{
+  "id": "sample_spec",
+  "diagram": {
+    "name": "Class Diagram - Biblioteca",
+    "language": "es",
+    "style_profile_id": "sample_style",
+    "layout": "hierarchical"
+  },
+  "classes": [
+    {
+      "id": "cls_biblioteca",
+      "name": "Biblioteca",
+      "type": "class",
+      "attributes": [
+        {"name": "nombre", "type": "String", "visibility": "-"}
+      ],
+      "operations": [
+        {"name": "registrarPrestamo", "visibility": "+", "return_type": "void"}
+      ],
+      "position": {"x": 80, "y": 80, "width": 220, "height": 120}
+    },
+    {
+      "id": "cls_libro",
+      "name": "Libro",
+      "type": "class",
+      "attributes": [
+        {"name": "isbn", "type": "String", "visibility": "-"},
+        {"name": "titulo", "type": "String", "visibility": "-"}
+      ],
+      "operations": [],
+      "position": {"x": 360, "y": 80, "width": 220, "height": 120}
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_biblioteca_libro",
+      "type": "composition",
+      "from": "cls_biblioteca",
+      "to": "cls_libro",
+      "from_multiplicity": "1",
+      "to_multiplicity": "*",
+      "to_role": "libros",
+      "aggregation_end": "from"
+    }
+  ],
+  "traceability": [
+    {
+      "element_id": "cls_biblioteca",
+      "source": "examples/sample.pdf",
+      "page": 1,
+      "quote": "La biblioteca gestiona libros.",
+      "rationale": "Core aggregate in the statement."
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "inferred_decisions": []
+  }
+}
+

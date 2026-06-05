@@ -1,0 +1,84 @@
+@startuml MiAuto_BD
+' ============================================================
+' ASEGURADORA MiAuto — Diagrama BD estilo AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+class Asegurado {
+    -<b><back:white>NIF_aseg</back></b>
+    -nom_aseg
+    -direccion
+    -tlf
+    -email
+}
+
+class Carne {
+    -<b><back:white>id_carne</back></b>
+    -<color:red>NIF_aseg</color>
+    -clase_carne
+    -fecha_expedicion
+    -fecha_caducidad
+}
+
+class Vehiculo {
+    -<b><back:white>matricula</back></b>
+    -tipo_vehiculo
+    -marca
+    -modelo
+    -cilindrada
+}
+
+class TipoSeguro {
+    -<b><back:white>cod_tipo_seg</back></b>
+    -nom_tipo_seg
+    -condiciones
+    -precio_base
+}
+
+class Poliza {
+    -<b><back:white>num_poliza</back></b>
+    -<color:red>NIF_aseg</color>
+    -<color:red>matricula</color>
+    -<color:red>cod_tipo_seg</color>
+    -franquicia_importe
+    -cuenta_bancaria
+    -precio_anual
+    -fecha_contratacion
+    -estado
+    -fecha_cancelacion
+}
+
+class Factura {
+    -<b><back:white>num_factura</back></b>
+    -<color:red>num_poliza</color>
+    -fecha_factura
+    -importe
+    -enviada_email
+}
+
+' --- Asociaciones (multiplicidad solo en destino) ---
+Asegurado   -- "0..*"  Carne
+Asegurado   -- "1..*"  Poliza
+Vehiculo    -- "1..*"  Poliza
+TipoSeguro  -- "0..*"  Poliza
+Poliza      -- "1..*"  Factura
+
+' --- Nota relacional al pie ---
+note as N1
+  Asegurado=@NIF_aseg+nom_aseg+direccion+tlf+email
+  Carne=@id_carne+NIF_aseg+clase_carne+fecha_expedicion+fecha_caducidad
+  Vehiculo=@matricula+tipo_vehiculo+marca+modelo+cilindrada
+  TipoSeguro=@cod_tipo_seg+nom_tipo_seg+condiciones+precio_base
+  Poliza=@num_poliza+NIF_aseg+matricula+cod_tipo_seg+franquicia_importe+cuenta_bancaria+precio_anual+fecha_contratacion+estado+fecha_cancelacion
+  Factura=@num_factura+num_poliza+fecha_factura+importe+enviada_email
+end note
+
+@enduml

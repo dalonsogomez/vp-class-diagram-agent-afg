@@ -1,0 +1,4 @@
+interface:
+  display_name: "VPP Profesora"
+  short_description: "Genera VPP estilo profesora"
+  default_prompt: "Use $vpp-profesora to generate a Visual Paradigm .vpp with the two required class diagrams from this exam statement."

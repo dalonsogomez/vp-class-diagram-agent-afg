@@ -1,0 +1,44 @@
+<plugin
+  id="ai.uml.classdiagram.importer"
+  name="AI ClassDiagramSpec Import/Export"
+  description="Imports local ClassDiagramSpec JSON files and exports editable UML Class Diagrams as JSON."
+  provider="Local"
+  class="edu.local.vpclassdiagram.VpClassDiagramPlugin"
+  version="0.1.0">
+
+  <runtime>
+    <library path="classes" relativePath="true"/>
+  </runtime>
+
+  <actionSets>
+    <actionSet id="ai.uml.classdiagram.importer.actions">
+      <action
+        id="ai.uml.classdiagram.importer.actions.importSpec"
+        actionType="generalAction"
+        label="Import AI ClassDiagramSpec..."
+        tooltip="Import a local ClassDiagramSpec JSON file as a UML Class Diagram"
+        style="normal"
+        menuPath="Tools">
+        <actionController class="edu.local.vpclassdiagram.ImportSpecActionController"/>
+      </action>
+      <action
+        id="ai.uml.classdiagram.importer.actions.exportActive"
+        actionType="generalAction"
+        label="Export Active Class Diagram JSON..."
+        tooltip="Export the active UML Class Diagram as detailed JSON"
+        style="normal"
+        menuPath="Tools">
+        <actionController class="edu.local.vpclassdiagram.ExportActiveDiagramActionController"/>
+      </action>
+      <action
+        id="ai.uml.classdiagram.importer.actions.exportAll"
+        actionType="generalAction"
+        label="Export All Class Diagrams JSON..."
+        tooltip="Export all UML Class Diagrams in the project as detailed JSON"
+        style="normal"
+        menuPath="Tools">
+        <actionController class="edu.local.vpclassdiagram.ExportAllDiagramsActionController"/>
+      </action>
+    </actionSet>
+  </actionSets>
+</plugin>

@@ -1,0 +1,171 @@
+@startuml MiAuto_VL
+' ============================================================
+' ASEGURADORA MiAuto — Vista Lógica del proceso
+' "Contratación de una nueva póliza"
+' Estilo WAE/Conallen AFG
+' ============================================================
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor Black
+    ArrowColor Black
+    FontColor Black
+}
+hide empty members
+hide circle
+
+' === Páginas cliente ===
+class "Menu Contratar Poliza"        as MMenu        <<página cte>>
+class "tomador existente"            as TomadorExist <<página cte>>
+class "tomador nuevo"                as TomadorNuevo <<página cte>>
+class "mensaje login incorrecto"     as MsgIncorr    <<página cte>>
+class "mensaje tomador existe"       as MsgTomExist  <<página cte>>
+class "intro datos vehiculo"         as IntroVeh     <<página cte>>
+class "seleccionar tipo seguro"      as SelTipoSeg   <<página cte>>
+class "seleccionar franquicia"       as SelFranq     <<página cte>>
+class "intro cuenta bancaria"        as IntroCuenta  <<página cte>>
+class "mostrar importe y confirmar"  as MostrarImp   <<página cte>>
+class "mostrar factura emitida"      as MostrarFact  <<página cte>> {
+    -num_factura
+    -fecha_factura
+    -importe
+}
+class "mensaje email enviado"        as MsgEmail     <<página cte>>
+
+' === Formularios HTML ===
+class "intro_user_clave_aseg" as FormLogin <<formulario HTML>> {
+    -user
+    -clave
+}
+class "dat_aseg_nuevo"        as FormReg   <<formulario HTML>> {
+    -NIF_aseg
+    -nom_aseg
+    -direccion
+    -tlf
+    -email
+    -clave
+}
+class "dat_vehiculo"          as FormVeh   <<formulario HTML>> {
+    -matricula
+    -tipo_vehiculo
+    -marca
+    -modelo
+    -cilindrada
+}
+class "select_tipo_seguro"    as FormTipo  <<formulario HTML>> {
+    -cod_tipo_seg
+}
+class "select_franquicia"     as FormFranq <<formulario HTML>> {
+    -franquicia_importe
+}
+class "dat_cuenta"            as FormCta   <<formulario HTML>> {
+    -cuenta_bancaria
+}
+class "confirmar_contratacion" as FormConf <<formulario HTML>> {
+    -confirmacion
+}
+
+' === Páginas servidor ===
+class "validar tomador"      as SValidar    <<página servidor>>
+class "registrar tomador"    as SRegTomador <<página servidor>>
+class "registrar vehiculo"   as SRegVeh     <<página servidor>>
+class "consultar tipos seg"  as SConsTipos  <<página servidor>>
+class "comprobar franquicia" as SComprFranq <<página servidor>>
+class "calcular precio"      as SCalcular   <<página servidor>>
+class "registrar poliza"     as SRegPoliza  <<página servidor>>
+class "emitir factura"       as SEmitirFact <<página servidor>>
+
+' === Filas de datos repetidas ===
+class "datos tipo seguro" as DatosTipo {
+    -cod_tipo_seg
+    -nom_tipo_seg
+    -condiciones
+}
+
+' === Link parameters ===
+class "tomador sel"      as LPTomador  <<link parameter>> {
+    -NIF_aseg
+}
+class "vehiculo sel"     as LPVeh      <<link parameter>> {
+    -matricula
+    -NIF_aseg
+}
+class "tipo seguro sel"  as LPTipo     <<link parameter>> {
+    -cod_tipo_seg
+    -matricula
+    -NIF_aseg
+}
+class "franquicia sel"   as LPFranq    <<link parameter>> {
+    -franquicia_importe
+    -cod_tipo_seg
+    -matricula
+    -NIF_aseg
+}
+class "datos contrato"   as LPContrato <<link parameter>> {
+    -cuenta_bancaria
+    -franquicia_importe
+    -cod_tipo_seg
+    -matricula
+    -NIF_aseg
+}
+class "poliza emitida"   as LPPoliza   <<link parameter>> {
+    -num_poliza
+}
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+' Login / Registro
+MMenu        --> TomadorExist : <<link>>
+MMenu        --> TomadorNuevo : <<link>>
+TomadorExist o-- FormLogin               : <<aggregation shared>>
+FormLogin    ..> SValidar     : <<submit>>
+SValidar     ..> MsgIncorr    : <<build>>
+SValidar     --> IntroVeh     : <<link>>
+(SValidar, IntroVeh) .. LPTomador
+
+TomadorNuevo o-- FormReg                : <<aggregation shared>>
+FormReg      ..> SRegTomador  : <<submit>>
+SRegTomador  ..> MsgTomExist  : <<build>>
+SRegTomador  --> IntroVeh     : <<link>>
+(SRegTomador, IntroVeh) .. LPTomador
+
+' Datos vehículo
+IntroVeh     o-- FormVeh               : <<aggregation shared>>
+FormVeh      ..> SRegVeh      : <<submit>>
+SRegVeh      --> SConsTipos   : <<link>>
+(SRegVeh, SConsTipos) .. LPVeh
+
+' Tipos de seguro
+SConsTipos   ..> SelTipoSeg   : <<build>>
+SelTipoSeg   *-- DatosTipo              : <<composite>>
+SelTipoSeg   o-- FormTipo               : <<aggregation shared>>
+FormTipo     ..> SComprFranq  : <<submit>>
+(FormTipo, SComprFranq) .. LPTipo
+
+' Franquicia condicional
+SComprFranq  ..> SelFranq     : <<build>>
+SelFranq     o-- FormFranq              : <<aggregation shared>>
+FormFranq    ..> SCalcular    : <<submit>>
+(FormFranq, SCalcular) .. LPFranq
+SComprFranq  --> IntroCuenta  : <<link>>
+(SComprFranq, IntroCuenta) .. LPTipo
+
+' Cuenta y precio
+SCalcular    --> IntroCuenta  : <<link>>
+(SCalcular, IntroCuenta) .. LPFranq
+IntroCuenta  o-- FormCta                : <<aggregation shared>>
+FormCta      ..> SCalcular    : <<submit>>
+SCalcular    ..> MostrarImp   : <<build>>
+MostrarImp   o-- FormConf               : <<aggregation shared>>
+FormConf     ..> SRegPoliza   : <<submit>>
+(FormConf, SRegPoliza) .. LPContrato
+
+' Emisión factura
+SRegPoliza   --> SEmitirFact  : <<link>>
+(SRegPoliza, SEmitirFact) .. LPPoliza
+SEmitirFact  ..> MostrarFact  : <<build>>
+SEmitirFact  ..> MsgEmail     : <<build>>
+
+@enduml

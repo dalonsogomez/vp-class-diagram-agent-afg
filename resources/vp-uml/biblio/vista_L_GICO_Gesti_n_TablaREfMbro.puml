@@ -1,0 +1,127 @@
+@startuml
++class "mensaje_uni_incorrecta" <<página cte>> {
+}
++class "ref_alta Tabla" as ref_alta_Tabla <<link parameter>> {
+	- id_ref
+	- NIF_mbro
+}
++class "registrar ref alta tabla Ref Mbro" as registrar_ref_alta_tabla_Ref_Mbro {
+}
++class "dato ref bd uni mbro" as dato_ref_bd_uni_mbro {
+	- id_ref
+	- título
+	- autores
+}
++class "mostrar listado ref  bd uni mbro" as mostrar_listado_ref__bd_uni_mbro <<página cte>> {
+	- cod_bd
+	- nom_bd
+}
++class "bd uni mbro" as bd_uni_mbro <<link parameter>> {
+	- id_bd
+	- NIF_mbro
+}
++class "consultar ref bd uni mbro" as consultar_ref_bd_uni_mbro <<página servidor>> {
+}
++class "datos bd uni mbro" as datos_bd_uni_mbro {
+	- id_bd
+	- nom_bd
+}
++class "uni mbro" as uni_mbro <<link parameter>> {
+	- id_uni
+	- NIF_mbro
+}
++class "mostrar listado bd uni mbro" as mostrar_listado_bd_uni_mbro <<página cte>> {
+	- cod_uni
+}
++class "consultar bd Uni Mbro" as consultar_bd_Uni_Mbro <<página servidor>> {
+}
++class "eliminarRef Tabla" as eliminarRef_Tabla <<página servidor>> {
+}
++class "confirmar baja" as confirmar_baja <<formulario html>> {
+	- respuesta_baja
+}
++class "mostrar ref baja Tabla" as mostrar_ref_baja_Tabla <<página cte>> {
+	- id_ref
+	- título
+	- autores
+}
++class "ref_baja" <<link parameter>> {
+	- id_ref
+	- NIF_mbro
+}
++class "Consultar Ref Baja" as Consultar_Ref_Baja <<página servidor>> {
+}
++class "Menu Opc Tabla Mbros" as Menu_Opc_Tabla_Mbros <<página cte>> {
+}
++class "datos referencia Tabla Mbro" as datos_referencia_Tabla_Mbro {
+	- id_ref
+	- título
+	- autores
+}
++class "mostrar listado ref Tabla Mbro" as mostrar_listado_ref_Tabla_Mbro <<página cte>> {
+	- nom_mbro
+}
++class "mensaje mbro existe" as mensaje_mbro_existe <<página cte>> {
+}
++class "mostrar user clave mbro" as mostrar_user_clave_mbro <<página cte>> {
+	- user
+	- clave_mbro
+}
++class "registrar mbro" as registrar_mbro <<página servidor>> {
+}
++class "mbro seleccionado" as mbro_seleccionado <<link parameter>> {
+	- NIF_mbro
+	- id_uni
+}
++class "Consultar Ref Tabal Mbro" as Consultar_Ref_Tabal_Mbro <<página servidor>> {
+}
++class "mensaje mbro incorrecto" as mensaje_mbro_incorrecto <<página cte>> {
+}
++class "validar mbro" as validar_mbro <<página servidor>> {
+}
++class "dat_mbro_nuevo" <<formulario html>> {
+	- NIF_mbro
+	- nom_mbro
+	- email_mbro
+	- clave_uni
+}
++class "mbro nuevo" as mbro_nuevo <<página cte>> {
+}
++class "intro_user_clave_mbro" <<formulario html>> {
+	- user
+	- clave
+}
++class "mbro existente" as mbro_existente <<página cte>> {
+}
++class "Menu Entrada Mbro" as Menu_Entrada_Mbro <<página cte>> {
+}
+Menu_Entrada_Mbro -- mbro_existente
+Menu_Entrada_Mbro -- mbro_nuevo
+mbro_existente o-- intro_user_clave_mbro
+mbro_nuevo o-- dat_mbro_nuevo
+intro_user_clave_mbro -- validar_mbro
+validar_mbro -- mensaje_mbro_incorrecto
+validar_mbro -- Consultar_Ref_Tabal_Mbro
+validar_mbro -- Menu_Entrada_Mbro
+dat_mbro_nuevo -- registrar_mbro
+registrar_mbro -- mensaje_mbro_existe
+registrar_mbro -- mostrar_user_clave_mbro
+mostrar_user_clave_mbro -- intro_user_clave_mbro
+Consultar_Ref_Tabal_Mbro -- mostrar_listado_ref_Tabla_Mbro
+mostrar_listado_ref_Tabla_Mbro *-- datos_referencia_Tabla_Mbro
+mostrar_listado_ref_Tabla_Mbro -- Menu_Opc_Tabla_Mbros
+Menu_Opc_Tabla_Mbros -- Consultar_Ref_Baja : ref_baja
+ref_baja .. (Menu Opc Tabla Mbros, Consultar Ref Baja)
+Consultar_Ref_Baja -- mostrar_ref_baja_Tabla
+mostrar_ref_baja_Tabla o-- confirmar_baja
+confirmar_baja -- eliminarRef_Tabla
+Menu_Opc_Tabla_Mbros -- consultar_bd_Uni_Mbro
+consultar_bd_Uni_Mbro -- mostrar_listado_bd_uni_mbro
+mostrar_listado_bd_uni_mbro *-- datos_bd_uni_mbro
+mostrar_listado_bd_uni_mbro -- consultar_ref_bd_uni_mbro : bd uni mbro
+bd_uni_mbro .. (mostrar listado bd uni mbro, consultar ref bd uni mbro)
+consultar_ref_bd_uni_mbro -- mostrar_listado_ref__bd_uni_mbro
+mostrar_listado_ref__bd_uni_mbro *-- dato_ref_bd_uni_mbro
+mostrar_listado_ref__bd_uni_mbro -- registrar_ref_alta_tabla_Ref_Mbro
+registrar_mbro -- mensaje_uni_incorrecta
+@enduml

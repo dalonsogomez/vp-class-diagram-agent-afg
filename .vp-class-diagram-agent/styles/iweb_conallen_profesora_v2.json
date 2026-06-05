@@ -1,0 +1,3250 @@
+{
+  "id": "iweb_conallen_profesora_v2",
+  "name": "IWEB/Conallen - estilo profesora",
+  "language": "es",
+  "layout": "manual",
+  "requires_multiplicity": false,
+  "default_attribute_visibility": "-",
+  "default_operation_visibility": "+",
+  "scope": "Class Diagrams de IWEB con extensiones WAE/Conallen.",
+  "visual_style": {
+    "class_fill_color": [
+      122,
+      207,
+      245,
+      255
+    ],
+    "primary_key_background": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "foreign_key_foreground": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "database_show_operations": false,
+    "logical_show_operations": false
+  },
+  "diagram_kinds": {
+    "database": {
+      "purpose": "Modelo persistente/tablas.",
+      "class_style": "Clases tipo tabla, atributos sin tipos cuando el ejemplo no los explicita, color azul canon, PK con fondo blanco y FK con texto rojo.",
+      "documentation": "Documentar claves primarias/externas con @ y colorear atributos PK/FK en el diagrama.",
+      "relationship_style": "Asociaciones entre tablas con multiplicidades cuando se pueda justificar."
+    },
+    "navigation": {
+      "purpose": "Mapa de navegacion de pantallas y formularios.",
+      "class_stereotypes": [
+        "pantalla",
+        "formulario"
+      ],
+      "relationship_style": "Asociaciones dirigidas por guardas del flujo: [usuario existe], [uni incorrecta], [a\u00f1adir RefTablaMbro]."
+    },
+    "logical_wae": {
+      "purpose": "Vista logica Web Application Extension.",
+      "class_stereotypes": [
+        "p\u00e1gina cte",
+        "formulario HTML",
+        "p\u00e1gina servidor",
+        "hoja estilo",
+        "link parameter"
+      ],
+      "relationship_stereotypes": [
+        "build",
+        "submit",
+        "include",
+        "link"
+      ]
+    },
+    "component_wae": {
+      "purpose": "Vista de componentes/archivos que implementan la vista logica.",
+      "class_stereotypes": [
+        "p\u00e1gina est\u00e1tica",
+        "p\u00e1gina din\u00e1mica",
+        "hoja estilo"
+      ],
+      "relationship_stereotypes": [
+        "build",
+        "submit",
+        "include",
+        "link"
+      ]
+    },
+    "analysis": {
+      "purpose": "Vista de analisis si el enunciado requiere boundary/control/entity.",
+      "class_stereotypes": [
+        "boundary",
+        "control",
+        "entity"
+      ]
+    }
+  },
+  "rules": {
+    "database": [
+      "Usar nombres de tablas en singular o compuestos con guion bajo, siguiendo el ejemplo: BD_Biblio, Miembro_Uni, EntradaTabla_ref.",
+      "Incluir atributos de clave y datos visibles en el enunciado.",
+      "No crear entidades persistentes para pantallas, acciones o datos derivados.",
+      "A\u00f1adir getters/setters al modelo solo si pueden quedar ocultos visualmente; si no, priorizar clases, atributos, relaciones y multiplicidades.",
+      "Marcar key_role=primary/foreign/primary_foreign para que el plugin aplique fondo blanco y texto rojo segun corresponda.",
+      "En BD/ER de examen, las asociaciones deben mostrarse limpias: sin nombres, roles, estereotipos, navegabilidad ni agregacion; solo linea y multiplicidades."
+    ],
+    "navigation": [
+      "Representar pantallas y formularios como clases estereotipadas.",
+      "Los formularios llevan solo atributos dinamicos introducidos o mostrados al usuario.",
+      "Mantener guardas textuales en las relaciones cuando hay decisiones del flujo."
+    ],
+    "logical_wae": [
+      "Separar pagina cte, formulario HTML y pagina servidor.",
+      "Usar submit desde formulario hacia pagina servidor.",
+      "Usar build desde pagina servidor hacia pagina cte generada.",
+      "No crear link parameter por defecto; usarlo solo si un link real necesita transportar un identificador imprescindible.",
+      "No conectar link parameter ni links de navegacion directamente a formulario HTML; construir primero una pagina cte y agregar el formulario.",
+      "Usar navegabilidad y aggregation kind cuando el patron del .vpp resuelto lo justifica."
+    ],
+    "component_wae": [
+      "Duplicar la equivalencia logica con archivos .html/.php/.css.",
+      "Marcar .html/.css como paginas estaticas u hoja estilo y .php como pagina dinamica."
+    ]
+  },
+  "do_not_rules": [
+    "No usar PlantUML/XMI como ruta final; solo como evidencia de estilo o vista previa.",
+    "No usar Code Engineering/round-trip como via principal cuando el punto de partida es un enunciado.",
+    "No inventar entidades, operaciones ni multiplicidades sin trazabilidad al enunciado o a ejemplos resueltos.",
+    "No persistir datos derivados salvo que el enunciado lo pida expresamente.",
+    "No generar vistas no pedidas por el enunciado salvo que el usuario lo solicite.",
+    "No tocar proyectos .vpp originales; importar sobre copias o proyectos destino indicados.",
+    "No mezclar clases de BD con pantallas WAE en el mismo diagrama.",
+    "No anadir relaciones por simetria si no hay FK, contencion o flujo web claro."
+  ],
+  "visual_paradigm_recommendation": {
+    "primary_method": "MCP local + plugin Java Visual Paradigm Open API",
+    "secondary_evidence": "PlantUML/PDF/VPP solo como corpus de estilo y validacion.",
+    "rejected_primary_methods": [
+      "Code Engineering",
+      "Round-trip Java/C++/C#",
+      "IDE integration",
+      "PlantUML/XMI como salida final"
+    ],
+    "rationale": "Los enunciados requieren derivar modelos desde requisitos y estilo docente, no sincronizar codigo fuente existente."
+  },
+  "observed": {
+    "stereotypes": [
+      "build",
+      "formulario HTML",
+      "link",
+      "link parameter",
+      "p\u00e1gina cte",
+      "p\u00e1gina servidor",
+      "submit"
+    ],
+    "class_diagrams": [
+      {
+        "name": "BD gest BDBiblio",
+        "diagram_kind": "database",
+        "classes": [
+          {
+            "name": "BD_Biblio",
+            "raw_name": "BD_Biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd",
+              "precio",
+              "tema"
+            ],
+            "attribute_details": [
+              {
+                "id": "zB__tCGGAqHkAQ7T",
+                "name": "id_bd",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "x6AAdCGGAqHkAQ7Z",
+                "name": "nom_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "NNgAdCGGAqHkAQ7f",
+                "name": "precio",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "Y1YAdCGGAqHkAQ7l",
+                "name": "tema",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getId_bd",
+              "setId_bd",
+              "getNom_bd",
+              "setNom_bd",
+              "getPrecio",
+              "setPrecio",
+              "getTema",
+              "setTema",
+              "cosultar_BDUniMbro"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 196,
+                "y": 187,
+                "width": 146,
+                "height": 207
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "zB__tCGGAqHkAQ7T": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "id_bd": "primary",
+                "nom_bd": "none",
+                "precio": "none",
+                "tema": "none"
+              }
+            }
+          },
+          {
+            "name": "Contrato",
+            "raw_name": "Contrato",
+            "stereotypes": [],
+            "attributes": [
+              "id_contrato",
+              "id_uni",
+              "id_bd",
+              "fecha_ini",
+              "fecha_fin"
+            ],
+            "attribute_details": [
+              {
+                "id": "uPqgdCGGAqHkAQ.q",
+                "name": "id_contrato",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "jPiAdCGGAqHkAQ8Q",
+                "name": "id_uni",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "FByAdCGGAqHkAQ8W",
+                "name": "id_bd",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "meWAdCGGAqHkAQ8c",
+                "name": "fecha_ini",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "Ma2AdCGGAqHkAQ8i",
+                "name": "fecha_fin",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getId_uni",
+              "setId_uni",
+              "getId_bd",
+              "setId_bd",
+              "getFecha_ini",
+              "setFecha_ini",
+              "getFecha_fin",
+              "setFecha_fin",
+              "getId_contrato",
+              "setId_contrato",
+              "consultar_BDUni"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 557,
+                "y": 420,
+                "width": 174,
+                "height": 252
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "jPiAdCGGAqHkAQ8Q": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "FByAdCGGAqHkAQ8W": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "uPqgdCGGAqHkAQ.q": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "id_contrato": "primary",
+                "id_uni": "foreign",
+                "id_bd": "foreign",
+                "fecha_ini": "none",
+                "fecha_fin": "none"
+              }
+            }
+          },
+          {
+            "name": "Universidad",
+            "raw_name": "Universidad",
+            "stereotypes": [],
+            "attributes": [
+              "id_uni",
+              "nom_uni",
+              "cod_uni",
+              "responsable"
+            ],
+            "attribute_details": [
+              {
+                "id": "W3m_tCGGAqHkAQ6c",
+                "name": "id_uni",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "bU._tCGGAqHkAQ6i",
+                "name": "nom_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "vuJ_tCGGAqHkAQ6o",
+                "name": "cod_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "8i1_tCGGAqHkAQ6u",
+                "name": "responsable",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getId_uni",
+              "setId_uni",
+              "getNom_uni",
+              "setNom_uni",
+              "getCod_uni",
+              "setCod_uni",
+              "getResponsable",
+              "setResponsable"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 1153,
+                "y": 305,
+                "width": 189,
+                "height": 252
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "W3m_tCGGAqHkAQ6c": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "id_uni": "primary",
+                "nom_uni": "none",
+                "cod_uni": "none",
+                "responsable": "none"
+              }
+            }
+          },
+          {
+            "name": "Miembro_Uni",
+            "raw_name": "Miembro_Uni",
+            "stereotypes": [],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni",
+              "nom_bro",
+              "clave_mbro",
+              "user",
+              "email"
+            ],
+            "attribute_details": [
+              {
+                "id": "TyrniiGGAqHkAQho",
+                "name": "NIF_mbro",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "D7HniiGGAqHkAQh0",
+                "name": "id_uni",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "_DbniiGGAqHkAQhu",
+                "name": "nom_bro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "mk3niiGGAqHkAQh6",
+                "name": "clave_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "2hvniiGGAqHkAQiA",
+                "name": "user",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "ynAXiiGGAqHkAQiG",
+                "name": "email",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getNIF_mbro",
+              "setNIF_mbro",
+              "getNom_bro",
+              "setNom_bro",
+              "getId_uni",
+              "setId_uni",
+              "getClave_mbro",
+              "setClave_mbro",
+              "getUser",
+              "setUser",
+              "getEmail",
+              "setEmail",
+              "comprobar_mbro"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 1044,
+                "y": 808,
+                "width": 181,
+                "height": 297
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "TyrniiGGAqHkAQho": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "D7HniiGGAqHkAQh0": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "NIF_mbro": "primary",
+                "id_uni": "foreign",
+                "nom_bro": "none",
+                "clave_mbro": "none",
+                "user": "none",
+                "email": "none"
+              }
+            }
+          },
+          {
+            "name": "Factura",
+            "raw_name": "Factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "fecha_fact",
+              "importe"
+            ],
+            "attribute_details": [
+              {
+                "id": "7GpAdCGGAqHkAQ84",
+                "name": "num_fact",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "iDZAdCGGAqHkAQ8.",
+                "name": "fecha_fact",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "VMFAdCGGAqHkAQ9E",
+                "name": "importe",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getNum_fact",
+              "setNum_fact",
+              "getFecha_fact",
+              "setFecha_fact",
+              "getImporte",
+              "setImporte"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 897,
+                "y": 74,
+                "width": 170,
+                "height": 162
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "7GpAdCGGAqHkAQ84": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "num_fact": "primary",
+                "fecha_fact": "none",
+                "importe": "none"
+              }
+            }
+          },
+          {
+            "name": "Referencia_biblio",
+            "raw_name": "Referencia_biblio",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "id_bd",
+              "t\u00edtulo_ref",
+              "autor_ref",
+              "tipo_ref",
+              "resumen"
+            ],
+            "attribute_details": [
+              {
+                "id": "sSEniiGGAqHkAQf2",
+                "name": "id_ref",
+                "key_role": "primary",
+                "background": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "foreground": null
+              },
+              {
+                "id": "HxkniiGGAqHkAQgF",
+                "name": "id_bd",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "RliniiGGAqHkAQgq",
+                "name": "t\u00edtulo_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "hxyniiGGAqHkAQgw",
+                "name": "autor_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "jU6niiGGAqHkAQg2",
+                "name": "tipo_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "ZgjniiGGAqHkAQhc",
+                "name": "resumen",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [
+              "getId_ref",
+              "setId_ref",
+              "getId_bd",
+              "setId_bd",
+              "getT\u00edtulo_ref",
+              "setT\u00edtulo_ref",
+              "getAutor_ref",
+              "setAutor_ref",
+              "getTipo_ref",
+              "setTipo_ref",
+              "getResumen",
+              "setResumen",
+              "consultar_refBDUni"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 165,
+                "y": 749,
+                "width": 155,
+                "height": 297
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "sSEniiGGAqHkAQf2": {
+                  "background": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "HxkniiGGAqHkAQgF": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "id_ref": "primary",
+                "id_bd": "foreign",
+                "t\u00edtulo_ref": "none",
+                "autor_ref": "none",
+                "tipo_ref": "none",
+                "resumen": "none"
+              }
+            }
+          },
+          {
+            "name": "EntradaTabla_ref",
+            "raw_name": "EntradaTabla_ref",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "3PmXiiGGAqHkAQjH",
+                "name": "id_ref",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "lQLXiiGGAqHkAQjN",
+                "name": "NIF_mbro",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              }
+            ],
+            "operations": [
+              "getId_ref",
+              "setId_ref",
+              "getNIF_mbro",
+              "setNIF_mbro",
+              "consultar_refTablaMbro",
+              "registrar_RefTablaMbro"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 600,
+                "y": 819,
+                "width": 163,
+                "height": 117
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "3PmXiiGGAqHkAQjH": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "lQLXiiGGAqHkAQjN": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "id_ref": "foreign",
+                "NIF_mbro": "foreign"
+              }
+            }
+          },
+          {
+            "name": "Linea_factura",
+            "raw_name": "Linea_factura",
+            "stereotypes": [],
+            "attributes": [
+              "num_fact",
+              "id_contrato"
+            ],
+            "attribute_details": [
+              {
+                "id": "kvtAdCGGAqHkAQ9O",
+                "name": "num_fact",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              },
+              {
+                "id": "w0pgdCGGAqHkAQ_I",
+                "name": "id_contrato",
+                "key_role": "foreign",
+                "background": null,
+                "foreground": [
+                  255,
+                  0,
+                  0,
+                  255
+                ]
+              }
+            ],
+            "operations": [
+              "getNum_fact",
+              "setNum_fact"
+            ],
+            "shape": {
+              "bounds": {
+                "x": 513,
+                "y": 65,
+                "width": 157,
+                "height": 162
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {
+                "kvtAdCGGAqHkAQ9O": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "iX9AdCGGAqHkAQ9U": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "WjDAdCGGAqHkAQ9a": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                "w0pgdCGGAqHkAQ_I": {
+                  "foreground": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                }
+              },
+              "key_roles": {
+                "num_fact": "foreign",
+                "id_contrato": "foreign"
+              }
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Universidad",
+            "to": "Contrato",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "1..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "BD_Biblio",
+            "to": "Contrato",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "0..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "BD_Biblio",
+            "to": "Referencia_biblio",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "1..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Universidad",
+            "to": "Miembro_Uni",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "0..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Factura",
+            "to": "Linea_factura",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "1..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Contrato",
+            "to": "Linea_factura",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "1..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Referencia_biblio",
+            "to": "EntradaTabla_ref",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "0..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Miembro_Uni",
+            "to": "EntradaTabla_ref",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "0..*",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          }
+        ]
+      },
+      {
+        "name": "vista L\u00d3GICO Gesti\u00f3n TablaREfMbro",
+        "diagram_kind": "logical_wae",
+        "classes": [
+          {
+            "name": "Menu Entrada Mbro",
+            "raw_name": "Menu Entrada Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 562,
+                "y": 49,
+                "width": 94,
+                "height": 56
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mbro existente",
+            "raw_name": "mbro existente",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 247,
+                "y": 117,
+                "width": 92,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "intro_user_clave_mbro",
+            "raw_name": "intro_user_clave_mbro",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "user",
+              "clave"
+            ],
+            "attribute_details": [
+              {
+                "id": "a53EfSGGAqHkAR1x",
+                "name": "user",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "pDPEfSGGAqHkAR10",
+                "name": "clave",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 125,
+                "y": 214,
+                "width": 132,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "user": "none",
+                "clave": "none"
+              }
+            }
+          },
+          {
+            "name": "dat_mbro_nuevo",
+            "raw_name": "dat_mbro_nuevo",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "nom_mbro",
+              "email_mbro",
+              "clave_uni"
+            ],
+            "attribute_details": [
+              {
+                "id": "yzkkfSGGAqHkAR2l",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "EnUkfSGGAqHkAR2o",
+                "name": "nom_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "zuMkfSGGAqHkAR2r",
+                "name": "email_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "G6ckfSGGAqHkAR2u",
+                "name": "clave_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1048,
+                "y": 225,
+                "width": 140,
+                "height": 90
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "NIF_mbro": "none",
+                "nom_mbro": "none",
+                "email_mbro": "none",
+                "clave_uni": "none"
+              }
+            }
+          },
+          {
+            "name": "mbro nuevo",
+            "raw_name": "mbro nuevo",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 969,
+                "y": 133,
+                "width": 87,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "validar mbro",
+            "raw_name": "validar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 194,
+                "y": 340,
+                "width": 111,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mensaje mbro incorrecto",
+            "raw_name": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 52,
+                "y": 448,
+                "width": 142,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "Consultar Ref Tabal Mbro",
+            "raw_name": "Consultar Ref Tabal Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 381,
+                "y": 488,
+                "width": 152,
+                "height": 50
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mbro seleccionado",
+            "raw_name": "mbro seleccionado",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "NIF_mbro",
+              "id_uni"
+            ],
+            "attribute_details": [
+              {
+                "id": "k0u8fSGGAqHkASDA",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "H4.8fSGGAqHkASDD",
+                "name": "id_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 387,
+                "y": 350,
+                "width": 123,
+                "height": 98
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "NIF_mbro": "none",
+                "id_uni": "none"
+              }
+            }
+          },
+          {
+            "name": "registrar mbro",
+            "raw_name": "registrar mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 969,
+                "y": 360,
+                "width": 111,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mostrar user clave mbro",
+            "raw_name": "mostrar user clave mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "user",
+              "clave_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "9WqLrVmFYGRcuRJp",
+                "name": "user",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "f2mLrVmFYGRcuRLX",
+                "name": "clave_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 929,
+                "y": 474,
+                "width": 139,
+                "height": 71
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "user": "none",
+                "clave_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "mensaje mbro existe",
+            "raw_name": "mensaje mbro existe",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1259,
+                "y": 400,
+                "width": 119,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mostrar listado ref Tabla Mbro",
+            "raw_name": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "nom_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "20wrrVmFYGRcuRMQ",
+                "name": "nom_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 425,
+                "y": 607,
+                "width": 169,
+                "height": 53
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "nom_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "datos referencia Tabla Mbro",
+            "raw_name": "datos referencia Tabla Mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "attribute_details": [
+              {
+                "id": "mS7MfSGGAqHkAR9O",
+                "name": "id_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "CfHMfSGGAqHkAR9R",
+                "name": "t\u00edtulo",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "kRnMfSGGAqHkAR9U",
+                "name": "autores",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 215,
+                "y": 689,
+                "width": 157,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_ref": "none",
+                "t\u00edtulo": "none",
+                "autores": "none"
+              }
+            }
+          },
+          {
+            "name": "Menu Opc Tabla Mbros",
+            "raw_name": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 890,
+                "y": 582,
+                "width": 132,
+                "height": 50
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "Consultar Ref Baja",
+            "raw_name": "Consultar Ref Baja",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 565,
+                "y": 821,
+                "width": 111,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mostrar ref baja Tabla",
+            "raw_name": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "attribute_details": [
+              {
+                "id": "uzPsfSGGAqHkAR_2",
+                "name": "id_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "I4fsfSGGAqHkAR_5",
+                "name": "t\u00edtulo",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "NTfsfSGGAqHkAR_8",
+                "name": "autores",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 314,
+                "y": 845,
+                "width": 125,
+                "height": 83
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_ref": "none",
+                "t\u00edtulo": "none",
+                "autores": "none"
+              }
+            }
+          },
+          {
+            "name": "ref_baja",
+            "raw_name": "ref_baja",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "MWFsfSGGAqHkAR_K",
+                "name": "id_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "3MA8fSGGAqHkASB3",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 629,
+                "y": 636,
+                "width": 106,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_ref": "none",
+                "NIF_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "confirmar baja",
+            "raw_name": "confirmar baja",
+            "stereotypes": [
+              "formulario HTML"
+            ],
+            "attributes": [
+              "respuesta_baja"
+            ],
+            "attribute_details": [
+              {
+                "id": "o2icfSGGAqHkASA6",
+                "name": "respuesta_baja",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 176,
+                "y": 984,
+                "width": 118,
+                "height": 53
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "respuesta_baja": "none"
+              }
+            }
+          },
+          {
+            "name": "eliminarRef Tabla",
+            "raw_name": "eliminarRef Tabla",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 624,
+                "y": 1079,
+                "width": 111,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "consultar bd Uni Mbro",
+            "raw_name": "consultar bd Uni Mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1133,
+                "y": 717,
+                "width": 111,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mostrar listado bd uni mbro",
+            "raw_name": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_uni"
+            ],
+            "attribute_details": [
+              {
+                "id": "3p3CfSGGAqHkASHI",
+                "name": "cod_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1147,
+                "y": 845,
+                "width": 157,
+                "height": 53
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "cod_uni": "none"
+              }
+            }
+          },
+          {
+            "name": "uni mbro",
+            "raw_name": "uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_uni",
+              "NIF_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "k6d8fSGGAqHkASDu",
+                "name": "id_uni",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "X598fSGGAqHkASDx",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1164,
+                "y": 582,
+                "width": 106,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_uni": "none",
+                "NIF_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "datos bd uni mbro",
+            "raw_name": "datos bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_bd",
+              "nom_bd"
+            ],
+            "attribute_details": [
+              {
+                "id": "H9YCfSGGAqHkASEf",
+                "name": "id_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "Dv4CfSGGAqHkASEi",
+                "name": "nom_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1003,
+                "y": 931,
+                "width": 106,
+                "height": 53
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_bd": "none",
+                "nom_bd": "none"
+              }
+            }
+          },
+          {
+            "name": "consultar ref bd uni mbro",
+            "raw_name": "consultar ref bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina servidor"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1316,
+                "y": 984,
+                "width": 144,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "mostrar listado ref  bd uni mbro",
+            "raw_name": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [
+              "cod_bd",
+              "nom_bd"
+            ],
+            "attribute_details": [
+              {
+                "id": "a3vCfSGGAqHkASHR",
+                "name": "cod_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "u_fCfSGGAqHkASHU",
+                "name": "nom_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1345,
+                "y": 1090,
+                "width": 87,
+                "height": 98
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "cod_bd": "none",
+                "nom_bd": "none"
+              }
+            }
+          },
+          {
+            "name": "bd uni mbro",
+            "raw_name": "bd uni mbro",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_bd",
+              "NIF_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "2x2CfSGGAqHkASFf",
+                "name": "id_bd",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "giOCfSGGAqHkASFi",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1376,
+                "y": 878,
+                "width": 106,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_bd": "none",
+                "NIF_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "dato ref bd uni mbro",
+            "raw_name": "dato ref bd uni mbro",
+            "stereotypes": [],
+            "attributes": [
+              "id_ref",
+              "t\u00edtulo",
+              "autores"
+            ],
+            "attribute_details": [
+              {
+                "id": "UvzCfSGGAqHkASG1",
+                "name": "id_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "O9LCfSGGAqHkASG4",
+                "name": "t\u00edtulo",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "RPbCfSGGAqHkASG7",
+                "name": "autores",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1109,
+                "y": 1195,
+                "width": 117,
+                "height": 68
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_ref": "none",
+                "t\u00edtulo": "none",
+                "autores": "none"
+              }
+            }
+          },
+          {
+            "name": "registrar ref alta tabla Ref Mbro",
+            "raw_name": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": [],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1380,
+                "y": 1325,
+                "width": 174,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          },
+          {
+            "name": "ref_alta Tabla",
+            "raw_name": "ref_alta Tabla",
+            "stereotypes": [
+              "link parameter"
+            ],
+            "attributes": [
+              "id_ref",
+              "NIF_mbro"
+            ],
+            "attribute_details": [
+              {
+                "id": "2TcifSGGAqHkASID",
+                "name": "id_ref",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              },
+              {
+                "id": "SMCifSGGAqHkASIG",
+                "name": "NIF_mbro",
+                "key_role": "none",
+                "background": null,
+                "foreground": null
+              }
+            ],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1516,
+                "y": 1210,
+                "width": 102,
+                "height": 88
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {
+                "id_ref": "none",
+                "NIF_mbro": "none"
+              }
+            }
+          },
+          {
+            "name": "mensaje_uni_incorrecta",
+            "raw_name": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "p\u00e1gina cte"
+            ],
+            "attributes": [],
+            "attribute_details": [],
+            "operations": [],
+            "shape": {
+              "bounds": {
+                "x": 1188,
+                "y": 481,
+                "width": 136,
+                "height": 40
+              },
+              "fill_color": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "background": [
+                122,
+                207,
+                245,
+                255
+              ],
+              "foreground": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "show_operation_type": 1,
+              "show_attribute_type": 1,
+              "show_operations": true,
+              "attribute_styles": {},
+              "key_roles": {}
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro existente",
+            "stereotypes": [
+              "link"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Entrada Mbro",
+            "to": "mbro nuevo",
+            "stereotypes": [
+              "link"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro existente",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "shared",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mbro nuevo",
+            "to": "dat_mbro_nuevo",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "shared",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "intro_user_clave_mbro",
+            "to": "validar mbro",
+            "stereotypes": [
+              "submit"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "mensaje mbro incorrecto",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Consultar Ref Tabal Mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "validar mbro",
+            "to": "Menu Entrada Mbro",
+            "stereotypes": [
+              "link"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "dat_mbro_nuevo",
+            "to": "registrar mbro",
+            "stereotypes": [
+              "submit"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje mbro existe",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mostrar user clave mbro",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar user clave mbro",
+            "to": "intro_user_clave_mbro",
+            "stereotypes": [
+              "link"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Tabal Mbro",
+            "to": "mostrar listado ref Tabla Mbro",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "datos referencia Tabla Mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "composite",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref Tabla Mbro",
+            "to": "Menu Opc Tabla Mbros",
+            "stereotypes": [
+              "link"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "ref_baja",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "Consultar Ref Baja",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Consultar Ref Baja",
+            "to": "mostrar ref baja Tabla",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar ref baja Tabla",
+            "to": "confirmar baja",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "shared",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "confirmar baja",
+            "to": "eliminarRef Tabla",
+            "stereotypes": [
+              "submit"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "Menu Opc Tabla Mbros",
+            "to": "consultar bd Uni Mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar bd Uni Mbro",
+            "to": "mostrar listado bd uni mbro",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado bd uni mbro",
+            "to": "datos bd uni mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "composite",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "bd uni mbro",
+            "from": "mostrar listado bd uni mbro",
+            "to": "consultar ref bd uni mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "consultar ref bd uni mbro",
+            "to": "mostrar listado ref  bd uni mbro",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "dato ref bd uni mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "",
+            "to_navigability": "",
+            "from_aggregation_kind": "composite",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "mostrar listado ref  bd uni mbro",
+            "to": "registrar ref alta tabla Ref Mbro",
+            "stereotypes": [],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          },
+          {
+            "type": "association",
+            "name": "",
+            "from": "registrar mbro",
+            "to": "mensaje_uni_incorrecta",
+            "stereotypes": [
+              "build"
+            ],
+            "from_multiplicity": "",
+            "to_multiplicity": "",
+            "from_navigability": "navigable",
+            "to_navigability": "",
+            "from_aggregation_kind": "",
+            "to_aggregation_kind": ""
+          }
+        ]
+      }
+    ],
+    "source_projects": [
+      {
+        "path": "<user-home>/Developer/codex/codex-projects/VP-mcp/Gestion_BDBIblio (ref-profesora).vpp",
+        "diagram_count": 2,
+        "class_diagram_count": 2,
+        "class_diagrams": [
+          {
+            "name": "BD gest BDBiblio",
+            "diagram_kind": "database",
+            "class_count": 8,
+            "relationship_count": 8,
+            "stereotypes": []
+          },
+          {
+            "name": "vista L\u00d3GICO Gesti\u00f3n TablaREfMbro",
+            "diagram_kind": "logical_wae",
+            "class_count": 31,
+            "relationship_count": 27,
+            "stereotypes": [
+              "build",
+              "formulario HTML",
+              "link",
+              "link parameter",
+              "p\u00e1gina cte",
+              "p\u00e1gina servidor",
+              "submit"
+            ]
+          }
+        ],
+        "stereotypes": [
+          "build",
+          "formulario HTML",
+          "link",
+          "link parameter",
+          "p\u00e1gina cte",
+          "p\u00e1gina servidor",
+          "submit"
+        ],
+        "warnings": []
+      }
+    ],
+    "source_documents": [
+      {
+        "path": "<user-home>/Developer/codex/codex-projects/VP-mcp/bd_bibloograficas_IWEB.pdf",
+        "kind": "pdf",
+        "pages": 3,
+        "warnings": [],
+        "terms": [
+          "conallen",
+          "base de datos",
+          "diagrama de clases"
+        ]
+      },
+      {
+        "path": "<user-home>/Developer/codex/codex-projects/VP-mcp/BD gest BDBiblio.pdf",
+        "kind": "pdf",
+        "pages": 1,
+        "warnings": [],
+        "terms": []
+      },
+      {
+        "path": "<user-home>/Developer/codex/codex-projects/VP-mcp/vista L\u00d3GICO Gesti\u00f3n TablaREfMbro.pdf",
+        "kind": "pdf",
+        "pages": 1,
+        "warnings": [],
+        "terms": [
+          "p\u00e1gina servidor"
+        ]
+      }
+    ],
+    "source_pumls": []
+  },
+  "notes": [
+    "Perfil especifico para IWEB/Conallen; no pretende ser un generador UML universal.",
+    "Los estereotipos se toman literalmente de los .vpp resueltos cuando existen.",
+    "Proyectos de referencia analizados: Gestion_BDBIblio (ref-profesora).vpp.",
+    "Perfil v2: prioriza BD y Vista Logica de examen, con PK/FK coloreadas y operaciones ocultas."
+  ]
+}

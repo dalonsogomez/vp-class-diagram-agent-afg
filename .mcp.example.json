@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vp-class-diagram-agent": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "vp_class_diagram_agent"
+      ],
+      "env": {
+        "PYTHONPATH": "/absolute/path/to/vp-class-diagram-agent-afg/src"
+      }
+    }
+  }
+}

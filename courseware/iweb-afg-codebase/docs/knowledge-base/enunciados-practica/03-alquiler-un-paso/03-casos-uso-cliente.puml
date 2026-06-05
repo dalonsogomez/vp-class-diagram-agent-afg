@@ -1,0 +1,48 @@
+@startuml AlquilerUnPaso_CasosUso_Cliente
+' ============================================================
+' Alquiler a un paso — Diagrama de casos de uso
+' Perfil: cliente / potencial inquilino
+' ============================================================
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Cliente /\nPotencial inquilino" as Cliente
+
+rectangle "Alquiler a un paso" {
+  usecase "Consultar inmuebles\nen alquiler" as UCConsultar
+  usecase "Ver detalle de\ninmueble" as UCDetalle
+  usecase "Consultar fotos y\ncaracterísticas" as UCFotos
+  usecase "Consultar opiniones\npúblicas del inmueble" as UCOpiPub
+  usecase "Registrarse como\ncliente" as UCRegistro
+  usecase "Validarse como\ncliente" as UCLogin
+  usecase "Solicitar alquiler /\nreserva" as UCReserva
+  usecase "Introducir fechas\nde estancia" as UCFechas
+  usecase "Consultar importe\nde la estancia" as UCImporte
+  usecase "Recibir decisión\ndel propietario" as UCDecision
+  usecase "Comentar y puntuar\nestancia e inmueble" as UCOpinar
+}
+
+Cliente --> UCConsultar
+Cliente --> UCDetalle
+Cliente --> UCRegistro
+Cliente --> UCLogin
+Cliente --> UCReserva
+Cliente --> UCDecision
+Cliente --> UCOpinar
+
+UCDetalle ..> UCConsultar : <<include>>
+UCDetalle ..> UCFotos : <<include>>
+UCDetalle ..> UCOpiPub : <<include>>
+UCReserva ..> UCLogin : <<include>>
+UCReserva ..> UCFechas : <<include>>
+UCReserva ..> UCImporte : <<include>>
+UCOpinar ..> UCLogin : <<include>>
+
+note right of UCReserva
+  La solicitud queda pendiente
+  hasta aceptación o rechazo
+  del propietario.
+end note
+
+@enduml

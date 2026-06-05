@@ -1,0 +1,65 @@
+@startuml MySport_Actividades
+' ============================================================
+' WEB MYSPORT — Diagrama de actividades
+' Proceso: inscripción / reserva de un socio en una actividad concreta
+' ============================================================
+
+title WEB MYSPORT - Actividades: inscripción de socio en actividad
+
+start
+
+partition "Socio" {
+  :Accede a la web del centro;
+  if (¿Es socio registrado?) then (sí)
+    :Introduce usuario y contraseña;
+  else (no)
+    :Introduce datos personales;
+    :Indica tipo de usuario y cuenta bancaria;
+  endif
+}
+
+partition "Sistema" {
+  if (¿Datos de socio existentes?) then (login)
+    :Valida credenciales;
+    if (¿Credenciales correctas?) then (sí)
+    else (no)
+      :Muestra mensaje de socio incorrecto;
+      stop
+    endif
+  else (registro)
+    :Registra socio;
+    :Asigna número de socio y credenciales;
+    :Muestra confirmación de alta;
+  endif
+  :Muestra horario de actividades del día;
+}
+
+partition "Socio" {
+  :Consulta horario;
+  :Opcionalmente introduce fecha y/o actividad;
+}
+
+partition "Sistema" {
+  :Busca actividades según filtros;
+  :Muestra listado con nombre, día, hora, sala y plazas libres;
+}
+
+partition "Socio" {
+  :Selecciona actividad concreta;
+}
+
+partition "Sistema" {
+  :Comprueba disponibilidad de plazas;
+  if (¿Hay plazas libres?) then (sí)
+    :Registra inscripción del socio en la clase;
+    :Actualiza plazas disponibles;
+    :Envía confirmación por correo;
+    :Muestra confirmación de inscripción;
+  else (no)
+    :Muestra mensaje de actividad completa;
+  endif
+}
+
+stop
+
+@enduml

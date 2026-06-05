@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="117 -18 1272 1170" width="1272" height="1170">
+<rect x="117" y="-18" width="1272" height="1170" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif}.label{font-size:18px;font-weight:700}.small{font-size:12px}.rel{fill:none;stroke:#444;stroke-dasharray:8 6}.dot{fill:#ff2d55;stroke:#ffffff;stroke-width:4}.lp{fill:#ffe7a3;stroke:#a36b00;stroke-width:2}</style>
+<text x="133" y="8" class="label">BD gest BDBiblio</text>
+<rect class="rel" x="682" y="462" width="520" height="100"/>
+<circle class="dot" cx="942.0" cy="512.0" r="9"/>
+<text x="954.0" y="504.0" class="small">R01</text>
+<circle cx="1160.52" cy="446.95" r="5" fill="#6a00ff"/>
+<circle cx="722.08" cy="530.36" r="5" fill="#6a00ff"/>
+<rect class="rel" x="293" y="344" width="313" height="126"/>
+<circle class="dot" cx="449.5" cy="407.0" r="9"/>
+<text x="461.5" y="399.0" class="small">R02</text>
+<circle cx="336.16" cy="335.12" r="5" fill="#6a00ff"/>
+<circle cx="562.92" cy="490.85" r="5" fill="#6a00ff"/>
+<rect class="rel" x="181" y="345" width="100" height="453"/>
+<circle class="dot" cx="231.0" cy="571.5" r="9"/>
+<text x="243.0" y="563.5" class="small">R03</text>
+<circle cx="264.86" cy="383.76" r="5" fill="#6a00ff"/>
+<circle cx="248.44" cy="759.84" r="5" fill="#6a00ff"/>
+<rect class="rel" x="1103" y="508" width="100" height="349"/>
+<circle class="dot" cx="1153.0" cy="682.5" r="9"/>
+<text x="1165.0" y="674.5" class="small">R04</text>
+<circle cx="1222.06" cy="545.96" r="5" fill="#6a00ff"/>
+<circle cx="1162.91" cy="819.84" r="5" fill="#6a00ff"/>
+<rect class="rel" x="723" y="30" width="223" height="100"/>
+<circle class="dot" cx="834.5" cy="80.0" r="9"/>
+<text x="846.5" y="72.0" class="small">R05</text>
+<circle cx="902.8" cy="151.9" r="5" fill="#6a00ff"/>
+<circle cx="662.76" cy="146.97" r="5" fill="#6a00ff"/>
+<rect class="rel" x="507" y="198" width="100" height="271"/>
+<circle class="dot" cx="557.0" cy="333.5" r="9"/>
+<text x="569.0" y="325.5" class="small">R06</text>
+<circle cx="627.63" cy="430.04" r="5" fill="#6a00ff"/>
+<circle cx="600.54" cy="219.56" r="5" fill="#6a00ff"/>
+<rect class="rel" x="271" y="769" width="378" height="100"/>
+<circle class="dot" cx="460.0" cy="819.0" r="9"/>
+<text x="472.0" y="811.0" class="small">R07</text>
+<circle cx="313.8" cy="892.75" r="5" fill="#6a00ff"/>
+<circle cx="606.52" cy="879.42" r="5" fill="#6a00ff"/>
+<rect class="rel" x="768" y="769" width="325" height="100"/>
+<circle class="dot" cx="930.5" cy="819.0" r="9"/>
+<text x="942.5" y="811.0" class="small">R08</text>
+<circle cx="1050.24" cy="941.26" r="5" fill="#6a00ff"/>
+<circle cx="756.48" cy="889.27" r="5" fill="#6a00ff"/>
+<rect x="513" y="65" width="156" height="161" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="591.0" cy="145.5" r="10"/>
+<text x="519" y="83" class="small">C01 Linea_factura</text>
+<rect x="896" y="73" width="170" height="161" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="981.0" cy="153.5" r="10"/>
+<text x="902" y="91" class="small">C02 Factura</text>
+<rect x="196" y="186" width="146" height="206" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="269.0" cy="289.0" r="10"/>
+<text x="202" y="204" class="small">C03 BD_Biblio</text>
+<rect x="1153" y="305" width="188" height="251" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="1247.0" cy="430.5" r="10"/>
+<text x="1159" y="323" class="small">C04 Universidad</text>
+<rect x="556" y="420" width="173" height="251" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="642.5" cy="545.5" r="10"/>
+<text x="562" y="438" class="small">C05 Contrato</text>
+<rect x="165" y="748" width="155" height="296" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="242.5" cy="896.0" r="10"/>
+<text x="171" y="766" class="small">C06 Referencia_biblio</text>
+<rect x="1043" y="808" width="181" height="296" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="1133.5" cy="956.0" r="10"/>
+<text x="1049" y="826" class="small">C07 Miembro_Uni</text>
+<rect x="600" y="818" width="163" height="116" fill="#7acff5" stroke="#111" stroke-width="2"/>
+<circle class="dot" cx="681.5" cy="876.0" r="10"/>
+<text x="606" y="836" class="small">C08 EntradaTabla_ref</text>
+</svg>

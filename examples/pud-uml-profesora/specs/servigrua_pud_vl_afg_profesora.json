@@ -1,0 +1,516 @@
+{
+  "id": "servigrua_pud_vl_afg_profesora",
+  "created_at": "2026-05-29T00:05:07Z",
+  "diagram": {
+    "name": "vista LÓGICA Solicitud Servicio Grua",
+    "diagram_kind": "logical_wae",
+    "language": "es",
+    "style_profile_id": "iweb_conallen_profesora_v2",
+    "layout": "manual",
+    "exam_mode": true,
+    "layout_strategy": "granola_profesora_sin_presupuesto"
+  },
+  "classes": [
+    {
+      "id": "cls_menu_solicitud_servicio",
+      "name": "Menu Solicitud Servicio",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 60,
+        "y": 40,
+        "width": 150,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_solicitud_servicio_grua",
+      "name": "solicitud servicio grua",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 330,
+        "y": 40,
+        "width": 150,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_datos_servicio",
+      "name": "datos servicio",
+      "type": "class",
+      "stereotypes": [
+        "formulario HTML"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "NIF_cliente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nombre_cliente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "telefono",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "descripcion_trabajo",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "lugar_servicio",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "importe",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "matricula_grua",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 595,
+        "y": 20,
+        "width": 160,
+        "height": 134
+      }
+    },
+    {
+      "id": "cls_comprobar_existencia_cliente",
+      "name": "comprobar existencia cliente",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 360,
+        "y": 230,
+        "width": 175,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_completar_datos_cliente",
+      "name": "completar datos cliente",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 690,
+        "y": 230,
+        "width": 150,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_datos_cliente_faltantes",
+      "name": "datos cliente faltantes",
+      "type": "class",
+      "stereotypes": [
+        "formulario HTML"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "NIF_cliente",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "nombre",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "direccion",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "telefono",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 935,
+        "y": 205,
+        "width": 145,
+        "height": 92
+      }
+    },
+    {
+      "id": "cls_actualizar_datos_cliente",
+      "name": "actualizar datos cliente",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 720,
+        "y": 395,
+        "width": 155,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_alta_servicio",
+      "name": "alta servicio",
+      "type": "class",
+      "stereotypes": [
+        "página servidor"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [],
+      "operations": [],
+      "position": {
+        "x": 360,
+        "y": 520,
+        "width": 120,
+        "height": 40
+      }
+    },
+    {
+      "id": "cls_confirmacion_servicio",
+      "name": "confirmacion servicio",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "id_servicio",
+          "visibility": "-",
+          "key_role": "none"
+        },
+        {
+          "name": "estado_servicio",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 320,
+        "y": 690,
+        "width": 150,
+        "height": 64
+      }
+    },
+    {
+      "id": "cls_error_alta_servicio",
+      "name": "error alta servicio",
+      "type": "class",
+      "stereotypes": [
+        "página cte"
+      ],
+      "fill_color": [
+        122,
+        207,
+        245,
+        255
+      ],
+      "show_operations": false,
+      "attributes": [
+        {
+          "name": "motivo_error",
+          "visibility": "-",
+          "key_role": "none"
+        }
+      ],
+      "operations": [],
+      "position": {
+        "x": 575,
+        "y": 610,
+        "width": 140,
+        "height": 50
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_menu_solicitud",
+      "type": "association",
+      "from": "cls_menu_solicitud_servicio",
+      "to": "cls_solicitud_servicio_grua",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_solicitud_form",
+      "type": "association",
+      "from": "cls_solicitud_servicio_grua",
+      "to": "cls_datos_servicio",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Shared",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rel_form_comprobar_cliente",
+      "type": "association",
+      "from": "cls_datos_servicio",
+      "to": "cls_comprobar_existencia_cliente",
+      "stereotypes": [
+        "submit"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_cliente_no_existe",
+      "type": "association",
+      "from": "cls_comprobar_existencia_cliente",
+      "to": "cls_completar_datos_cliente",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "name": "cliente no existe",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_completar_form",
+      "type": "association",
+      "from": "cls_completar_datos_cliente",
+      "to": "cls_datos_cliente_faltantes",
+      "stereotypes": [],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "aggregation_kind": "Shared",
+      "aggregation_end": "from"
+    },
+    {
+      "id": "rel_form_actualizar_cliente",
+      "type": "association",
+      "from": "cls_datos_cliente_faltantes",
+      "to": "cls_actualizar_datos_cliente",
+      "stereotypes": [
+        "submit"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_cliente_creado_alta",
+      "type": "association",
+      "from": "cls_actualizar_datos_cliente",
+      "to": "cls_alta_servicio",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "name": "cliente creado",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_cliente_existe_alta",
+      "type": "association",
+      "from": "cls_comprobar_existencia_cliente",
+      "to": "cls_alta_servicio",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "name": "cliente existe",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_alta_confirmacion",
+      "type": "association",
+      "from": "cls_alta_servicio",
+      "to": "cls_confirmacion_servicio",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_alta_error",
+      "type": "association",
+      "from": "cls_alta_servicio",
+      "to": "cls_error_alta_servicio",
+      "stereotypes": [
+        "build"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_error_reintentar",
+      "type": "association",
+      "from": "cls_error_alta_servicio",
+      "to": "cls_solicitud_servicio_grua",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    },
+    {
+      "id": "rel_confirmacion_menu",
+      "type": "association",
+      "from": "cls_confirmacion_servicio",
+      "to": "cls_menu_solicitud_servicio",
+      "stereotypes": [
+        "link"
+      ],
+      "from_multiplicity": "",
+      "to_multiplicity": "",
+      "from_navigability": "navigable",
+      "to_navigability": "",
+      "show_navigation_arrows": true
+    }
+  ],
+  "traceability": [
+    {
+      "element_id": "cls_datos_servicio",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Punto inicio real: formulario datos_servicio; Campos: nif_cliente, nombre_cliente, telefono, descripcion_trabajo, lugar_servicio, importe",
+      "rationale": "La VL empieza cuando el sistema ya recibe un servicio aceptado y con importe calculado fuera."
+    },
+    {
+      "element_id": "cls_comprobar_existencia_cliente",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Proceso unico: comprobar_existencia_cliente",
+      "rationale": "Se sustituyen pasos redundantes por una unica comprobacion de cliente."
+    },
+    {
+      "element_id": "cls_datos_servicio",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Seleccion grua: implementacion mediante desplegable; Alternativa 2 recomendada",
+      "rationale": "La grua se elige en el formulario principal para evitar pantalla/listado adicional."
+    },
+    {
+      "element_id": "rel_form_comprobar_cliente",
+      "source": "Granola",
+      "page": 0,
+      "quote": "Eliminacion completa seccion presupuesto",
+      "rationale": "No se modelan generar/validar/aceptar presupuesto porque es externo al sistema."
+    }
+  ]
+}

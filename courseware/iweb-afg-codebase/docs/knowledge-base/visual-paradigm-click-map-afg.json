@@ -1,0 +1,2869 @@
+{
+  "source": "visual-paradigm-all-class-diagrams-export.json",
+  "coordinate_note": "Use these coordinates as Visual Paradigm export canvas coordinates. For screen clicks, map them to the visible canvas or use the SVG click maps.",
+  "svg_maps": [
+    "docs/knowledge-base/click-map-bd-gest-bdbiblio.svg",
+    "docs/knowledge-base/click-map-vista-logico-gestion-tablarefmbro.svg"
+  ],
+  "diagrams": [
+    {
+      "name": "BD gest BDBiblio",
+      "coordinate_space": "Visual Paradigm export canvas coordinates, not raw screenshot pixels",
+      "extent": {
+        "x": 165,
+        "y": 30,
+        "width": 1176,
+        "height": 1074
+      },
+      "classes": [
+        {
+          "id": "jOwftCGGAqHkAQ4k",
+          "sequence": "C01",
+          "name": "Linea_factura",
+          "kind": "associative_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 513,
+            "y": 65,
+            "width": 156,
+            "height": 161
+          },
+          "click": {
+            "x": 591.0,
+            "y": 145.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "num_fact",
+              "foreground": "#ff0000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "id_contrato",
+              "foreground": "#ff0000",
+              "background": "#ffffff",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Linea que vincula una factura con el contrato facturado."
+        },
+        {
+          "id": "_IiPtCGGAqHkAQ2s",
+          "sequence": "C02",
+          "name": "Factura",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 896,
+            "y": 73,
+            "width": 170,
+            "height": 161
+          },
+          "click": {
+            "x": 981.0,
+            "y": 153.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "num_fact",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "fecha_fact",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "importe",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Documento de facturacion mensual."
+        },
+        {
+          "id": "27vXtCGGAqHkAQ17",
+          "sequence": "C03",
+          "name": "BD_Biblio",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 196,
+            "y": 186,
+            "width": 146,
+            "height": 206
+          },
+          "click": {
+            "x": 269.0,
+            "y": 289.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_bd",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "precio",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "tema",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Base de datos bibliografica que se contrata y contiene referencias."
+        },
+        {
+          "id": "Rqc3tCGGAqHkAQ2Q",
+          "sequence": "C04",
+          "name": "Universidad",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1153,
+            "y": 305,
+            "width": 188,
+            "height": 251
+          },
+          "click": {
+            "x": 1247.0,
+            "y": 430.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_uni",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "cod_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "responsable",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Cliente institucional que contrata bases y agrupa miembros."
+        },
+        {
+          "id": "_RXXtCGGAqHkAQ1s",
+          "sequence": "C05",
+          "name": "Contrato",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 556,
+            "y": 420,
+            "width": 173,
+            "height": 251
+          },
+          "click": {
+            "x": 642.5,
+            "y": 545.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_contrato",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "id_uni",
+              "foreground": "#ff0000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "id_bd",
+              "foreground": "#ff0000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "fecha_ini",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "fecha_fin",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Relacion persistente entre universidad y base contratada, con intervalo temporal."
+        },
+        {
+          "id": "uFJPtCGGAqHkAQ23",
+          "sequence": "C06",
+          "name": "Referencia_biblio",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 165,
+            "y": 748,
+            "width": 155,
+            "height": 296
+          },
+          "click": {
+            "x": 242.5,
+            "y": 896.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "id_bd",
+              "foreground": "#ff0000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "título_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "autor_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "tipo_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "resumen",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Referencia incluida en una base bibliografica."
+        },
+        {
+          "id": "D9d3tCGGAqHkAQ2b",
+          "sequence": "C07",
+          "name": "Miembro_Uni",
+          "kind": "persistent_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1043,
+            "y": 808,
+            "width": 181,
+            "height": 296
+          },
+          "click": {
+            "x": 1133.5,
+            "y": 956.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "id_uni",
+              "foreground": "#ff0000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_bro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "clave_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "user",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "email",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Usuario miembro de universidad con credenciales y tabla personal de referencias."
+        },
+        {
+          "id": "uwVPtCGGAqHkAQ3I",
+          "sequence": "C08",
+          "name": "EntradaTabla_ref",
+          "kind": "associative_entity",
+          "stereotypes": [],
+          "bounds": {
+            "x": 600,
+            "y": 818,
+            "width": 163,
+            "height": 116
+          },
+          "click": {
+            "x": 681.5,
+            "y": 876.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#ff0000",
+              "background": "#ffffff",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#ff0000",
+              "background": "#ffffff",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Entrada de la tabla personal de referencias de un miembro."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "_lzPtCGGAqHkAQ3d",
+          "sequence": "R01",
+          "from": "Universidad",
+          "to": "Contrato",
+          "stereotypes": [],
+          "bounds": {
+            "x": 682,
+            "y": 462,
+            "width": 520,
+            "height": 100
+          },
+          "center_click": {
+            "x": 942.0,
+            "y": 512.0
+          },
+          "from_edge_click": {
+            "x": 1160.52,
+            "y": 446.95
+          },
+          "to_edge_click": {
+            "x": 722.08,
+            "y": 530.36
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "1..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una universidad puede tener contratos; cada contrato pertenece a una universidad."
+        },
+        {
+          "id": "9XUvtCGGAqHkAQ3s",
+          "sequence": "R02",
+          "from": "BD_Biblio",
+          "to": "Contrato",
+          "stereotypes": [],
+          "bounds": {
+            "x": 293,
+            "y": 344,
+            "width": 313,
+            "height": 126
+          },
+          "center_click": {
+            "x": 449.5,
+            "y": 407.0
+          },
+          "from_edge_click": {
+            "x": 336.16,
+            "y": 335.12
+          },
+          "to_edge_click": {
+            "x": 562.92,
+            "y": 490.85
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "0..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una base puede no estar contratada o estar en varios contratos."
+        },
+        {
+          "id": "cEmvtCGGAqHkAQ33",
+          "sequence": "R03",
+          "from": "BD_Biblio",
+          "to": "Referencia_biblio",
+          "stereotypes": [],
+          "bounds": {
+            "x": 181,
+            "y": 345,
+            "width": 100,
+            "height": 453
+          },
+          "center_click": {
+            "x": 231.0,
+            "y": 571.5
+          },
+          "from_edge_click": {
+            "x": 264.86,
+            "y": 383.76
+          },
+          "to_edge_click": {
+            "x": 248.44,
+            "y": 759.84
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "1..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una base bibliografica contiene una o mas referencias."
+        },
+        {
+          "id": "YWlvtCGGAqHkAQ4M",
+          "sequence": "R04",
+          "from": "Universidad",
+          "to": "Miembro_Uni",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1103,
+            "y": 508,
+            "width": 100,
+            "height": 349
+          },
+          "center_click": {
+            "x": 1153.0,
+            "y": 682.5
+          },
+          "from_edge_click": {
+            "x": 1222.06,
+            "y": 545.96
+          },
+          "to_edge_click": {
+            "x": 1162.91,
+            "y": 819.84
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "0..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una universidad puede tener cero o mas miembros registrados."
+        },
+        {
+          "id": "0uYftCGGAqHkAQ45",
+          "sequence": "R05",
+          "from": "Factura",
+          "to": "Linea_factura",
+          "stereotypes": [],
+          "bounds": {
+            "x": 723,
+            "y": 30,
+            "width": 223,
+            "height": 100
+          },
+          "center_click": {
+            "x": 834.5,
+            "y": 80.0
+          },
+          "from_edge_click": {
+            "x": 902.8,
+            "y": 151.9
+          },
+          "to_edge_click": {
+            "x": 662.76,
+            "y": 146.97
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "1..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una factura tiene una o mas lineas."
+        },
+        {
+          "id": "36kftCGGAqHkAQ5O",
+          "sequence": "R06",
+          "from": "Contrato",
+          "to": "Linea_factura",
+          "stereotypes": [],
+          "bounds": {
+            "x": 507,
+            "y": 198,
+            "width": 100,
+            "height": 271
+          },
+          "center_click": {
+            "x": 557.0,
+            "y": 333.5
+          },
+          "from_edge_click": {
+            "x": 627.63,
+            "y": 430.04
+          },
+          "to_edge_click": {
+            "x": 600.54,
+            "y": 219.56
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "1..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Las lineas de factura referencian contratos facturados."
+        },
+        {
+          "id": "wFtftCGGAqHkAQ56",
+          "sequence": "R07",
+          "from": "Referencia_biblio",
+          "to": "EntradaTabla_ref",
+          "stereotypes": [],
+          "bounds": {
+            "x": 271,
+            "y": 769,
+            "width": 378,
+            "height": 100
+          },
+          "center_click": {
+            "x": 460.0,
+            "y": 819.0
+          },
+          "from_edge_click": {
+            "x": 313.8,
+            "y": 892.75
+          },
+          "to_edge_click": {
+            "x": 606.52,
+            "y": 879.42
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "0..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Una referencia puede aparecer en cero o mas tablas personales."
+        },
+        {
+          "id": "TVrftCGGAqHkAQ6N",
+          "sequence": "R08",
+          "from": "Miembro_Uni",
+          "to": "EntradaTabla_ref",
+          "stereotypes": [],
+          "bounds": {
+            "x": 768,
+            "y": 769,
+            "width": 325,
+            "height": 100
+          },
+          "center_click": {
+            "x": 930.5,
+            "y": 819.0
+          },
+          "from_edge_click": {
+            "x": 1050.24,
+            "y": 941.26
+          },
+          "to_edge_click": {
+            "x": 756.48,
+            "y": 889.27
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "0..*",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": "Un miembro puede guardar cero o mas referencias en su tabla."
+        }
+      ],
+      "link_parameters": []
+    },
+    {
+      "name": "vista LÓGICO Gestión TablaREfMbro",
+      "coordinate_space": "Visual Paradigm export canvas coordinates, not raw screenshot pixels",
+      "extent": {
+        "x": -7,
+        "y": 27,
+        "width": 1625,
+        "height": 1347
+      },
+      "classes": [
+        {
+          "id": "R8AEfSGGAqHkARwp",
+          "sequence": "C01",
+          "name": "Menu Entrada Mbro",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 562,
+            "y": 49,
+            "width": 94,
+            "height": 56
+          },
+          "click": {
+            "x": 609.0,
+            "y": 77.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Pantalla inicial para elegir miembro existente o nuevo."
+        },
+        {
+          "id": "jk5EfSGGAqHkAR1C",
+          "sequence": "C02",
+          "name": "mbro existente",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 247,
+            "y": 117,
+            "width": 92,
+            "height": 40
+          },
+          "click": {
+            "x": 293.0,
+            "y": 137.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Pantalla que contiene el formulario de acceso."
+        },
+        {
+          "id": "gZgkfSGGAqHkAR2L",
+          "sequence": "C03",
+          "name": "mbro nuevo",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 969,
+            "y": 133,
+            "width": 87,
+            "height": 40
+          },
+          "click": {
+            "x": 1012.5,
+            "y": 153.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Pantalla que contiene el formulario de alta de miembro."
+        },
+        {
+          "id": "jy9EfSGGAqHkAR1a",
+          "sequence": "C04",
+          "name": "intro_user_clave_mbro",
+          "kind": "formulario HTML",
+          "stereotypes": [
+            "formulario HTML"
+          ],
+          "bounds": {
+            "x": 125,
+            "y": 214,
+            "width": 132,
+            "height": 68
+          },
+          "click": {
+            "x": 191.0,
+            "y": 248.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "user",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "clave",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "gTYkfSGGAqHkAR2a",
+          "sequence": "C05",
+          "name": "dat_mbro_nuevo",
+          "kind": "formulario HTML",
+          "stereotypes": [
+            "formulario HTML"
+          ],
+          "bounds": {
+            "x": 1048,
+            "y": 225,
+            "width": 140,
+            "height": 90
+          },
+          "click": {
+            "x": 1118.0,
+            "y": 270.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "email_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "clave_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "zINkfSGGAqHkAR4K",
+          "sequence": "C06",
+          "name": "validar mbro",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 194,
+            "y": 340,
+            "width": 111,
+            "height": 40
+          },
+          "click": {
+            "x": 249.5,
+            "y": 360.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Valida usuario y clave del miembro."
+        },
+        {
+          "id": "cQbUfSGGAqHkAR6H",
+          "sequence": "C07",
+          "name": "mbro seleccionado",
+          "kind": "link parameter",
+          "stereotypes": [
+            "link parameter"
+          ],
+          "bounds": {
+            "x": 387,
+            "y": 350,
+            "width": 123,
+            "height": 98
+          },
+          "click": {
+            "x": 448.5,
+            "y": 399.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "id_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "validar mbro -> Consultar Ref Tabal Mbro"
+        },
+        {
+          "id": "CX50fSGGAqHkAR69",
+          "sequence": "C08",
+          "name": "registrar mbro",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 969,
+            "y": 360,
+            "width": 111,
+            "height": 40
+          },
+          "click": {
+            "x": 1024.5,
+            "y": 380.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Registra un miembro nuevo."
+        },
+        {
+          "id": "hY8MfSGGAqHkAR7x",
+          "sequence": "C09",
+          "name": "mensaje mbro existe",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 1259,
+            "y": 400,
+            "width": 119,
+            "height": 40
+          },
+          "click": {
+            "x": 1318.5,
+            "y": 420.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Mensaje de intento de registro de miembro ya existente."
+        },
+        {
+          "id": "0IvkfSGGAqHkAR4n",
+          "sequence": "C10",
+          "name": "mensaje mbro incorrecto",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 52,
+            "y": 448,
+            "width": 142,
+            "height": 40
+          },
+          "click": {
+            "x": 123.0,
+            "y": 468.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Mensaje de credenciales invalidas."
+        },
+        {
+          "id": "CL30fSGGAqHkAR7i",
+          "sequence": "C11",
+          "name": "mostrar user clave mbro",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 929,
+            "y": 474,
+            "width": 139,
+            "height": 71
+          },
+          "click": {
+            "x": 998.5,
+            "y": 509.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "user",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "clave_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Muestra las credenciales asignadas tras registro correcto."
+        },
+        {
+          "id": "yWuLrVmFYGRcuRLi",
+          "sequence": "C12",
+          "name": "mensaje_uni_incorrecta",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 1188,
+            "y": 481,
+            "width": 136,
+            "height": 40
+          },
+          "click": {
+            "x": 1256.0,
+            "y": 501.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Mensaje de universidad incorrecta durante registro."
+        },
+        {
+          "id": "LZkUfSGGAqHkAR5E",
+          "sequence": "C13",
+          "name": "Consultar Ref Tabal Mbro",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 381,
+            "y": 488,
+            "width": 152,
+            "height": 50
+          },
+          "click": {
+            "x": 457.0,
+            "y": 513.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Consulta la tabla de referencias del miembro validado."
+        },
+        {
+          "id": "2_gsfSGGAqHkAR.D",
+          "sequence": "C14",
+          "name": "Menu Opc Tabla Mbros",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 890,
+            "y": 582,
+            "width": 132,
+            "height": 50
+          },
+          "click": {
+            "x": 956.0,
+            "y": 607.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Menu de operaciones sobre la tabla de referencias del miembro."
+        },
+        {
+          "id": "Tol8fSGGAqHkASDd",
+          "sequence": "C15",
+          "name": "uni mbro",
+          "kind": "link parameter",
+          "stereotypes": [
+            "link parameter"
+          ],
+          "bounds": {
+            "x": 1164,
+            "y": 582,
+            "width": 106,
+            "height": 68
+          },
+          "click": {
+            "x": 1217.0,
+            "y": 616.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Menu Opc Tabla Mbros -> consultar bd Uni Mbro"
+        },
+        {
+          "id": "zDBMfSGGAqHkAR8w",
+          "sequence": "C16",
+          "name": "mostrar listado ref Tabla Mbro",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 425,
+            "y": 607,
+            "width": 169,
+            "height": 53
+          },
+          "click": {
+            "x": 509.5,
+            "y": 633.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "nom_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Muestra la tabla actual de referencias del miembro."
+        },
+        {
+          "id": "tyxsfSGGAqHkAR_F",
+          "sequence": "C17",
+          "name": "ref_baja",
+          "kind": "link parameter",
+          "stereotypes": [
+            "link parameter"
+          ],
+          "bounds": {
+            "x": 629,
+            "y": 636,
+            "width": 106,
+            "height": 68
+          },
+          "click": {
+            "x": 682.0,
+            "y": 670.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Menu Opc Tabla Mbros -> Consultar Ref Baja"
+        },
+        {
+          "id": "T.TMfSGGAqHkAR9D",
+          "sequence": "C18",
+          "name": "datos referencia Tabla Mbro",
+          "kind": "data_row_or_plain_class",
+          "stereotypes": [],
+          "bounds": {
+            "x": 215,
+            "y": 689,
+            "width": 157,
+            "height": 68
+          },
+          "click": {
+            "x": 293.5,
+            "y": 723.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "título",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "autores",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "Whc8fSGGAqHkASCg",
+          "sequence": "C19",
+          "name": "consultar bd Uni Mbro",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 1133,
+            "y": 717,
+            "width": 111,
+            "height": 40
+          },
+          "click": {
+            "x": 1188.5,
+            "y": 737.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Consulta bases contratadas por la universidad del miembro."
+        },
+        {
+          "id": "KaGsfSGGAqHkAR.k",
+          "sequence": "C20",
+          "name": "Consultar Ref Baja",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 565,
+            "y": 821,
+            "width": 111,
+            "height": 40
+          },
+          "click": {
+            "x": 620.5,
+            "y": 841.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Consulta la referencia seleccionada para baja."
+        },
+        {
+          "id": "bZDsfSGGAqHkAR_l",
+          "sequence": "C21",
+          "name": "mostrar ref baja Tabla",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 314,
+            "y": 845,
+            "width": 125,
+            "height": 83
+          },
+          "click": {
+            "x": 376.5,
+            "y": 886.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "título",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "autores",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Muestra la referencia que se pretende dar de baja."
+        },
+        {
+          "id": "wnR8fSGGAqHkASDM",
+          "sequence": "C22",
+          "name": "mostrar listado bd uni mbro",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 1147,
+            "y": 845,
+            "width": 157,
+            "height": 53
+          },
+          "click": {
+            "x": 1225.5,
+            "y": 871.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "cod_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Lista bases bibliograficas disponibles para la universidad del miembro."
+        },
+        {
+          "id": "NUaCfSGGAqHkASFU",
+          "sequence": "C23",
+          "name": "bd uni mbro",
+          "kind": "link parameter",
+          "stereotypes": [
+            "link parameter"
+          ],
+          "bounds": {
+            "x": 1376,
+            "y": 878,
+            "width": 106,
+            "height": 68
+          },
+          "click": {
+            "x": 1429.0,
+            "y": 912.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "mostrar listado bd uni mbro -> consultar ref bd uni mbro"
+        },
+        {
+          "id": "1hQCfSGGAqHkASEU",
+          "sequence": "C24",
+          "name": "datos bd uni mbro",
+          "kind": "data_row_or_plain_class",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1003,
+            "y": 931,
+            "width": 106,
+            "height": 53
+          },
+          "click": {
+            "x": 1056.0,
+            "y": 957.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "5r4cfSGGAqHkASAb",
+          "sequence": "C25",
+          "name": "confirmar baja",
+          "kind": "formulario HTML",
+          "stereotypes": [
+            "formulario HTML"
+          ],
+          "bounds": {
+            "x": 176,
+            "y": 984,
+            "width": 118,
+            "height": 53
+          },
+          "click": {
+            "x": 235.0,
+            "y": 1010.5
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "respuesta_baja",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "3jcCfSGGAqHkASE7",
+          "sequence": "C26",
+          "name": "consultar ref bd uni mbro",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 1316,
+            "y": 984,
+            "width": 144,
+            "height": 40
+          },
+          "click": {
+            "x": 1388.0,
+            "y": 1004.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Consulta referencias de una base para el miembro."
+        },
+        {
+          "id": "8lacfSGGAqHkASBJ",
+          "sequence": "C27",
+          "name": "eliminarRef Tabla",
+          "kind": "página servidor",
+          "stereotypes": [
+            "página servidor"
+          ],
+          "bounds": {
+            "x": 624,
+            "y": 1079,
+            "width": 111,
+            "height": 40
+          },
+          "click": {
+            "x": 679.5,
+            "y": 1099.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Elimina una referencia de la tabla personal."
+        },
+        {
+          "id": "OehCfSGGAqHkASFv",
+          "sequence": "C28",
+          "name": "mostrar listado ref  bd uni mbro",
+          "kind": "página cte",
+          "stereotypes": [
+            "página cte"
+          ],
+          "bounds": {
+            "x": 1345,
+            "y": 1090,
+            "width": 87,
+            "height": 98
+          },
+          "click": {
+            "x": 1388.5,
+            "y": 1139.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "cod_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "nom_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "Muestra referencias de una base seleccionada."
+        },
+        {
+          "id": "pQNCfSGGAqHkASGS",
+          "sequence": "C29",
+          "name": "dato ref bd uni mbro",
+          "kind": "data_row_or_plain_class",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1109,
+            "y": 1195,
+            "width": 117,
+            "height": 68
+          },
+          "click": {
+            "x": 1167.5,
+            "y": 1229.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "título",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "autores",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": ""
+        },
+        {
+          "id": "d9UifSGGAqHkASH4",
+          "sequence": "C30",
+          "name": "ref_alta Tabla",
+          "kind": "link parameter",
+          "stereotypes": [
+            "link parameter"
+          ],
+          "bounds": {
+            "x": 1516,
+            "y": 1210,
+            "width": 102,
+            "height": 88
+          },
+          "click": {
+            "x": 1567.0,
+            "y": 1254.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "reason": "mostrar listado ref  bd uni mbro -> registrar ref alta tabla Ref Mbro"
+        },
+        {
+          "id": "uUoifSGGAqHkASHl",
+          "sequence": "C31",
+          "name": "registrar ref alta tabla Ref Mbro",
+          "kind": "data_row_or_plain_class",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1380,
+            "y": 1325,
+            "width": 174,
+            "height": 40
+          },
+          "click": {
+            "x": 1467.0,
+            "y": 1345.0
+          },
+          "style": {
+            "fill": "#7acff5",
+            "foreground": "#000000"
+          },
+          "attributes": [],
+          "reason": "Registra en la tabla del miembro la referencia elegida desde una base bibliografica."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "tASkfSGGAqHkAR27",
+          "sequence": "R01",
+          "from": "Menu Entrada Mbro",
+          "to": "mbro existente",
+          "stereotypes": [
+            "link"
+          ],
+          "bounds": {
+            "x": 290,
+            "y": 55,
+            "width": 321,
+            "height": 112
+          },
+          "center_click": {
+            "x": 450.5,
+            "y": 111.0
+          },
+          "from_edge_click": {
+            "x": 565.76,
+            "y": 85.21
+          },
+          "to_edge_click": {
+            "x": 335.32,
+            "y": 128.96
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "Z6ykfSGGAqHkAR3D",
+          "sequence": "R02",
+          "from": "Menu Entrada Mbro",
+          "to": "mbro nuevo",
+          "stereotypes": [
+            "link"
+          ],
+          "bounds": {
+            "x": 607,
+            "y": 55,
+            "width": 411,
+            "height": 128
+          },
+          "center_click": {
+            "x": 812.5,
+            "y": 119.0
+          },
+          "from_edge_click": {
+            "x": 652.24,
+            "y": 85.14
+          },
+          "to_edge_click": {
+            "x": 972.48,
+            "y": 145.46
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "aJRkfSGGAqHkAR3g",
+          "sequence": "R03",
+          "from": "mbro existente",
+          "to": "intro_user_clave_mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 197,
+            "y": 108,
+            "width": 100,
+            "height": 155
+          },
+          "center_click": {
+            "x": 247.0,
+            "y": 185.5
+          },
+          "from_edge_click": {
+            "x": 276.09,
+            "y": 155.4
+          },
+          "to_edge_click": {
+            "x": 219.74,
+            "y": 216.72
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "shared"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "4KpkfSGGAqHkAR3s",
+          "sequence": "R04",
+          "from": "mbro nuevo",
+          "to": "dat_mbro_nuevo",
+          "stereotypes": [],
+          "bounds": {
+            "x": 998,
+            "y": 124,
+            "width": 100,
+            "height": 150
+          },
+          "center_click": {
+            "x": 1048.0,
+            "y": 199.0
+          },
+          "from_edge_click": {
+            "x": 1029.09,
+            "y": 171.4
+          },
+          "to_edge_click": {
+            "x": 1080.67,
+            "y": 228.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "shared"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "FWiUfSGGAqHkAR5f",
+          "sequence": "R05",
+          "from": "intro_user_clave_mbro",
+          "to": "validar mbro",
+          "stereotypes": [
+            "submit"
+          ],
+          "bounds": {
+            "x": 189,
+            "y": 233,
+            "width": 100,
+            "height": 156
+          },
+          "center_click": {
+            "x": 239.0,
+            "y": 311.0
+          },
+          "from_edge_click": {
+            "x": 207.34,
+            "y": 279.28
+          },
+          "to_edge_click": {
+            "x": 239.89,
+            "y": 341.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "jn2UfSGGAqHkAR5v",
+          "sequence": "R06",
+          "from": "validar mbro",
+          "to": "mensaje mbro incorrecto",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 144,
+            "y": 331,
+            "width": 100,
+            "height": 166
+          },
+          "center_click": {
+            "x": 194.0,
+            "y": 414.0
+          },
+          "from_edge_click": {
+            "x": 227.95,
+            "y": 378.4
+          },
+          "to_edge_click": {
+            "x": 144.55,
+            "y": 449.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "EdOUfSGGAqHkAR53",
+          "sequence": "R07",
+          "from": "validar mbro",
+          "to": "Consultar Ref Tabal Mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 256,
+            "y": 331,
+            "width": 174,
+            "height": 206
+          },
+          "center_click": {
+            "x": 343.0,
+            "y": 434.0
+          },
+          "from_edge_click": {
+            "x": 274.45,
+            "y": 378.4
+          },
+          "to_edge_click": {
+            "x": 425.81,
+            "y": 490.0
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "VP80fSGGAqHkAR6o",
+          "sequence": "R08",
+          "from": "validar mbro",
+          "to": "Menu Entrada Mbro",
+          "stereotypes": [
+            "link"
+          ],
+          "bounds": {
+            "x": -7,
+            "y": 27,
+            "width": 618,
+            "height": 363
+          },
+          "center_click": {
+            "x": 302.0,
+            "y": 208.5
+          },
+          "from_edge_click": {
+            "x": 272.87,
+            "y": 341.6
+          },
+          "to_edge_click": {
+            "x": 576.28,
+            "y": 102.76
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "0Jr0fSGGAqHkAR7S",
+          "sequence": "R09",
+          "from": "dat_mbro_nuevo",
+          "to": "registrar mbro",
+          "stereotypes": [
+            "submit"
+          ],
+          "bounds": {
+            "x": 998,
+            "y": 266,
+            "width": 100,
+            "height": 143
+          },
+          "center_click": {
+            "x": 1048.0,
+            "y": 337.5
+          },
+          "from_edge_click": {
+            "x": 1082.81,
+            "y": 311.4
+          },
+          "to_edge_click": {
+            "x": 1040.14,
+            "y": 361.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "pCyMfSGGAqHkAR8G",
+          "sequence": "R10",
+          "from": "registrar mbro",
+          "to": "mensaje mbro existe",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 1031,
+            "y": 349,
+            "width": 277,
+            "height": 101
+          },
+          "center_click": {
+            "x": 1169.5,
+            "y": 399.5
+          },
+          "from_edge_click": {
+            "x": 1075.56,
+            "y": 386.95
+          },
+          "to_edge_click": {
+            "x": 1263.76,
+            "y": 412.55
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "pgKMfSGGAqHkAR8O",
+          "sequence": "R11",
+          "from": "registrar mbro",
+          "to": "mostrar user clave mbro",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 964,
+            "y": 351,
+            "width": 100,
+            "height": 172
+          },
+          "center_click": {
+            "x": 1014.0,
+            "y": 437.0
+          },
+          "from_edge_click": {
+            "x": 1020.81,
+            "y": 398.4
+          },
+          "to_edge_click": {
+            "x": 1005.06,
+            "y": 476.84
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "Ad2MfSGGAqHkAR8i",
+          "sequence": "R12",
+          "from": "mostrar user clave mbro",
+          "to": "intro_user_clave_mbro",
+          "stereotypes": [
+            "link"
+          ],
+          "bounds": {
+            "x": 208,
+            "y": 232,
+            "width": 770,
+            "height": 292
+          },
+          "center_click": {
+            "x": 593.0,
+            "y": 378.0
+          },
+          "from_edge_click": {
+            "x": 934.56,
+            "y": 488.79
+          },
+          "to_edge_click": {
+            "x": 251.72,
+            "y": 267.66
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "cs3MfSGGAqHkAR9h",
+          "sequence": "R13",
+          "from": "Consultar Ref Tabal Mbro",
+          "to": "mostrar listado ref Tabla Mbro",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 435,
+            "y": 489,
+            "width": 100,
+            "height": 167
+          },
+          "center_click": {
+            "x": 485.0,
+            "y": 572.5
+          },
+          "from_edge_click": {
+            "x": 467.02,
+            "y": 536.0
+          },
+          "to_edge_click": {
+            "x": 498.88,
+            "y": 609.12
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "bBvMfSGGAqHkAR9v",
+          "sequence": "R14",
+          "from": "mostrar listado ref Tabla Mbro",
+          "to": "datos referencia Tabla Mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 323,
+            "y": 610,
+            "width": 151,
+            "height": 129
+          },
+          "center_click": {
+            "x": 398.5,
+            "y": 674.5
+          },
+          "from_edge_click": {
+            "x": 450.66,
+            "y": 657.88
+          },
+          "to_edge_click": {
+            "x": 365.72,
+            "y": 693.08
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "composite"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "4rEsfSGGAqHkAR.Y",
+          "sequence": "R15",
+          "from": "mostrar listado ref Tabla Mbro",
+          "to": "Menu Opc Tabla Mbros",
+          "stereotypes": [
+            "link"
+          ],
+          "bounds": {
+            "x": 545,
+            "y": 557,
+            "width": 394,
+            "height": 100
+          },
+          "center_click": {
+            "x": 742.0,
+            "y": 607.0
+          },
+          "from_edge_click": {
+            "x": 587.24,
+            "y": 628.89
+          },
+          "to_edge_click": {
+            "x": 895.28,
+            "y": 610.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "Eh2sfSGGAqHkAR.z",
+          "sequence": "R16",
+          "from": "Menu Opc Tabla Mbros",
+          "to": "Consultar Ref Baja",
+          "stereotypes": [],
+          "bounds": {
+            "x": 627,
+            "y": 582,
+            "width": 314,
+            "height": 288
+          },
+          "center_click": {
+            "x": 784.0,
+            "y": 726.0
+          },
+          "from_edge_click": {
+            "x": 923.02,
+            "y": 630.0
+          },
+          "to_edge_click": {
+            "x": 646.88,
+            "y": 822.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "muQcfSGGAqHkASAL",
+          "sequence": "R17",
+          "from": "Consultar Ref Baja",
+          "to": "mostrar ref baja Tabla",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 390,
+            "y": 795,
+            "width": 224,
+            "height": 100
+          },
+          "center_click": {
+            "x": 502.0,
+            "y": 845.0
+          },
+          "from_edge_click": {
+            "x": 569.44,
+            "y": 850.52
+          },
+          "to_edge_click": {
+            "x": 434.0,
+            "y": 875.78
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "jTccfSGGAqHkASAw",
+          "sequence": "R18",
+          "from": "mostrar ref baja Tabla",
+          "to": "confirmar baja",
+          "stereotypes": [],
+          "bounds": {
+            "x": 244,
+            "y": 879,
+            "width": 120,
+            "height": 154
+          },
+          "center_click": {
+            "x": 304.0,
+            "y": 956.0
+          },
+          "from_edge_click": {
+            "x": 332.93,
+            "y": 924.68
+          },
+          "to_edge_click": {
+            "x": 262.82,
+            "y": 986.12
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "shared"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "VQucfSGGAqHkASBh",
+          "sequence": "R19",
+          "from": "confirmar baja",
+          "to": "eliminarRef Tabla",
+          "stereotypes": [
+            "submit"
+          ],
+          "bounds": {
+            "x": 245,
+            "y": 987,
+            "width": 428,
+            "height": 142
+          },
+          "center_click": {
+            "x": 459.0,
+            "y": 1058.0
+          },
+          "from_edge_click": {
+            "x": 289.28,
+            "y": 1021.31
+          },
+          "to_edge_click": {
+            "x": 628.44,
+            "y": 1088.83
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "rCa8fSGGAqHkASC1",
+          "sequence": "R20",
+          "from": "Menu Opc Tabla Mbros",
+          "to": "consultar bd Uni Mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 973,
+            "y": 584,
+            "width": 209,
+            "height": 182
+          },
+          "center_click": {
+            "x": 1077.5,
+            "y": 675.0
+          },
+          "from_edge_click": {
+            "x": 997.13,
+            "y": 630.0
+          },
+          "to_edge_click": {
+            "x": 1155.59,
+            "y": 718.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "G2L8fSGGAqHkASEE",
+          "sequence": "R21",
+          "from": "consultar bd Uni Mbro",
+          "to": "mostrar listado bd uni mbro",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 1127,
+            "y": 708,
+            "width": 100,
+            "height": 186
+          },
+          "center_click": {
+            "x": 1177.0,
+            "y": 801.0
+          },
+          "from_edge_click": {
+            "x": 1193.56,
+            "y": 755.4
+          },
+          "to_edge_click": {
+            "x": 1218.79,
+            "y": 847.12
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "coUCfSGGAqHkASEv",
+          "sequence": "R22",
+          "from": "mostrar listado bd uni mbro",
+          "to": "datos bd uni mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1060,
+            "y": 849,
+            "width": 136,
+            "height": 131
+          },
+          "center_click": {
+            "x": 1128.0,
+            "y": 914.5
+          },
+          "from_edge_click": {
+            "x": 1177.45,
+            "y": 895.88
+          },
+          "to_edge_click": {
+            "x": 1104.05,
+            "y": 933.12
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "composite"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "GEqCfSGGAqHkASFQ",
+          "sequence": "R23",
+          "from": "mostrar listado bd uni mbro",
+          "to": "consultar ref bd uni mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1254,
+            "y": 849,
+            "width": 112,
+            "height": 184
+          },
+          "center_click": {
+            "x": 1310.0,
+            "y": 941.0
+          },
+          "from_edge_click": {
+            "x": 1255.4,
+            "y": 895.88
+          },
+          "to_edge_click": {
+            "x": 1365.43,
+            "y": 985.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "CfZCfSGGAqHkASF.",
+          "sequence": "R24",
+          "from": "consultar ref bd uni mbro",
+          "to": "mostrar listado ref  bd uni mbro",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 1335,
+            "y": 975,
+            "width": 100,
+            "height": 164
+          },
+          "center_click": {
+            "x": 1385.0,
+            "y": 1057.0
+          },
+          "from_edge_click": {
+            "x": 1388.07,
+            "y": 1022.4
+          },
+          "to_edge_click": {
+            "x": 1388.33,
+            "y": 1093.92
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "XIjCfSGGAqHkASGn",
+          "sequence": "R25",
+          "from": "mostrar listado ref  bd uni mbro",
+          "to": "dato ref bd uni mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1177,
+            "y": 1138,
+            "width": 217,
+            "height": 107
+          },
+          "center_click": {
+            "x": 1285.5,
+            "y": 1191.5
+          },
+          "from_edge_click": {
+            "x": 1348.48,
+            "y": 1155.3
+          },
+          "to_edge_click": {
+            "x": 1221.32,
+            "y": 1207.08
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "composite"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "lTkifSGGAqHkASH0",
+          "sequence": "R26",
+          "from": "mostrar listado ref  bd uni mbro",
+          "to": "registrar ref alta tabla Ref Mbro",
+          "stereotypes": [],
+          "bounds": {
+            "x": 1382,
+            "y": 1139,
+            "width": 100,
+            "height": 235
+          },
+          "center_click": {
+            "x": 1432.0,
+            "y": 1256.5
+          },
+          "from_edge_click": {
+            "x": 1405.68,
+            "y": 1184.08
+          },
+          "to_edge_click": {
+            "x": 1459.99,
+            "y": 1326.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        },
+        {
+          "id": "i2pLrVmFYGRcuRLz",
+          "sequence": "R27",
+          "from": "registrar mbro",
+          "to": "mensaje_uni_incorrecta",
+          "stereotypes": [
+            "build"
+          ],
+          "bounds": {
+            "x": 1031,
+            "y": 351,
+            "width": 206,
+            "height": 179
+          },
+          "center_click": {
+            "x": 1134.0,
+            "y": 440.5
+          },
+          "from_edge_click": {
+            "x": 1059.7,
+            "y": 398.4
+          },
+          "to_edge_click": {
+            "x": 1220.8,
+            "y": 482.6
+          },
+          "from_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "1",
+            "aggregation": "none"
+          },
+          "to_end": {
+            "multiplicity": "Unspecified",
+            "navigability": "0",
+            "aggregation": "none"
+          },
+          "reason": ""
+        }
+      ],
+      "link_parameters": [
+        {
+          "id": "i3Q0fSGGAqHkAR6b",
+          "sequence": "LP01",
+          "name": "link_parameter_1",
+          "bounds": {
+            "x": 281,
+            "y": 366,
+            "width": 155,
+            "height": 100
+          },
+          "click": {
+            "x": 358.5,
+            "y": 416.0
+          },
+          "stereotypes": [],
+          "semantic_class_sequence": "C07",
+          "semantic_class_name": "mbro seleccionado",
+          "attributes": [
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "id_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "attached_to": "validar mbro -> Consultar Ref Tabal Mbro"
+        },
+        {
+          "id": "eXT8fSGGAqHkASD6",
+          "sequence": "LP02",
+          "name": "link_parameter_2",
+          "bounds": {
+            "x": 1038,
+            "y": 600,
+            "width": 175,
+            "height": 133
+          },
+          "click": {
+            "x": 1125.5,
+            "y": 666.5
+          },
+          "stereotypes": [],
+          "semantic_class_sequence": "C15",
+          "semantic_class_name": "uni mbro",
+          "attributes": [
+            {
+              "name": "id_uni",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "attached_to": "Menu Opc Tabla Mbros -> consultar bd Uni Mbro"
+        },
+        {
+          "id": "gf1sfSGGAqHkAR_b",
+          "sequence": "LP03",
+          "name": "link_parameter_3",
+          "bounds": {
+            "x": 686,
+            "y": 654,
+            "width": 147,
+            "height": 122
+          },
+          "click": {
+            "x": 759.5,
+            "y": 715.0
+          },
+          "stereotypes": [],
+          "semantic_class_sequence": "C17",
+          "semantic_class_name": "ref_baja",
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "attached_to": "Menu Opc Tabla Mbros -> Consultar Ref Baja"
+        },
+        {
+          "id": "PjeCfSGGAqHkASFr",
+          "sequence": "LP04",
+          "name": "link_parameter_4",
+          "bounds": {
+            "x": 1259,
+            "y": 890,
+            "width": 166,
+            "height": 100
+          },
+          "click": {
+            "x": 1342.0,
+            "y": 940.0
+          },
+          "stereotypes": [],
+          "semantic_class_sequence": "C23",
+          "semantic_class_name": "bd uni mbro",
+          "attributes": [
+            {
+              "name": "id_bd",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "attached_to": "mostrar listado bd uni mbro -> consultar ref bd uni mbro"
+        },
+        {
+          "id": "5MqifSGGAqHkASIb",
+          "sequence": "LP05",
+          "name": "link_parameter_5",
+          "bounds": {
+            "x": 1382,
+            "y": 1183,
+            "width": 183,
+            "height": 100
+          },
+          "click": {
+            "x": 1473.5,
+            "y": 1233.0
+          },
+          "stereotypes": [],
+          "semantic_class_sequence": "C30",
+          "semantic_class_name": "ref_alta Tabla",
+          "attributes": [
+            {
+              "name": "id_ref",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            },
+            {
+              "name": "NIF_mbro",
+              "foreground": "#000000",
+              "background": "#7acff5",
+              "stereotypes": []
+            }
+          ],
+          "attached_to": "mostrar listado ref  bd uni mbro -> registrar ref alta tabla Ref Mbro"
+        }
+      ]
+    }
+  ]
+}

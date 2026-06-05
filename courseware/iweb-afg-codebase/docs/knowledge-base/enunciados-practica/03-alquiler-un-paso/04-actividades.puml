@@ -1,0 +1,95 @@
+@startuml AlquilerUnPaso_Actividades
+' ============================================================
+' Alquiler a un paso — Diagrama de actividades
+' Proceso: alquiler de un inmueble por parte de un cliente
+' ============================================================
+
+title Alquiler a un paso - Actividades: solicitud de alquiler de inmueble
+
+start
+
+partition "Cliente / Inquilino" {
+  :Accede a la plataforma;
+  :Consulta inmuebles publicados;
+}
+
+partition "Sistema" {
+  :Muestra listado de inmuebles con código, fotos, características y precio;
+}
+
+partition "Cliente / Inquilino" {
+  :Selecciona inmueble de interés;
+}
+
+partition "Sistema" {
+  :Muestra detalle del inmueble;
+  :Muestra comentarios y puntuaciones públicas asociadas;
+}
+
+partition "Cliente / Inquilino" {
+  if (¿Está validado como cliente?) then (sí)
+    :Confirma que desea solicitar alquiler;
+  else (no)
+    if (¿Está registrado?) then (sí)
+      :Introduce credenciales;
+    else (no)
+      :Introduce NIF, nombre, dirección, email y contraseña;
+    endif
+  endif
+}
+
+partition "Sistema" {
+  if (¿Debe autenticar o registrar?) then (sí)
+    if (¿Cliente ya registrado?) then (login)
+      :Valida cliente;
+      if (¿Credenciales correctas?) then (sí)
+      else (no)
+        :Muestra error de validación;
+        stop
+      endif
+    else (registro)
+      :Registra cliente;
+      :Asigna código identificativo y acceso;
+    endif
+  else (no)
+  endif
+}
+
+partition "Cliente / Inquilino" {
+  :Introduce fechas de entrada y salida;
+}
+
+partition "Sistema" {
+  :Comprueba disponibilidad del inmueble en esas fechas;
+  if (¿Disponible?) then (sí)
+    :Calcula importe de la estancia;
+    :Registra alquiler pendiente de confirmación;
+    :Envía solicitud al propietario;
+  else (no)
+    :Muestra no disponibilidad;
+    stop
+  endif
+}
+
+partition "Propietario" {
+  :Recibe aviso de solicitud;
+  :Consulta datos del alquiler solicitado;
+  :Consulta comentarios privados sobre el inquilino;
+  if (¿Acepta la solicitud?) then (acepta)
+  else (rechaza)
+  endif
+}
+
+partition "Sistema" {
+  if (¿Solicitud aceptada?) then (sí)
+    :Marca alquiler como confirmado;
+    :Notifica al inquilino código, inmueble, fechas e importe;
+  else (no)
+    :Da de baja la solicitud inicial;
+    :Notifica rechazo al inquilino;
+  endif
+}
+
+stop
+
+@enduml

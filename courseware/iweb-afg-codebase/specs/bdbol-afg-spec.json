@@ -1,0 +1,378 @@
+{
+  "system_name": "BDBOL / BDBiblio",
+  "short_name": "bdbol-afg",
+  "process_name": "Gestión Tabla Ref Mbro",
+  "diagram_bd_name": "BD gest BDBiblio",
+  "diagram_vl_name": "vista LÓGICO Gestión TablaREfMbro",
+  "source_files": {
+    "vpp": "<user-home>/Developer/vp codebase/Gestion_BDBIblio (todos los diagramas).vpp",
+    "export_json": "<user-home>/Developer/vp codebase/visual-paradigm-all-class-diagrams-export.json",
+    "bd_png": "<user-home>/Developer/vp codebase/BD gest BDBiblio.png",
+    "vl_png": "<user-home>/Developer/vp codebase/vista LÓGICO Gestión TablaREfMbro.png",
+    "statement_pdf": "<user-home>/Developer/vp codebase/bd_bibloograficas_IWEB.pdf",
+    "wae_notes_pdf": "<user-home>/Developer/vp codebase/Tema3_ModeladoWeb_AFG.pdf",
+    "web_summary_pdf": "<user-home>/Developer/vp codebase/Resumen_Modelado_WEB_final.pdf",
+    "vp_user_guide": "<user-home>/Developer/vp codebase/VP_Users_Guide.pdf"
+  },
+  "tooling_notes": [
+    {
+      "tool": "Granola",
+      "status": "unavailable",
+      "note": "La nota exacta Modelado UML y BD para tres enunciados no quedo disponible como fuente local o conector accesible."
+    },
+    {
+      "tool": "Computer Use / Visual Paradigm",
+      "status": "partial",
+      "note": "Se abrio Visual Paradigm y se confirmo la galeria con los dos Class Diagrams; la UI Java no expuso por accesibilidad las propiedades internas del lienzo."
+    },
+    {
+      "tool": "vp_class_diagram_agent / export JSON",
+      "status": "used",
+      "note": "La extraccion estructurada del .vpp y el export JSON se usan como fuente primaria para clases, atributos, estereotipos y asociaciones."
+    },
+    {
+      "tool": "WikiForge / AgentDB / RAG",
+      "status": "not_used",
+      "note": "No se uso como fuente persistida en esta ejecucion; queda como capa futura si el usuario pide ingesta de conocimiento."
+    },
+    {
+      "tool": "OpenAI Agents SDK",
+      "status": "not_applicable",
+      "note": "No se construyo ninguna app o backend de agentes; la tarea es analisis documental y especificacion JSON."
+    }
+  ],
+  "summary": {
+    "bd": "Modelo entidad-relacion persistente para bases bibliograficas, universidades, miembros, contratos, facturas, referencias y dos tablas asociativas.",
+    "vl": "Vista logica WAE/Conallen de un proceso de gestion de tabla personal de referencias de miembro universitario."
+  },
+  "bd": {
+    "style_profile": "iweb_conallen_profesora_v2",
+    "class_count": 8,
+    "association_count": 8,
+    "visual_rules": {
+      "class_fill_rgb": [122, 207, 245],
+      "pk_background_rgb": [255, 255, 255],
+      "fk_foreground_rgb": [255, 0, 0],
+      "operations_visible": false,
+      "association_aggregation": "none",
+      "source_multiplicity_policy": "Unspecified in the exported VP model"
+    },
+    "classes": [
+      {
+        "name": "BD_Biblio",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "id_bd", "role": "pk"},
+          {"name": "nom_bd", "role": "regular"},
+          {"name": "precio", "role": "regular"},
+          {"name": "tema", "role": "regular"}
+        ],
+        "rationale": "Base de datos bibliografica que se contrata y contiene referencias."
+      },
+      {
+        "name": "Universidad",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "id_uni", "role": "pk"},
+          {"name": "nom_uni", "role": "regular"},
+          {"name": "cod_uni", "role": "regular"},
+          {"name": "responsable", "role": "regular"}
+        ],
+        "rationale": "Cliente institucional que contrata bases y agrupa miembros."
+      },
+      {
+        "name": "Miembro_Uni",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "NIF_mbro", "role": "pk"},
+          {"name": "id_uni", "role": "fk", "references": "Universidad.id_uni"},
+          {"name": "nom_bro", "role": "regular"},
+          {"name": "clave_mbro", "role": "regular"},
+          {"name": "user", "role": "regular"},
+          {"name": "email", "role": "regular"}
+        ],
+        "rationale": "Usuario miembro de universidad con credenciales y tabla personal de referencias."
+      },
+      {
+        "name": "Contrato",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "id_contrato", "role": "pk"},
+          {"name": "id_uni", "role": "fk", "references": "Universidad.id_uni"},
+          {"name": "id_bd", "role": "fk", "references": "BD_Biblio.id_bd"},
+          {"name": "fecha_ini", "role": "regular"},
+          {"name": "fecha_fin", "role": "regular"}
+        ],
+        "rationale": "Relacion persistente entre universidad y base contratada, con intervalo temporal."
+      },
+      {
+        "name": "Factura",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "num_fact", "role": "pk"},
+          {"name": "fecha_fact", "role": "regular"},
+          {"name": "importe", "role": "regular"}
+        ],
+        "rationale": "Documento de facturacion mensual."
+      },
+      {
+        "name": "Referencia_biblio",
+        "kind": "persistent_entity",
+        "attributes": [
+          {"name": "id_ref", "role": "pk"},
+          {"name": "id_bd", "role": "fk", "references": "BD_Biblio.id_bd"},
+          {"name": "título_ref", "role": "regular"},
+          {"name": "autor_ref", "role": "regular"},
+          {"name": "tipo_ref", "role": "regular"},
+          {"name": "resumen", "role": "regular"}
+        ],
+        "rationale": "Referencia incluida en una base bibliografica."
+      },
+      {
+        "name": "EntradaTabla_ref",
+        "kind": "associative_entity",
+        "attributes": [
+          {"name": "id_ref", "role": "pk_fk", "references": "Referencia_biblio.id_ref"},
+          {"name": "NIF_mbro", "role": "pk_fk", "references": "Miembro_Uni.NIF_mbro"}
+        ],
+        "rationale": "Entrada de la tabla personal de referencias de un miembro."
+      },
+      {
+        "name": "Linea_factura",
+        "kind": "associative_entity",
+        "attributes": [
+          {"name": "num_fact", "role": "pk_fk", "references": "Factura.num_fact"},
+          {"name": "id_contrato", "role": "pk_fk", "references": "Contrato.id_contrato"}
+        ],
+        "rationale": "Linea que vincula una factura con el contrato facturado."
+      }
+    ],
+    "associations": [
+      {
+        "from": "Universidad",
+        "to": "Contrato",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "1..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_uni"],
+        "rationale": "Una universidad puede tener contratos; cada contrato pertenece a una universidad."
+      },
+      {
+        "from": "BD_Biblio",
+        "to": "Contrato",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "0..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_bd"],
+        "rationale": "Una base puede no estar contratada o estar en varios contratos."
+      },
+      {
+        "from": "BD_Biblio",
+        "to": "Referencia_biblio",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "1..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_bd"],
+        "rationale": "Una base bibliografica contiene una o mas referencias."
+      },
+      {
+        "from": "Universidad",
+        "to": "Miembro_Uni",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "0..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_uni"],
+        "rationale": "Una universidad puede tener cero o mas miembros registrados."
+      },
+      {
+        "from": "Factura",
+        "to": "Linea_factura",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "1..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["num_fact"],
+        "rationale": "Una factura tiene una o mas lineas."
+      },
+      {
+        "from": "Contrato",
+        "to": "Linea_factura",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "1..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_contrato"],
+        "rationale": "Las lineas de factura referencian contratos facturados."
+      },
+      {
+        "from": "Referencia_biblio",
+        "to": "EntradaTabla_ref",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "0..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["id_ref"],
+        "rationale": "Una referencia puede aparecer en cero o mas tablas personales."
+      },
+      {
+        "from": "Miembro_Uni",
+        "to": "EntradaTabla_ref",
+        "observed_from_multiplicity": "Unspecified",
+        "to_multiplicity": "0..*",
+        "semantic_from_multiplicity": "1",
+        "aggregation": "none",
+        "stereotype": null,
+        "qualifier_fields": ["NIF_mbro"],
+        "rationale": "Un miembro puede guardar cero o mas referencias en su tabla."
+      }
+    ],
+    "relational_schema_note": [
+      "BD_biblio=@id_bd+nom_bd+tema+precio",
+      "Referencia=@id_ref+cod_bd+autor+tipo_ref",
+      "Universidad=@id_uni+nom_uni+responsable+cod_uni",
+      "Miembro=@NIF_mbro+id_uni+nom_mbro+clave_mbro+user+email",
+      "EntradaTablaRef=@NIF_mbro+@cod_ref",
+      "Contrato=@id_contrato+id_bd+id_uni+fecha_ini+fecha_fin",
+      "Factura=@num_fact+fecha_fact+importe",
+      "Linea_fact=@num_fact+@id_contrato"
+    ]
+  },
+  "vl": {
+    "style_profile": "iweb_conallen_profesora_v2",
+    "process_name": "Gestión Tabla Ref Mbro",
+    "semantic_class_count": 31,
+    "export_class_count_including_association_artifacts": 36,
+    "relationship_count": 27,
+    "pages_client": [
+      {"name": "mensaje_uni_incorrecta", "stereotype": "página cte", "attributes": [], "purpose": "Mensaje de universidad incorrecta durante registro."},
+      {"name": "mostrar listado ref  bd uni mbro", "stereotype": "página cte", "attributes": ["cod_bd", "nom_bd"], "purpose": "Muestra referencias de una base seleccionada."},
+      {"name": "mostrar listado bd uni mbro", "stereotype": "página cte", "attributes": ["cod_uni"], "purpose": "Lista bases bibliograficas disponibles para la universidad del miembro."},
+      {"name": "mostrar ref baja Tabla", "stereotype": "página cte", "attributes": ["id_ref", "título", "autores"], "purpose": "Muestra la referencia que se pretende dar de baja."},
+      {"name": "Menu Opc Tabla Mbros", "stereotype": "página cte", "attributes": [], "purpose": "Menu de operaciones sobre la tabla de referencias del miembro."},
+      {"name": "mostrar listado ref Tabla Mbro", "stereotype": "página cte", "attributes": ["nom_mbro"], "purpose": "Muestra la tabla actual de referencias del miembro."},
+      {"name": "mensaje mbro existe", "stereotype": "página cte", "attributes": [], "purpose": "Mensaje de intento de registro de miembro ya existente."},
+      {"name": "mostrar user clave mbro", "stereotype": "página cte", "attributes": ["user", "clave_mbro"], "purpose": "Muestra las credenciales asignadas tras registro correcto."},
+      {"name": "mensaje mbro incorrecto", "stereotype": "página cte", "attributes": [], "purpose": "Mensaje de credenciales invalidas."},
+      {"name": "mbro nuevo", "stereotype": "página cte", "attributes": [], "purpose": "Pantalla que contiene el formulario de alta de miembro."},
+      {"name": "mbro existente", "stereotype": "página cte", "attributes": [], "purpose": "Pantalla que contiene el formulario de acceso."},
+      {"name": "Menu Entrada Mbro", "stereotype": "página cte", "attributes": [], "purpose": "Pantalla inicial para elegir miembro existente o nuevo."}
+    ],
+    "pages_server": [
+      {"name": "registrar ref alta tabla Ref Mbro", "observed_stereotype": null, "inferred_stereotype": "página servidor", "attributes": [], "purpose": "Registra en la tabla del miembro la referencia elegida desde una base bibliografica."},
+      {"name": "consultar ref bd uni mbro", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Consulta referencias de una base para el miembro."},
+      {"name": "consultar bd Uni Mbro", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Consulta bases contratadas por la universidad del miembro."},
+      {"name": "eliminarRef Tabla", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Elimina una referencia de la tabla personal."},
+      {"name": "Consultar Ref Baja", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Consulta la referencia seleccionada para baja."},
+      {"name": "registrar mbro", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Registra un miembro nuevo."},
+      {"name": "Consultar Ref Tabal Mbro", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Consulta la tabla de referencias del miembro validado."},
+      {"name": "validar mbro", "observed_stereotype": "página servidor", "attributes": [], "purpose": "Valida usuario y clave del miembro."}
+    ],
+    "forms": [
+      {"name": "confirmar baja", "stereotype": "formulario HTML", "attributes": ["respuesta_baja"], "contained_by": "mostrar ref baja Tabla", "submit_to": "eliminarRef Tabla"},
+      {"name": "dat_mbro_nuevo", "stereotype": "formulario HTML", "attributes": ["NIF_mbro", "nom_mbro", "email_mbro", "clave_uni"], "contained_by": "mbro nuevo", "submit_to": "registrar mbro"},
+      {"name": "intro_user_clave_mbro", "stereotype": "formulario HTML", "attributes": ["user", "clave"], "contained_by": "mbro existente", "submit_to": "validar mbro"}
+    ],
+    "data_rows": [
+      {"name": "dato ref bd uni mbro", "stereotype": null, "attributes": ["id_ref", "título", "autores"], "composed_by": "mostrar listado ref  bd uni mbro"},
+      {"name": "datos bd uni mbro", "stereotype": null, "attributes": ["id_bd", "nom_bd"], "composed_by": "mostrar listado bd uni mbro"},
+      {"name": "datos referencia Tabla Mbro", "stereotype": null, "attributes": ["id_ref", "título", "autores"], "composed_by": "mostrar listado ref Tabla Mbro"}
+    ],
+    "link_params": [
+      {"name": "ref_alta Tabla", "stereotype": "link parameter", "attributes": ["id_ref", "NIF_mbro"], "attached_to": "mostrar listado ref  bd uni mbro -> registrar ref alta tabla Ref Mbro"},
+      {"name": "bd uni mbro", "stereotype": "link parameter", "attributes": ["id_bd", "NIF_mbro"], "attached_to": "mostrar listado bd uni mbro -> consultar ref bd uni mbro"},
+      {"name": "uni mbro", "stereotype": "link parameter", "attributes": ["id_uni", "NIF_mbro"], "attached_to": "Menu Opc Tabla Mbros -> consultar bd Uni Mbro"},
+      {"name": "ref_baja", "stereotype": "link parameter", "attributes": ["id_ref", "NIF_mbro"], "attached_to": "Menu Opc Tabla Mbros -> Consultar Ref Baja"},
+      {"name": "mbro seleccionado", "stereotype": "link parameter", "attributes": ["NIF_mbro", "id_uni"], "attached_to": "validar mbro -> Consultar Ref Tabal Mbro"}
+    ],
+    "associations": [
+      {"from": "Menu Entrada Mbro", "to": "mbro existente", "stereotype": "link", "observed_stereotype": "link", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "Menu Entrada Mbro", "to": "mbro nuevo", "stereotype": "link", "observed_stereotype": "link", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mbro existente", "to": "intro_user_clave_mbro", "stereotype": null, "observed_stereotype": null, "aggregation": "shared", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "mbro nuevo", "to": "dat_mbro_nuevo", "stereotype": null, "observed_stereotype": null, "aggregation": "shared", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "intro_user_clave_mbro", "to": "validar mbro", "stereotype": "submit", "observed_stereotype": "submit", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "validar mbro", "to": "mensaje mbro incorrecto", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "validar mbro", "to": "Consultar Ref Tabal Mbro", "stereotype": "link", "observed_stereotype": null, "aggregation": "none", "association_class": "mbro seleccionado", "source_confidence": "inferred_from_link_parameter_and_flow"},
+      {"from": "validar mbro", "to": "Menu Entrada Mbro", "stereotype": "link", "observed_stereotype": "link", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "dat_mbro_nuevo", "to": "registrar mbro", "stereotype": "submit", "observed_stereotype": "submit", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "registrar mbro", "to": "mensaje mbro existe", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "registrar mbro", "to": "mostrar user clave mbro", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mostrar user clave mbro", "to": "intro_user_clave_mbro", "stereotype": "link", "observed_stereotype": "link", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "Consultar Ref Tabal Mbro", "to": "mostrar listado ref Tabla Mbro", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mostrar listado ref Tabla Mbro", "to": "datos referencia Tabla Mbro", "stereotype": null, "observed_stereotype": null, "aggregation": "composite", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "mostrar listado ref Tabla Mbro", "to": "Menu Opc Tabla Mbros", "stereotype": "link", "observed_stereotype": "link", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "Menu Opc Tabla Mbros", "to": "Consultar Ref Baja", "stereotype": "link", "observed_stereotype": null, "observed_name": "ref_baja", "aggregation": "none", "association_class": "ref_baja", "source_confidence": "inferred_from_link_parameter_and_association_name"},
+      {"from": "Consultar Ref Baja", "to": "mostrar ref baja Tabla", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mostrar ref baja Tabla", "to": "confirmar baja", "stereotype": null, "observed_stereotype": null, "aggregation": "shared", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "confirmar baja", "to": "eliminarRef Tabla", "stereotype": "submit", "observed_stereotype": "submit", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "Menu Opc Tabla Mbros", "to": "consultar bd Uni Mbro", "stereotype": "link", "observed_stereotype": null, "aggregation": "none", "association_class": "uni mbro", "source_confidence": "inferred_from_link_parameter_and_flow"},
+      {"from": "consultar bd Uni Mbro", "to": "mostrar listado bd uni mbro", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mostrar listado bd uni mbro", "to": "datos bd uni mbro", "stereotype": null, "observed_stereotype": null, "aggregation": "composite", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "mostrar listado bd uni mbro", "to": "consultar ref bd uni mbro", "stereotype": "link", "observed_stereotype": null, "observed_name": "bd uni mbro", "aggregation": "none", "association_class": "bd uni mbro", "source_confidence": "inferred_from_link_parameter_and_association_name"},
+      {"from": "consultar ref bd uni mbro", "to": "mostrar listado ref  bd uni mbro", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"},
+      {"from": "mostrar listado ref  bd uni mbro", "to": "dato ref bd uni mbro", "stereotype": null, "observed_stereotype": null, "aggregation": "composite", "aggregation_end": "from", "source_confidence": "observed"},
+      {"from": "mostrar listado ref  bd uni mbro", "to": "registrar ref alta tabla Ref Mbro", "stereotype": "link", "observed_stereotype": null, "aggregation": "none", "association_class": "ref_alta Tabla", "source_confidence": "inferred_from_link_parameter_and_flow"},
+      {"from": "registrar mbro", "to": "mensaje_uni_incorrecta", "stereotype": "build", "observed_stereotype": "build", "aggregation": "none", "source_confidence": "observed"}
+    ]
+  },
+  "low_confidence": [
+    {
+      "item": "registrar ref alta tabla Ref Mbro",
+      "reason": "El export JSON no conserva estereotipo, pero el nombre y el flujo indican pagina servidor."
+    },
+    {
+      "item": "link associations with association classes",
+      "reason": "Varias asociaciones con link parameter no conservan observed_stereotype link en el export JSON; se infieren por nombre, clase <<link parameter>> y posicion en el flujo."
+    },
+    {
+      "item": "Computer Use property dialogs",
+      "reason": "Visual Paradigm se abrio y mostro los dos diagramas, pero el lienzo interno no fue navegable con accesibilidad."
+    },
+    {
+      "item": "Granola exact note",
+      "reason": "La nota Modelado UML y BD para tres enunciados no estuvo disponible."
+    },
+    {
+      "item": "WikiForge / AgentDB",
+      "reason": "No se uso como memoria RAG persistida en esta entrega."
+    }
+  ],
+  "validation": {
+    "expected_counts": {
+      "bd_classes": 8,
+      "bd_associations": 8,
+      "vl_semantic_classes": 31,
+      "vl_export_classes": 36,
+      "vl_link_parameters": 5,
+      "vl_relationships": 27,
+      "vl_observed_server_stereotype_count": 7,
+      "vl_inferred_server_like_count": 1
+    },
+    "commands": [
+      "jq . <user-home>/Developer/vp codebase/specs/bdbol-afg-spec.json",
+      "jq '[.bd.classes|length, .bd.associations|length, .vl.pages_client|length, .vl.pages_server|length, .vl.forms|length, .vl.data_rows|length, .vl.link_params|length, .vl.associations|length]' <user-home>/Developer/vp codebase/specs/bdbol-afg-spec.json"
+    ]
+  },
+  "checklist": [
+    {"item": "BD has 8 persistent classes", "status": "done"},
+    {"item": "BD has 8 simple associations", "status": "done"},
+    {"item": "BD PK and FK roles captured", "status": "done"},
+    {"item": "BD relational schema note captured", "status": "done"},
+    {"item": "VL has 31 semantic classes", "status": "done"},
+    {"item": "VL has 5 link parameters", "status": "done"},
+    {"item": "VL has 27 relationships", "status": "done"},
+    {"item": "Shared aggregation for forms captured", "status": "done"},
+    {"item": "Composite aggregation for data rows captured", "status": "done"},
+    {"item": "WikiForge/RAG use stated honestly", "status": "done"}
+  ]
+}

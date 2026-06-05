@@ -1,0 +1,13 @@
+[project]
+name = "vp-class-diagram-agent"
+version = "0.1.0"
+description = "Local MCP server and Visual Paradigm ClassDiagramSpec workflow"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vp-class-diagram-agent = "vp_class_diagram_agent.mcp_server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
